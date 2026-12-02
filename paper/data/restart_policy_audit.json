@@ -1,0 +1,661 @@
+{
+  "schema": "restart_policy_audit_v1",
+  "created_utc": "2026-08-23T17:14:56Z",
+  "script": {
+    "path": "scripts/restart_policy_audit.py",
+    "sha256": "f7a1d5d004b24d212049cafe68fdb19575991618b79ec1a711f246d58cb80ba3"
+  },
+  "git": {
+    "head": "9d77e4b565278fb1e5f167916987540d71e676d4",
+    "dirty": true,
+    "frozen_harness_commit": "252a8f8"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "implementation": "CPython",
+    "platform": "macOS-14.6-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M3",
+    "cpu_count": 8,
+    "evidence_tree": "0.5.0"
+  },
+  "seeds": {
+    "start": 0,
+    "stop": 5000,
+    "count": 5000
+  },
+  "world": {
+    "name": "lucky_null",
+    "branching": 8,
+    "depth": 5,
+    "max_samples": 128,
+    "pilot_draws": 8,
+    "episode_budget": 8192,
+    "pilot_stream": "pilot",
+    "confirm_stream": "confirm",
+    "lower": -1.0,
+    "upper": 1.0,
+    "null_boundary": 0.0
+  },
+  "alpha": 0.05,
+  "stream_key": "sha256('evidence-tree-v1|{seed}|{edge}|{stream}|{index}')[:8] / 2**64",
+  "restart_streams": "attempt 0 reads 'confirm'; restart k reads 'confirm-rk'",
+  "archived_audit": {
+    "path": "paper/data/benchmark-20260810T200351Z-11059901.json",
+    "sha256": "cbbc23a926b9d3680954157b71500932e1f96963c7dc645c08d7ebef14906ead",
+    "benchmark_id": "20260810T200351Z-11059901",
+    "repetitions": 5000
+  },
+  "reproduction_gate": {
+    "evaluable": true,
+    "status": "passed",
+    "required_policies": [
+      "e_fwer_grid",
+      "e_fwer_adaptive",
+      "e_lond_adaptive",
+      "per_claim_e"
+    ],
+    "tolerances": {
+      "fwer": 5e-05,
+      "mean_discoveries": 5e-05,
+      "mean_confirmation_samples": 0.0005
+    },
+    "cells": [
+      {
+        "policy": "e_fwer_grid",
+        "required": true,
+        "reproduced": {
+          "episodes": 5000,
+          "episodes_with_support": 99,
+          "fwer": 0.0198,
+          "fwer_wilson_99": [
+            0.015324869236379528,
+            0.025548041267905577
+          ],
+          "mean_discoveries": 0.02,
+          "mean_confirmation_samples": 1042.5612,
+          "median_confirmation_samples": 1024.0,
+          "mean_claims_tested": 8.16,
+          "mean_restart_attempts": 0.0,
+          "supports_on_restart": 0
+        },
+        "archived": {
+          "complete_hidden_path_rate": 0.0,
+          "episodes": 5000,
+          "fdr": 0.0198,
+          "fdr_upper_99": 0.02987722031262375,
+          "fwer": 0.0198,
+          "fwer_upper_99": 0.025548041267905577,
+          "mean_confirmation_samples": 1042.5612,
+          "mean_deepest_true_node": 0.0,
+          "mean_discoveries": 0.02,
+          "median_confirmation_samples": 1024.0,
+          "true_discovery_probability": 0.0
+        },
+        "comparison": {
+          "matched": true,
+          "fields": {
+            "fwer": {
+              "archived": 0.0198,
+              "reproduced": 0.0198,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_discoveries": {
+              "archived": 0.02,
+              "reproduced": 0.02,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_confirmation_samples": {
+              "archived": 1042.5612,
+              "reproduced": 1042.5612,
+              "difference": 0.0,
+              "tolerance": 0.0005,
+              "matched": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "e_fwer_adaptive",
+        "required": true,
+        "reproduced": {
+          "episodes": 5000,
+          "episodes_with_support": 85,
+          "fwer": 0.017,
+          "fwer_wilson_99": [
+            0.012890586510509793,
+            0.022389746212459188
+          ],
+          "mean_discoveries": 0.0172,
+          "mean_confirmation_samples": 1040.1386,
+          "median_confirmation_samples": 1024.0,
+          "mean_claims_tested": 8.1376,
+          "mean_restart_attempts": 0.0,
+          "supports_on_restart": 0
+        },
+        "archived": {
+          "complete_hidden_path_rate": 0.0,
+          "episodes": 5000,
+          "fdr": 0.017,
+          "fdr_upper_99": 0.026597541978511406,
+          "fwer": 0.017,
+          "fwer_upper_99": 0.022389746212459188,
+          "mean_confirmation_samples": 1040.1386,
+          "mean_deepest_true_node": 0.0,
+          "mean_discoveries": 0.0172,
+          "median_confirmation_samples": 1024.0,
+          "true_discovery_probability": 0.0
+        },
+        "comparison": {
+          "matched": true,
+          "fields": {
+            "fwer": {
+              "archived": 0.017,
+              "reproduced": 0.017,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_discoveries": {
+              "archived": 0.0172,
+              "reproduced": 0.0172,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_confirmation_samples": {
+              "archived": 1040.1386,
+              "reproduced": 1040.1386,
+              "difference": 0.0,
+              "tolerance": 0.0005,
+              "matched": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "e_lond_adaptive",
+        "required": true,
+        "reproduced": {
+          "episodes": 5000,
+          "episodes_with_support": 85,
+          "fwer": 0.017,
+          "fwer_wilson_99": [
+            0.012890586510509793,
+            0.022389746212459188
+          ],
+          "mean_discoveries": 0.0172,
+          "mean_confirmation_samples": 1040.1382,
+          "median_confirmation_samples": 1024.0,
+          "mean_claims_tested": 8.1376,
+          "mean_restart_attempts": 0.0,
+          "supports_on_restart": 0
+        },
+        "archived": {
+          "complete_hidden_path_rate": 0.0,
+          "episodes": 5000,
+          "fdr": 0.017,
+          "fdr_upper_99": 0.026597541978511406,
+          "fwer": 0.017,
+          "fwer_upper_99": 0.022389746212459188,
+          "mean_confirmation_samples": 1040.1382,
+          "mean_deepest_true_node": 0.0,
+          "mean_discoveries": 0.0172,
+          "median_confirmation_samples": 1024.0,
+          "true_discovery_probability": 0.0
+        },
+        "comparison": {
+          "matched": true,
+          "fields": {
+            "fwer": {
+              "archived": 0.017,
+              "reproduced": 0.017,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_discoveries": {
+              "archived": 0.0172,
+              "reproduced": 0.0172,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_confirmation_samples": {
+              "archived": 1040.1382,
+              "reproduced": 1040.1382,
+              "difference": 0.0,
+              "tolerance": 0.0005,
+              "matched": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "per_claim_e",
+        "required": true,
+        "reproduced": {
+          "episodes": 5000,
+          "episodes_with_support": 771,
+          "fwer": 0.1542,
+          "fwer_wilson_99": [
+            0.14150266320012456,
+            0.1678139808073344
+          ],
+          "mean_discoveries": 0.1986,
+          "mean_confirmation_samples": 1208.5758,
+          "median_confirmation_samples": 1024.0,
+          "mean_claims_tested": 9.5888,
+          "mean_restart_attempts": 0.0,
+          "supports_on_restart": 0
+        },
+        "archived": {
+          "complete_hidden_path_rate": 0.0,
+          "episodes": 5000,
+          "fdr": 0.1542,
+          "fdr_upper_99": 0.17487393121562464,
+          "fwer": 0.1542,
+          "fwer_upper_99": 0.1678139808073344,
+          "mean_confirmation_samples": 1208.5758,
+          "mean_deepest_true_node": 0.0,
+          "mean_discoveries": 0.1986,
+          "median_confirmation_samples": 1024.0,
+          "true_discovery_probability": 0.0
+        },
+        "comparison": {
+          "matched": true,
+          "fields": {
+            "fwer": {
+              "archived": 0.1542,
+              "reproduced": 0.1542,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_discoveries": {
+              "archived": 0.1986,
+              "reproduced": 0.1986,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_confirmation_samples": {
+              "archived": 1208.5758,
+              "reproduced": 1208.5758,
+              "difference": 0.0,
+              "tolerance": 0.0005,
+              "matched": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "naive_peek",
+        "required": false,
+        "reproduced": {
+          "episodes": 5000,
+          "episodes_with_support": 2161,
+          "fwer": 0.4322,
+          "fwer_wilson_99": [
+            0.41425477136302885,
+            0.45032495236081643
+          ],
+          "mean_discoveries": 1.1388,
+          "mean_confirmation_samples": 2017.7878,
+          "median_confirmation_samples": 1024.0,
+          "mean_claims_tested": 16.5994,
+          "mean_restart_attempts": 0.0,
+          "supports_on_restart": 0
+        },
+        "archived": {
+          "complete_hidden_path_rate": 0.0,
+          "episodes": 5000,
+          "fdr": 0.4322,
+          "fdr_upper_99": 0.45928664139263986,
+          "fwer": 0.4322,
+          "fwer_upper_99": 0.45032495236081643,
+          "mean_confirmation_samples": 2017.7878,
+          "mean_deepest_true_node": 0.0,
+          "mean_discoveries": 1.1388,
+          "median_confirmation_samples": 1024.0,
+          "true_discovery_probability": 0.0
+        },
+        "comparison": {
+          "matched": true,
+          "fields": {
+            "fwer": {
+              "archived": 0.4322,
+              "reproduced": 0.4322,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_discoveries": {
+              "archived": 1.1388,
+              "reproduced": 1.1388,
+              "difference": 0.0,
+              "tolerance": 5e-05,
+              "matched": true
+            },
+            "mean_confirmation_samples": {
+              "archived": 2017.7878,
+              "reproduced": 2017.7878,
+              "difference": 0.0,
+              "tolerance": 0.0005,
+              "matched": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "restart_policy": {
+    "description": "After an attempt reaches the per-verification cap without crossing, discard its e-value, open a fresh confirmation stream for the same edge, restart from E = 1, and retest under the same claim index and the same allocated alpha; support if any attempt crosses.",
+    "wilson_z": 2.576,
+    "cells": [
+      {
+        "label": "e_lond_adaptive+restart(R=1)",
+        "base_policy": "e_lond_adaptive",
+        "restarts": "1",
+        "inconclusive_rule": "discard_and_restart_same_alpha",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 173,
+          "fwer": 0.0346,
+          "fwer_wilson_99": [
+            0.02853458768557677,
+            0.04189909109137926
+          ],
+          "mean_discoveries": 0.0354,
+          "mean_confirmation_samples": 2115.2738,
+          "median_confirmation_samples": 2048.0,
+          "mean_claims_tested": 8.2832,
+          "mean_restart_attempts": 8.2658,
+          "supports_on_restart": 90
+        }
+      },
+      {
+        "label": "e_lond_adaptive+restart(R=2)",
+        "base_policy": "e_lond_adaptive",
+        "restarts": "2",
+        "inconclusive_rule": "discard_and_restart_same_alpha",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 251,
+          "fwer": 0.0502,
+          "fwer_wilson_99": [
+            0.04282432226219214,
+            0.058768004153525136
+          ],
+          "mean_discoveries": 0.0518,
+          "mean_confirmation_samples": 3218.9142,
+          "median_confirmation_samples": 3072.0,
+          "mean_claims_tested": 8.4128,
+          "mean_restart_attempts": 16.771,
+          "supports_on_restart": 172
+        }
+      },
+      {
+        "label": "e_lond_adaptive+restart(R=3)",
+        "base_policy": "e_lond_adaptive",
+        "restarts": "3",
+        "inconclusive_rule": "discard_and_restart_same_alpha",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 330,
+          "fwer": 0.066,
+          "fwer_wilson_99": [
+            0.057517981571117684,
+            0.07563246232488344
+          ],
+          "mean_discoveries": 0.068,
+          "mean_confirmation_samples": 4348.3988,
+          "median_confirmation_samples": 4096.0,
+          "mean_claims_tested": 8.5314,
+          "mean_restart_attempts": 25.4868,
+          "supports_on_restart": 253
+        }
+      },
+      {
+        "label": "e_lond_adaptive+restart(R=budget_limited)",
+        "base_policy": "e_lond_adaptive",
+        "restarts": "budget_limited",
+        "inconclusive_rule": "discard_and_restart_same_alpha",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 2699,
+          "fwer": 0.5398,
+          "fwer_wilson_99": [
+            0.5216019371524895,
+            0.5578925613105038
+          ],
+          "mean_discoveries": 0.6506,
+          "mean_confirmation_samples": 8192.0,
+          "median_confirmation_samples": 8192.0,
+          "mean_claims_tested": 1.6506,
+          "mean_restart_attempts": 62.9824,
+          "supports_on_restart": 3179
+        }
+      },
+      {
+        "label": "e_fwer_grid+restart(R=1)",
+        "base_policy": "e_fwer_grid",
+        "restarts": "1",
+        "inconclusive_rule": "discard_and_restart_same_alpha",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 219,
+          "fwer": 0.0438,
+          "fwer_wilson_99": [
+            0.03692967038039069,
+            0.05187962110660402
+          ],
+          "mean_discoveries": 0.0446,
+          "mean_confirmation_samples": 2132.4718,
+          "median_confirmation_samples": 2048.0,
+          "mean_claims_tested": 8.3568,
+          "mean_restart_attempts": 8.3366,
+          "supports_on_restart": 122
+        }
+      },
+      {
+        "label": "e_fwer_grid+restart(R=2)",
+        "base_policy": "e_fwer_grid",
+        "restarts": "2",
+        "inconclusive_rule": "discard_and_restart_same_alpha",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 323,
+          "fwer": 0.0646,
+          "fwer_wilson_99": [
+            0.056209216990357316,
+            0.07414493801498574
+          ],
+          "mean_discoveries": 0.0654,
+          "mean_confirmation_samples": 3257.8268,
+          "median_confirmation_samples": 3072.0,
+          "mean_claims_tested": 8.5226,
+          "mean_restart_attempts": 16.9798,
+          "supports_on_restart": 226
+        }
+      },
+      {
+        "label": "e_fwer_grid+restart(R=3)",
+        "base_policy": "e_fwer_grid",
+        "restarts": "3",
+        "inconclusive_rule": "discard_and_restart_same_alpha",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 427,
+          "fwer": 0.0854,
+          "fwer_wilson_99": [
+            0.07576007999151621,
+            0.0961389385321752
+          ],
+          "mean_discoveries": 0.087,
+          "mean_confirmation_samples": 4421.5506,
+          "median_confirmation_samples": 4096.0,
+          "mean_claims_tested": 8.6858,
+          "mean_restart_attempts": 25.9246,
+          "supports_on_restart": 333
+        }
+      },
+      {
+        "label": "e_fwer_grid+restart(R=budget_limited)",
+        "base_policy": "e_fwer_grid",
+        "restarts": "budget_limited",
+        "inconclusive_rule": "discard_and_restart_same_alpha",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 3119,
+          "fwer": 0.6238,
+          "fwer_wilson_99": [
+            0.6059989557050451,
+            0.641272876197432
+          ],
+          "mean_discoveries": 0.6896,
+          "mean_confirmation_samples": 8192.0,
+          "median_confirmation_samples": 8192.0,
+          "mean_claims_tested": 1.6896,
+          "mean_restart_attempts": 62.9934,
+          "supports_on_restart": 3368
+        }
+      }
+    ]
+  },
+  "carry_forward_control": {
+    "description": "EvidenceTree's valid continuation: the fresh stream's log e-value is added to the log e-value the first stream ended with, and the claim is supported only when that running total crosses the same threshold.",
+    "cells": [
+      {
+        "label": "e_lond_adaptive+carry_forward(R=1)",
+        "base_policy": "e_lond_adaptive",
+        "restarts": "1",
+        "inconclusive_rule": "carry_forward_log_e_value",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 140,
+          "fwer": 0.028,
+          "fwer_wilson_99": [
+            0.02258709862443021,
+            0.034664075382280675
+          ],
+          "mean_discoveries": 0.0282,
+          "mean_confirmation_samples": 2101.22,
+          "median_confirmation_samples": 2048.0,
+          "mean_claims_tested": 8.2256,
+          "mean_restart_attempts": 8.2084,
+          "supports_on_restart": 55
+        }
+      },
+      {
+        "label": "e_lond_adaptive+carry_forward(R=2)",
+        "base_policy": "e_lond_adaptive",
+        "restarts": "2",
+        "inconclusive_rule": "carry_forward_log_e_value",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 165,
+          "fwer": 0.033,
+          "fwer_wilson_99": [
+            0.0270861329588816,
+            0.0401517870858938
+          ],
+          "mean_discoveries": 0.0338,
+          "mean_confirmation_samples": 3166.7312,
+          "median_confirmation_samples": 3072.0,
+          "mean_claims_tested": 8.2696,
+          "mean_restart_attempts": 16.4928,
+          "supports_on_restart": 83
+        }
+      },
+      {
+        "label": "e_lond_adaptive+carry_forward(R=3)",
+        "base_policy": "e_lond_adaptive",
+        "restarts": "3",
+        "inconclusive_rule": "carry_forward_log_e_value",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 174,
+          "fwer": 0.0348,
+          "fwer_wilson_99": [
+            0.028715914370986497,
+            0.0421172342474921
+          ],
+          "mean_discoveries": 0.0356,
+          "mean_confirmation_samples": 4226.0148,
+          "median_confirmation_samples": 4096.0,
+          "mean_claims_tested": 8.2798,
+          "mean_restart_attempts": 24.7592,
+          "supports_on_restart": 92
+        }
+      },
+      {
+        "label": "e_fwer_grid+carry_forward(R=1)",
+        "base_policy": "e_fwer_grid",
+        "restarts": "1",
+        "inconclusive_rule": "carry_forward_log_e_value",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 151,
+          "fwer": 0.0302,
+          "fwer_wilson_99": [
+            0.024561212033474302,
+            0.03708413022998496
+          ],
+          "mean_discoveries": 0.0306,
+          "mean_confirmation_samples": 2105.203,
+          "median_confirmation_samples": 2048.0,
+          "mean_claims_tested": 8.2448,
+          "mean_restart_attempts": 8.2248,
+          "supports_on_restart": 53
+        }
+      },
+      {
+        "label": "e_lond_adaptive+carry_forward(R=budget_limited)",
+        "base_policy": "e_lond_adaptive",
+        "restarts": "budget_limited",
+        "inconclusive_rule": "carry_forward_log_e_value",
+        "metrics": {
+          "episodes": 5000,
+          "episodes_with_support": 114,
+          "fwer": 0.0228,
+          "fwer_wilson_99": [
+            0.017961641008791704,
+            0.0289033171183321
+          ],
+          "mean_discoveries": 0.0232,
+          "mean_confirmation_samples": 8192.0,
+          "median_confirmation_samples": 8192.0,
+          "mean_claims_tested": 1.0232,
+          "mean_restart_attempts": 63.0,
+          "supports_on_restart": 59
+        }
+      }
+    ]
+  },
+  "run_time_seconds": 388.22761654201895,
+  "cell_core_seconds": {
+    "e_fwer_grid": 86.78738483949564,
+    "e_fwer_adaptive": 33.36415129643865,
+    "e_lond_adaptive": 41.2634764991235,
+    "per_claim_e": 42.470971248694696,
+    "naive_peek": 45.95921441470273,
+    "e_lond_adaptive+restart(R=1)": 95.17365866585169,
+    "e_lond_adaptive+restart(R=2)": 101.86822995415423,
+    "e_lond_adaptive+restart(R=3)": 130.02680145797785,
+    "e_lond_adaptive+restart(R=budget_limited)": 294.8252297535073,
+    "e_fwer_grid+restart(R=1)": 208.97817166813184,
+    "e_fwer_grid+restart(R=2)": 308.77654941612855,
+    "e_fwer_grid+restart(R=3)": 379.4747635386884,
+    "e_fwer_grid+restart(R=budget_limited)": 654.4580109999515,
+    "e_lond_adaptive+carry_forward(R=1)": 59.23068124207202,
+    "e_lond_adaptive+carry_forward(R=2)": 89.95141337218229,
+    "e_lond_adaptive+carry_forward(R=3)": 122.22402879211586,
+    "e_fwer_grid+carry_forward(R=1)": 161.95217933109961,
+    "e_lond_adaptive+carry_forward(R=budget_limited)": 239.9290386714274
+  },
+  "workers": 8
+}

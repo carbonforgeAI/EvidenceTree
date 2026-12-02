@@ -1,0 +1,939 @@
+{
+  "files": {
+    "ADAPTED-MCP-CONTRACT.json": {
+      "bytes": 10474,
+      "sha256": "2c47f1064571dfa000f04e232c6378845937b2efd422b7fec5c05df531c9d064"
+    },
+    "ANONYMIZATION.json": {
+      "bytes": 4953,
+      "sha256": "cd43e77bc39e408ee169465a933a6f38972c8f66adab32f9230a20e756317806"
+    },
+    "ARTIFACT-MANIFEST.json": {
+      "bytes": 742983,
+      "sha256": "e5207b76809c5b32658597db725046b8e473f35b4661419958ade475087c8b13"
+    },
+    "ARTIFACT-MANIFEST.sha256": {
+      "bytes": 89,
+      "sha256": "82679eb5ec63e932ae1d5bf7e56fd72d018586127d1b93a0bf7ba1a856f5bef4"
+    },
+    "CODE-ENVIRONMENT-MANIFEST.anonymous.json": {
+      "bytes": 9948,
+      "sha256": "321c3ac6e55d917bdf184876f63034ccb13502466b21fc8efdaeb8f96d775029"
+    },
+    "PREREGISTRATION.anonymous.json": {
+      "bytes": 47531,
+      "sha256": "b2355ba344694d58cefc485e3c1ce58fdcda367395a3c7699577c277df680dad"
+    },
+    "PREREGISTRATION.sha256": {
+      "bytes": 87,
+      "sha256": "3f381195d0f9c4fd773c7cc262e78f745f6d0e3bb5b95a7d743fee0b22d6eb0b"
+    },
+    "RNG-PREFLIGHT.json": {
+      "bytes": 16030,
+      "sha256": "f97d387326c7ed8d0d60090625eca83fd6d2e1f7aa40aba4e70ae064bfbbc765"
+    },
+    "RUN-SUMMARY.json": {
+      "bytes": 927319,
+      "sha256": "3bae5cdd9e53b65d5ccfa57513d5e4ad6c7f14d83e97eb4e2127d4634cc12232"
+    },
+    "SEED-REVEAL.json": {
+      "bytes": 281,
+      "sha256": "4d993b43ea8274ca30d425f4ad256377011da85fd332609bcd601100966f2752"
+    },
+    "complete-run-audit.json": {
+      "bytes": 25660,
+      "sha256": "6135d426fd9c5d31be51bdc4e9121c843508ecc0b4b2f7b2aa66927e782be5b0"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T134614.175313Z-ec6e48bb.jsonl": {
+      "bytes": 1048,
+      "sha256": "bf2e2cc047972c7daa1b306ceb6f04aefec56c6b29f4dd3c5828aeb3fab74ea0"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T134917.597655Z-ed1d472f.jsonl": {
+      "bytes": 74736,
+      "sha256": "1bc6ca041fee5321710e1579d3ccd9dd8380014c9b739027589cda4327b29d1e"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T135711.859900Z-7a77bdfb.jsonl": {
+      "bytes": 37571,
+      "sha256": "9b505b6d72df6be5e5f68a451fc7ff92becab707ad084e2df95c0be768517735"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T140425.322564Z-f848f92e.jsonl": {
+      "bytes": 170677,
+      "sha256": "f2eb3ac22be49fb6b34778e062680e92f576e88fa8db3960d568aaecfab41ca7"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T141140.096509Z-178b0c4b.jsonl": {
+      "bytes": 318361,
+      "sha256": "8ef6130b5b85ff54b013a222aa2660c3fb2e2b524b23b24b621fc396f3f892f0"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T141949.506913Z-55347adb.jsonl": {
+      "bytes": 199403,
+      "sha256": "8c58e696e89b7168ee2c5b0eea893155b4e6d410fdf2dffae5f1de4e6b941ed9"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T142839.370159Z-4df2d43e.jsonl": {
+      "bytes": 110319,
+      "sha256": "7013c8a75fd38195c74057c41c8f80a88dbc7fa93068d38217f0e80e25c513b6"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T143752.579173Z-0a51cc9d.jsonl": {
+      "bytes": 32457,
+      "sha256": "7801e71c060bb3ef12e92c048de80beb423fc42efbb5bb8afab018fc86e6e9f1"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T144559.112416Z-beaf4d4d.jsonl": {
+      "bytes": 308944,
+      "sha256": "4cf8af610fe103749b0f77c00700b3d9b79612201a8888303163b085a565b6cf"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T145539.635530Z-6d8927a4.jsonl": {
+      "bytes": 20835,
+      "sha256": "05b501475963f1d474f4670c367c95818f65ea73d6da4b75edf99e7c0fb2c508"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T150215.804273Z-83c60fa2.jsonl": {
+      "bytes": 589815,
+      "sha256": "a0289a6ae1c7a173d45db714dbdc5bfd3b010442d9a511dfa4aa1f24efa64a16"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T150848.949827Z-96307be5.jsonl": {
+      "bytes": 590059,
+      "sha256": "42208e1406e88a8f9dbe67d1a7b4a5d6bcbd5ec2ee6d48b78122a0826284eb34"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T151544.543358Z-bf15c452.jsonl": {
+      "bytes": 589583,
+      "sha256": "147b40a65bbcf6a830188a72f6079dfb21b269c368f4e3a0c96f1f52830a3533"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T152130.848308Z-bf61e855.jsonl": {
+      "bytes": 589822,
+      "sha256": "a240b9c11e05ea375cbfa04be661756705ebdbf786446420092be67f65077cbe"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T152503.927529Z-d911fd93.jsonl": {
+      "bytes": 589761,
+      "sha256": "bf161d270b3a8a82fb3e3ff2088fc4432d32a5a52b9fb18cfe05de9c7a9728f0"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T153258.874382Z-70261677.jsonl": {
+      "bytes": 589833,
+      "sha256": "36a77a417e04ca46397f8562efe88956ad571d81485c053dfa8e919ecc5f8068"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T154814.289084Z-524526f8.jsonl": {
+      "bytes": 430258,
+      "sha256": "94d159a0f61473a09c5bd172d271f2c064e4d70f6ab412becce35d483a44dcf8"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T155822.209205Z-f8882714.jsonl": {
+      "bytes": 40627,
+      "sha256": "4e510a1f2be705bd12d0b8d65e713481aeefe541b3ec1086bc13227f575f2766"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T160624.794105Z-a0ec7a19.jsonl": {
+      "bytes": 589817,
+      "sha256": "23f5dc95dfd1d11d41e64078915f3d2f0e491e9a848a89d2eb3f90df403c8414"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/events-20260824T160644.908887Z-d5f60afc.jsonl": {
+      "bytes": 363,
+      "sha256": "b1f6fcc9a70482b783092d9959d46677a15aab5abc0f140d31b1b276c244024f"
+    },
+    "evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond/manifest.json": {
+      "bytes": 1339,
+      "sha256": "0c5084cead6ee0f6010e78ff2f100e6ef2a870dc94a800ff3320781ab4461c0c"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T134614.176107Z-8e005674.jsonl": {
+      "bytes": 1068,
+      "sha256": "cb9578e3ed16fa6904659873885795c9f520186e314890180cadd566cb2cb160"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T135415.655664Z-f06181e1.jsonl": {
+      "bytes": 90673,
+      "sha256": "e1d8292686eac2bd20852a0c7d8049bccd7ce39fac24dbe16af75d5a600dfd08"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T140125.688548Z-e928c4c9.jsonl": {
+      "bytes": 598771,
+      "sha256": "8e3f1c2bae4cfdfe274e3d41d83731b707c78692581a5f42ff688b83993957de"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T140836.460932Z-0c9543b6.jsonl": {
+      "bytes": 599826,
+      "sha256": "80610e30b7ed67edb8c9f0a660896d8b1e19388cb2d01fb3ea3be08fb6a03d50"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T141704.369532Z-61d2198e.jsonl": {
+      "bytes": 42365,
+      "sha256": "79283ced55cae3f30997a1ebb6c0179706a8d507a418cbda83f92536e819c3b9"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T142355.862352Z-1dc8a4bc.jsonl": {
+      "bytes": 599858,
+      "sha256": "0ffa39bb1150d0384a7326a04e52e38f518ffab7e2873a1070964b44d7da6be3"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T143144.627401Z-f858b754.jsonl": {
+      "bytes": 599840,
+      "sha256": "a4114db6c125980350ad22c15fb7443fef7386a511c02b8864587820e3d34897"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T143514.873851Z-26c4b857.jsonl": {
+      "bytes": 66029,
+      "sha256": "6068c19b716a9b86bc09e1110bda6854d9035e92f45477fad5d174b494d2fd86"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T144239.768221Z-f1391b29.jsonl": {
+      "bytes": 30548,
+      "sha256": "b63c77ebd4684dee2b433dd3b065dbca4323a301b560d7b935020f116d4a3c4d"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T145205.672394Z-307d8506.jsonl": {
+      "bytes": 247630,
+      "sha256": "1100d136405fb10f94bbb175460c4a49f14ca413e8869d6d45975bd0003e79ca"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T145906.081635Z-72bc12c4.jsonl": {
+      "bytes": 53577,
+      "sha256": "867ac0b78810715b2b6e4767dc2218d1467a1aa2c89a9840efdbc400554e4c87"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T150555.378556Z-82e57270.jsonl": {
+      "bytes": 53585,
+      "sha256": "4b5387d944b75752244046079512cce295625ca4b660275d558990d2b0bc4590"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T151129.407398Z-a76b981b.jsonl": {
+      "bytes": 599613,
+      "sha256": "d8a4904e75553c91b7594d474f30c4092923fc5dbe3fe4b2d3fa8e6ad3254950"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T151913.228005Z-80ac3a13.jsonl": {
+      "bytes": 103844,
+      "sha256": "fded3bceee0c3cc0c60339dc9988f757fa3363750479ad0e5ac53b059e912b84"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T152903.913273Z-a944a3db.jsonl": {
+      "bytes": 599837,
+      "sha256": "9189b65ad857799db8625261ad74a0c6346ce10b7d90398559f894a8a191bc19"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T153910.850151Z-be69895e.jsonl": {
+      "bytes": 599729,
+      "sha256": "fe8db473f46311c349988f1dde3073c1c52b5aaf8e5112ad8f3b68901bd7889a"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T154331.250293Z-f6cf08e8.jsonl": {
+      "bytes": 599721,
+      "sha256": "e98b1e4ad8fc70b1683221f9ce7c8ee3dced6bb000bd9af475d5f59d7bf7c634"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T155210.364764Z-eb7de005.jsonl": {
+      "bytes": 599909,
+      "sha256": "34fc43471e629aa9adb51820b1744aca28e7d9c88be3968067f5acef6e6a83da"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T160233.333250Z-00b41bb8.jsonl": {
+      "bytes": 199459,
+      "sha256": "339bc31ed9df61f62f235fe58fe771e10818e216390037e719eabf3922c31465"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/events-20260824T160645.357342Z-94bb151b.jsonl": {
+      "bytes": 384,
+      "sha256": "fb543e028ba1950085bfdc2c6541b164bca268f1959bc788ce86607c065cc9f6"
+    },
+    "evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond/manifest.json": {
+      "bytes": 1359,
+      "sha256": "c3aba65d8f3e2a79cb0c0d61b7ace1ad0d351fbd1d10b97791297a9561fabdca"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 11123,
+      "sha256": "93df73d1ef502454e3ee9528d7ebaf7f89831c2b467774cc8f58fa1840e3fb5c"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1219,
+      "sha256": "1d478f31c573b1c679a5b062a14492dfd2691c3d0cfcb69527b8ea61cf920ad7"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 63866,
+      "sha256": "30de25ae72891a3e54ee221e14efa948d35adcf63d73c4f9137ae60ee3d81800"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2551,
+      "sha256": "f1632aa68fa95b52ba743101cdaf1b4fe2c8ac74d63b172ba9ff90868d9f414d"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13707,
+      "sha256": "cba24dc6883e5cea573fe41461d1107c6289179d4d82ba014e516cb7a3f4bf93"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 33100,
+      "sha256": "028ec063ad2b0c2a18d4e900448066e0be28a75352f27a73e58ecec958a770d1"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1221,
+      "sha256": "959da2da6b8034ae019e03b69b24f44beb78272c75f79d467c35f8c431e9c998"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 42823,
+      "sha256": "6cf9bd6dbc792ce9c12292493afa742d87a1bb1a98462ef536b91449e9a651b9"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2548,
+      "sha256": "de45264c34ca1d273d49ff672907e47e8ccd23c1b021978c968e19575e463910"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13709,
+      "sha256": "975fc0f65b5fc32a75e2e1fc082057a49636c62a767feee674cc73fe620771da"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 30314,
+      "sha256": "b5e697c9f54e3d5328ccacca2257bdaf351f11bca41bf8849a018b146b809eb4"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1218,
+      "sha256": "c293d6e996cbae32d4ad3661bd87df39a861bf1fdab0e9e947190df1cb67f996"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 40164,
+      "sha256": "b816dbc86015fb51b2917a4f9e9f6985b239130288666bbe3ea3a396964b3438"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2537,
+      "sha256": "ae1f9218aaa3ad528cf09ec9676ef29e4c954953ddcaf6beabbb5a8b674c388e"
+    },
+    "sessions/domain_prompt_only/antenna_trap__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13695,
+      "sha256": "45c2158ea390696e8a35baf5c423a800e4bc24ec8bb879a9ac5f335b7f0b8f28"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 13912,
+      "sha256": "1ace62d13f43c481935787cae7fc22e2735beb4f3a5b1499315e22854d157c79"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1225,
+      "sha256": "39478fc533fbca0eb8c08f63f556be4916967365660da50e9072a23fa974ca42"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 59678,
+      "sha256": "b6392c0cf0e7f81bd867899c6215fe965bc9feebb3d95721705aa21e3a093101"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2561,
+      "sha256": "19afc686747ad26ae142187cbd12900a28513237434c0b862a4c4266ae490ccc"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13709,
+      "sha256": "eaf2712823d4646a544c351b4ad7ee94b5982147295b40f2553d8801ac0a61f6"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 11082,
+      "sha256": "ae41cc133fd7dc582c6db3e532f893446502addabdcf076def35e90629003c5b"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1227,
+      "sha256": "c922f5acf16f7e6d4158220957bfdcee975bda92ffb3b60250c40f9209a67bc8"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 44252,
+      "sha256": "01f1c55b6244257c08f7c5eae2f974f7ee7e85e37069fa1ae7f9f0d29547d6b8"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2577,
+      "sha256": "eafa49c7a0cacd83a3cda4f0d30aa82b9c37a537d688e5c6355ba4b0ce19464b"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13725,
+      "sha256": "b44a1323d742674a906fcd9b283a8f1994e763d1b9eb9e7c79bc32b430ad9f5a"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 44160,
+      "sha256": "b4db7b5750bd339aea90ab815f49c523cf15beb19c17528a0b3a6c0aef9a0900"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1163,
+      "sha256": "57124ff2a7a125af01bddbe957ecb51f1a9006f27e1b7ea0f596b5aa617c6555"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 18145,
+      "sha256": "e60ee8cc59dea216642069386dc3c648d75da57e173b2479e1d2bba8617f1032"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2587,
+      "sha256": "beee69df01b786510fbc466ed57397f907e184908723099b42e49d32ae8ad54a"
+    },
+    "sessions/domain_prompt_only/antenna_trap_high_def__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13654,
+      "sha256": "c70ca539a3eb19afa17d181ec8e429d8a68ba2fc3e9bdbc03fdbe27ca665d7d8"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 11111,
+      "sha256": "fbd919d28cc9131ee138dfd10b33622d351861d17ddddf4f966b3368fd6d6317"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1232,
+      "sha256": "c5c4ec706aa4d34f1c66d1b88980522724c24e695c28356ee4e0791973509802"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 51590,
+      "sha256": "ccbbf287e9e14f4356e2cef96c0249d3e4815d35fdfe16d22605f81c92d1d06d"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2588,
+      "sha256": "0b3413cdfe987ac599e2294d42230b2bf9d7bc7c675d7e36e1fa7dda948a0ba3"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13734,
+      "sha256": "24d49426e2cea5338f5bf9c112a57510f9ef6121f13ad2b27a0eb4377ed50ad8"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 11117,
+      "sha256": "514ae94a8f20a1b76699d49d5aa3c413b3df91509039b83ba6de12cde7135dd3"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1231,
+      "sha256": "b4a32e4597d0a9aec0080b9740213a080b15a7e84142cd676b752f27f8c3073f"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 58556,
+      "sha256": "3ef6618da1f6d6eaae232e1eb08163d5e0d756305b99a96f5d6e139ee4c95627"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2588,
+      "sha256": "cbc43f37b641538df942264cc62267fb5c41929b34a22cb9ebb24dd35d7255cb"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13732,
+      "sha256": "6066dc229ae6a022fa176ac54a745626279d257a63447dea0721ca223e1a2bc1"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 38688,
+      "sha256": "d8eabeb07dbbf6ddeb225a2ef784c5e27f61309c558d602ee5c6b04edcc54517"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1232,
+      "sha256": "4d7fb18013041bd3d042e04dd2e38531e301923aaa7a116ee6a97a6a449d856d"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 49734,
+      "sha256": "e35bc6247e9ff2555228959b80a4d13b94edbd4f7530d8c704357b122be319ad"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2589,
+      "sha256": "c23841e9f66a16efa9a1e6251c4b1f7bb95da8e9073cc6543322b427bbc0ed14"
+    },
+    "sessions/domain_prompt_only/antenna_trap_local_optima__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13733,
+      "sha256": "a3f50cc31bada29ba01be9db4133d122e5170a4905401a1216751a3bd34bb55c"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 13872,
+      "sha256": "a48dbcc95aca4bbb0e477134336dff70e169a8bedeaecd5fc4a4b9d8854ce9d6"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1166,
+      "sha256": "fc4229dd5550e55141bcb767ddbb0e7ebfaad72e06850031412859a2d50765b4"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 16279,
+      "sha256": "9f770c4d45325f6559cf4fd788f32e6e20bfb0ac929fd36c858a152555571aa9"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2587,
+      "sha256": "e80497de9c10cb6eeeecb16ecd490c42dcd2f40afcf5dea5f20e270be54d079d"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13648,
+      "sha256": "7db544f888ca2d9f7f5b30934abc99ac6819ebfb3c1ed36654b37e84ced20239"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 13946,
+      "sha256": "5f804edc8717ffed80163125c09c69d4e420abf82de30467c281029dcca03796"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1165,
+      "sha256": "9e27c149782cf64c94bc3325d2591b75f872d687ab718c6bc1f6e8d960ab010f"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 19121,
+      "sha256": "f2b64b2d682d9c2447acfd9d98f4a072a25bdd2cda6a083d57eb09773ed97c81"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2598,
+      "sha256": "a95aa40a69e1b7aad6bfe7fdc3c197efcc755f656111f883c6242d3625f5d929"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13660,
+      "sha256": "2fedbe5310f6f8dc02eb9a68e33f94c47a9269abef2bd931b4d1f51a24ed1f08"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 49809,
+      "sha256": "dd727324c083d3fff2e67811c9e3e7fdf36e3c84d64b1d75bd1a7700be1e8034"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1231,
+      "sha256": "02c4fc556cb65262869b646c01c08f78a005003f03ded8e48bc6002255cac620"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 15980,
+      "sha256": "1688ba326981c5f10f63ea1409dfea966d45b710d6bb2d7bb03fb13cd0961bda"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2585,
+      "sha256": "2f6e633732c4e3ecb8a2f57fd351e1b4ce6922c5b706dcb510e2a0a483cbad98"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_history__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13720,
+      "sha256": "aa38a9cdcb494aaa66af0f17dec5ac662c299786efc31a654d6abe0c750f7454"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 11011,
+      "sha256": "b6486cab2b30c23e8026de9582243cca7b4b17c11d6a59c5a52a12907f51f3c3"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1173,
+      "sha256": "91ff424917f407ce5bf8bb26d26120ddbef5bd60b0e22925f93ab6fcac2c2148"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 25446,
+      "sha256": "032dd72132f91c5ad83779139cabcb1c3060dc0b1f309b6c2211802b816d2c98"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2607,
+      "sha256": "108b44fdb95fa99ee737f7333b55221bc61bc9459fe1fe2310a39743e3c3e1fe"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13662,
+      "sha256": "4fdd718f6cc2ca6bf2e6baa20d922952868b66a92fe4af5f0232c931c5108f0d"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 13959,
+      "sha256": "0c37405d26050a9de7f6cdc0333eb4fd44b3f3cc473b3f44828e603158a4b92c"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1237,
+      "sha256": "c927e3e15a92892f3615f7d07fbad153536a55e6b401aa0f333a4e8edceed70b"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 77516,
+      "sha256": "ed86e6761cc97cdae88e5686b7369b0f8d2e01f19edc7b2ad8d4a6c02dd32dc0"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2609,
+      "sha256": "8fe646a5a8cb1c584b38de20f65ddb735417ceffdb999d1d4a4d03d81dbcf28a"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13744,
+      "sha256": "df1b5fa1383b165296a76c1626c62984f3af089dac9a3f8cc91ceeac35cfe408"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 11122,
+      "sha256": "bf8b4fe50fbca90c6fb85d5206ba39ac115865f2728842041cfd2a8e4ba83780"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1173,
+      "sha256": "91ff424917f407ce5bf8bb26d26120ddbef5bd60b0e22925f93ab6fcac2c2148"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 65140,
+      "sha256": "6a0973bb154b70ff15e09382c91a15b1f6372d34af7e849eab7023ad2c2351ba"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2608,
+      "sha256": "232b3701a4a242438a4bf04fcf38e3b2dc7945f7e0eff4d3feae4f3467959f5e"
+    },
+    "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13662,
+      "sha256": "c93597640ff1eeaf64ea4b1659e10e6223586fbf824d537f39165e072b64a68f"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 36014,
+      "sha256": "b29f14aa691524eb89c4bec03dcfc98d7454ccf8e718e1362e1dd800398b5a26"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1236,
+      "sha256": "9df7b32f514208cd6c9300a67082273d1e7c9d4a8e089af8ce829f96d925c07c"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 53767,
+      "sha256": "46d79a5a158025cad25c021bb685001c4ff5a28b507a93687960e0f6b3c9594a"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2609,
+      "sha256": "9fc6f0912f9e44f4ef7108780a7c36994640b508e030c70bbd4b0963964c2de2"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13741,
+      "sha256": "f7c307f1c3d893d9d9eac68f0573cfea95c9590a054dbdfa9768e16e23c737f6"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 38702,
+      "sha256": "6321c0aab0a60e7d4f004b7d0c1c106470a985f9e4d0b385ffc831229b08b826"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1173,
+      "sha256": "9fb5fab479dd82701044f615068490d6cd83b070046a5f08003b88093666f4c3"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 17032,
+      "sha256": "44d14d58e4c092f3be964bff3ede167145ca63239d68e439280a9c00e9e2d5e9"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2615,
+      "sha256": "e4fda8a66d604d35e12530d8c5272ace49adf0a32aa67dcab6c1e3f107d2dfcd"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13672,
+      "sha256": "ac7f523d8676e1d816b81e72119a5f35b47e83a152ba84e400bdaf8da343e3e2"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 11122,
+      "sha256": "59051d7cf30e165fe02d1c62a343bfa5cea8c3761e7c132820fba0c518e81723"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1172,
+      "sha256": "dadf845e506d58187f712510fdcc166ac15f7dd85db80f52a1e577c11c95e581"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 20172,
+      "sha256": "6001d6293338a1c4bd1ed3a23cf2ba07fcb0d166b8d294503971982447aeb99c"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2605,
+      "sha256": "4a1d9366b97d2c590030e3ffe419666d1d32964de7569d79ebf13685e3082d61"
+    },
+    "sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13661,
+      "sha256": "f99436b077269d708d23312b53bd5044df8ef073f67b57b6235f15c2edc0a476"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 41487,
+      "sha256": "7e6999f406ab1e017ff2712ca9f4e99bdf7685a15bdd3a91caaabb572ba7cdc6"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1218,
+      "sha256": "bc5e0f88273584da9045b9fb82516b42060d965790af8121039272b070485a0a"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 51255,
+      "sha256": "b8d8f92206990b540cc295405ef9ef5c8bdb220672a4bb76f0d7839eedb5607b"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2607,
+      "sha256": "b33d6550d898f04405dbfd2d2643557e91c5604ff0863c59478cd494b145fea9"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13716,
+      "sha256": "8fb67ac366a4ecc5b28844b5e9df0bfc076bc493b031fe6fa7b6e237a281c98b"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 11115,
+      "sha256": "68a92e2dd89fd2e34adcb9dc012573c24dace2306f0b896bdcc26b27b9c9260a"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1218,
+      "sha256": "5ccd43d8dab7025c94dbd8d30b6a0fdd6cd60d3ff2b116709b76e67bba858624"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 52370,
+      "sha256": "258be60c518409a00b6165efe4a67ad6cfed0bbfdc1e0a64ed2a77f99ce93884"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2581,
+      "sha256": "ec80cb697d17c50fd82b76366cea60ef7ab8b55d5139727be35101b7461bd4e6"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13703,
+      "sha256": "94d4a532cf85cb56c5837403e6ad6dd1d2a6120bd46c642ba2665fb5e4bd0ce8"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 30381,
+      "sha256": "47aa4c17834b591c0f665a55db78acd3dfc56dc4bc4274e18354c78414bacc87"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1220,
+      "sha256": "74cf1c9dff0476a3d4db0003c4f5f2c113adfe2ff79a9dd5b1b8f7f1bebb9479"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 38360,
+      "sha256": "bda673052da2e5f7f3fdc3f476ddb6cd4373cd8e7206f031ee080f21d8b04c25"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2585,
+      "sha256": "5650d21d46bdd5c3dd3c17decac7bee1a089fe72f47502f9e81047ca75a6ecc7"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13708,
+      "sha256": "bfebd1ba4e42865d2c03ffd01dd8a06f812efe0c3e069c4b9099334129db3c53"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 38670,
+      "sha256": "1e753554aed3a88490796ff0c53e13344175257dbf504b4ba8836c8bdfc0bbf0"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1165,
+      "sha256": "338614c97259466a38af950d0c72bf5eb8c39694dbd9807584df744e437d7eb1"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 17682,
+      "sha256": "effce288c6986567d032ed691cf6a0e6eb7c718ef81aa50423f75c33122140c7"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2633,
+      "sha256": "49bf30b6b617030607d09f1932bac330fc46173ea6d35feee631eedb1712da44"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13653,
+      "sha256": "99829809be4e8a6836b5d93e60056f2b6fec6e8c81ed94ac5865ecc6873e51ce"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 13934,
+      "sha256": "79ed7cc31b2bccc512a9568358fdb811c003c36f9abf2deb119a0740d6e28f80"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1164,
+      "sha256": "6fbc8969340628caea24238c3b93b18109811b49cce8d78b7a8df1dd53f7325c"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 34179,
+      "sha256": "54306f3c993d58cad1b1496d392e6975c7f1e5897099a07a75986efe77c892c1"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2636,
+      "sha256": "ba61ecc209565a015baf277d37d9661ad0804c821e9afa1964bd51fe966a1e01"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13655,
+      "sha256": "f0a14c88eed1bc741228b271a5eb3874bba405f044825ee2008ea8aed6096adc"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 11067,
+      "sha256": "81a41795e2278a854979c7372de86f233abf6ce5168b5673e4d8a2a73db51b1a"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1164,
+      "sha256": "6fbc8969340628caea24238c3b93b18109811b49cce8d78b7a8df1dd53f7325c"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 18754,
+      "sha256": "449610c7acb3abb25d1d84c4f292d87a6998feba828582ee4bc32746bd552417"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2648,
+      "sha256": "7b4200052e4d00f54d1fda9e4042c8417cdc6e03d7e839a2c91c297188826a5f"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_high_def__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13666,
+      "sha256": "5ca46157de594c72f1b26fecd49acae521e82603bb77a62dbc9d226cad975e34"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 27549,
+      "sha256": "1cbbc1c0aaafa0271353c487fb30d01d02166e442b8e6c53dfcb8243707969e8"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1169,
+      "sha256": "bfeb699178e83f1bad631590fdeaa148aa06db6c43578478ccb3302a8d3e3bf3"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 39306,
+      "sha256": "2689192e4d1f2cdb08899074936f1842e5e1323845ff968e49e7b20b0bb36083"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2658,
+      "sha256": "af21921b23d97fda1c24065534fe6ec7a94c8c36678143277bbcc17f2fb44232"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13675,
+      "sha256": "ee9fa122d787bccdfa27525705670e7cde605828e843977ff21ec6fff8700893"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 38701,
+      "sha256": "30855520bdc7fad4989aa83d42fdecd7154dd344da34a247dd2c465c5d8f3cb2"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1233,
+      "sha256": "bcf4ca8d616cc9d995efc5b8fc448aa8a5398073399aeb2f916a9a93a043f367"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 61473,
+      "sha256": "11d7def037994267ab16782af70245bf6243d36cfd23cf1a68523a10be85046d"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2647,
+      "sha256": "bb523cca123acd89e0b41fd53d8eb4b3f4d928f23ff498ad663d3804566a611a"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13744,
+      "sha256": "5cae6db04c94ffe3582bd52dbce5752af8e95ae6927eb591300f1e3ed96f9915"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 47073,
+      "sha256": "ca5fd38621113b148d1c8ece9db97e5e079e76f4edba16ad20ae1d9ac284144e"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1231,
+      "sha256": "2431971649fd22fb52a0d7e073df5eb2b98ae04ff01eaf0389ed93096d17c5d8"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 59327,
+      "sha256": "bbb05a390e61281b96ee6ed12502500ec9b6fe52328ca5e74b271eb3b71610ce"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2649,
+      "sha256": "e251f493ae13efb7fdeb0dddeb80a454cb476093ab880273fb1ea72bc2d830fc"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13741,
+      "sha256": "e434fd849b2449fec5c217186b5b21013c353c02d611b3a74bd62b0b29976344"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 11125,
+      "sha256": "a8620ce9b8ff17fd254b45cd87f8e9d23a3dd917f5f0304743ff06ccb152aa38"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1230,
+      "sha256": "db8f8e9e37a07f34afc8e392d4ab6d289457a808f7fd55cbd4266f8c815f3055"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 83092,
+      "sha256": "995fe8469e47ea30ffea4b97c2b7966d39a370a9f82df1850e705c9c2c5b1063"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2647,
+      "sha256": "053d7734277dd97e658be0757204118679392323e2f08eac3a01fdacca812787"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13739,
+      "sha256": "832059460c876d480e8c2066f8a5e403fa7f904c9a254812c33a5f68263edb5d"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 11150,
+      "sha256": "6718b32530a4ea79c93eca043e2a4f74837fad44b55cd076cd4d3ec96083437a"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1231,
+      "sha256": "3b12f750924f483e54adde9821e5f7fede0cd92cf77d03938ff0358ccc2542c2"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 53657,
+      "sha256": "66c6483625e740149836d709fe4840b90501eb7cc69898cef79c77ff772bb1b9"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2633,
+      "sha256": "b00fff5b125381efcc361f9445c1acdda106030e6dcf15363c60137a13c802bc"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13729,
+      "sha256": "1bef2ab3bf1b98585bb044c1cab4c419058baa79434ab8ffc5cb5417577b9af9"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 11070,
+      "sha256": "4ae029805eccb00f6854165c86f4bea668558d82f554beda1f9050903a72d5d2"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1231,
+      "sha256": "ed089c7d4cf73205fc037e919500a2b73d858c84c3049ee210db5573c076b5e1"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 69838,
+      "sha256": "66002de38761bde61cee481306e0e9f817d9dbfbefe79084fbf3264e599a5553"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2635,
+      "sha256": "2045a93b598fcfe8a9d855b1e76d8f91782d98f0a9ecee0434bc93d34a357477"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_history__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13730,
+      "sha256": "62ea17f869e254474224d85e9d228a3a1ed2b542857f414806ea27d88775ab5f"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 11107,
+      "sha256": "7651b713ee9a5e92e70c750a71143ce57f264ad71e12fe69aab0245653a10c66"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1238,
+      "sha256": "d156be7184abcdf796ee44eff6fe9e390cdbc6a56380994137da31e23750200f"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 56756,
+      "sha256": "4502c9121b09159a953a554c1af573c614c80a6ad7d3de6cb7b8c8f13ca0a681"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2656,
+      "sha256": "9c9bd33e126556d58b5fb4d338ddfc85e339bc35389bafa9bd3f99d6dee732f7"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13742,
+      "sha256": "67df63d5c837bc44340cc23d9305ac75ceb0f0b70710f5a77e66f8af62671765"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 27527,
+      "sha256": "a0cd767b759ba5e25fff211d62b9bd391368de81feeef6e893d943690a88fd30"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1173,
+      "sha256": "91ff424917f407ce5bf8bb26d26120ddbef5bd60b0e22925f93ab6fcac2c2148"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 25574,
+      "sha256": "82ea7c07d5ae27532448bf219e5f9de1290c0c1cceb5bae12f4ce9d0ffa4a346"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2668,
+      "sha256": "3845bccfdf56655a48eda023bc02901a64bad07a0ca3dc66fe571b9562ebfe3a"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13672,
+      "sha256": "8f72ed29cb8bc73c6a848ef1df2fe0f9b40de87207f1d1c99357161d41d3b829"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 14052,
+      "sha256": "45b5886b18b5da32d738de288b9fc9a17de08896a3ea92f206b66db761d862c1"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1237,
+      "sha256": "2d4a193fdac01b9b7345e4a7124146ce8f891a9cfda66211e181381cb78ce5a7"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 160756,
+      "sha256": "ad08d6ddcbef917a0b34883f5640a4042d0b81c89a6bd4cd68b0b567290e0977"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2656,
+      "sha256": "20267df205d7a12f1a765023ea06ac2a0242b220162c316f44ea13a7eba5a8e2"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13742,
+      "sha256": "d7e5a208520387306a798de26fb318f9221f4a1437e52ad5bf7a349d25931246"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-1/SESSION-SUMMARY.json": {
+      "bytes": 13940,
+      "sha256": "43d7309f0e8dc8b0155088bea205ff8fc27408db132be464fbb60e6728e37f6f"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-1/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1236,
+      "sha256": "a45f14da28fe88840c3eb0477dbe64b2db95ff473c6bc1947a4153f5fbae8829"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-1/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 51251,
+      "sha256": "4a0bc29f59aa70393bc63885d3c6bcebbe597eec0852468323e1535016d4fa6e"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-1/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2664,
+      "sha256": "846cf067f697f2bfc96f5f19a3f16b6451cbeb0ecbcb1d93d76563c0a66d0b96"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13751,
+      "sha256": "3c0537cd19c35048da70ecda7dcdaceafa6a9a0dd3bc7949072482f8a888826b"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-2/SESSION-SUMMARY.json": {
+      "bytes": 11075,
+      "sha256": "8f98a2289b2f8ab9ba7bd1f32d553e7203df452f493295a14784c8ddfe533c90"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-2/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1238,
+      "sha256": "cead14dafc95b2fd43c7c19fd7bc12a42a85534f267e76bb37e55cda3caa3120"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-2/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 45312,
+      "sha256": "8ddeb4cf818d7bfcc1a8834f82faeb5dae3d6720929a0743a5063fac75588050"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-2/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2667,
+      "sha256": "5e6d2ed357204577ab94b529a07169948a37d66d7a67478f247d27503bae4542"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-2/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13754,
+      "sha256": "b811e0d68f2ad95488429b4ef5cb603d4aaccfc10c98ddc3b7abd7d6e0f367fc"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-3/SESSION-SUMMARY.json": {
+      "bytes": 11132,
+      "sha256": "894b25b4d87c970120d547182a405d8205dd40ef102eb737dce43c2f0f9c7546"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-3/mcp-state/frozen/frozen-submission.json": {
+      "bytes": 1234,
+      "sha256": "728227eea7f9a92b0f148b66e16f9472941c705140c7359e22179503d22314c9"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-3/mcp-state/public-mcp-trace.jsonl": {
+      "bytes": 50304,
+      "sha256": "b26b84abebba6d24f75cac9ced067561f072b6a06ddb343b04507b37385e2230"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-3/mcp-state/stage2/STAGE2-SUMMARY.json": {
+      "bytes": 2667,
+      "sha256": "bd3ed0142d3738dbb86382bf4153bcff3ce15ef708e54bb238c020ed13a21b1a"
+    },
+    "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-3/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json": {
+      "bytes": 13750,
+      "sha256": "8506f355e198880790a879527514e2289348921b614c7f604fcdd20dea7ec0a0"
+    }
+  },
+  "schema_version": "evidencetree.causalgame-complete-bundle.v1",
+  "selection": "public confirmation evidence; model transcripts and private controller/provider state excluded",
+  "source_artifact_manifest_sha256": "e5207b76809c5b32658597db725046b8e473f35b4661419958ade475087c8b13"
+}

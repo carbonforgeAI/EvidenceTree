@@ -1,0 +1,17 @@
+# Complete target-overlay closure imported by the pinned v1.1.0 simulator. The
+# matching protobuf 5.28.3 runtime remains supplied by the pinned SIF. Setup
+# installs this exact wheel-only closure with dependency resolution disabled;
+# the resulting tree and freeze record are bound into the setup manifest.
+markdown-it-py==4.2.0
+mdurl==0.1.2
+msgspec==0.18.6
+numpy==1.23.5
+pandas==1.5.3
+Pygments==2.21.0
+pyinstrument==4.6.2
+python-dateutil==2.9.0.post0
+pytz==2026.3.post1
+PyYAML==6.0.2
+rich==13.9.4
+six==1.17.0
+typing-extensions==4.16.0

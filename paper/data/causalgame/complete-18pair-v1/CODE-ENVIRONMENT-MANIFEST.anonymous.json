@@ -1,0 +1,249 @@
+{
+  "closure": "complete local Python source trees transitively imported by the campaign, plus packaging locks and the upstream pin manifest",
+  "files": {
+    "benchmarks/__init__.py": {
+      "bytes": 265,
+      "sha256": "3d6a5a0e11f7a8faa216652884e7c1a906839f954188ab94899bb7b93f80923d"
+    },
+    "benchmarks/causalgame/__init__.py": {
+      "bytes": 639,
+      "sha256": "698c941bed2d227674dcdb86a9a4ea6d72fc0353e561d72bc4bdc111ff6490dd"
+    },
+    "benchmarks/causalgame/adapter.py": {
+      "bytes": 57174,
+      "sha256": "0c43ad163420b77be1cfa49a72818402c2ffaf9418d904644c4b5ec5637426f4"
+    },
+    "benchmarks/causalgame/live_agent_diagnostic.py": {
+      "bytes": 69050,
+      "sha256": "707f79993520deb5159e9b1a4c75ca4b358cc99a9b214ff1031eba0204c520c0"
+    },
+    "benchmarks/causalgame/official_campaign.py": {
+      "bytes": 145796,
+      "sha256": "ad024948993eea4dc8570c7b4ddd8a56544d4807ff47d395a0d3d18f1011b24b"
+    },
+    "benchmarks/causalgame/official_campaign_gate.py": {
+      "bytes": 15582,
+      "sha256": "3772f4f54f081acbe6cc1d878a67ee972c7d2649b41c8748c09997d0eccc1ba3"
+    },
+    "benchmarks/causalgame/official_campaign_mcp.py": {
+      "bytes": 51017,
+      "sha256": "133a815fe405aeb96653bf916c6f166979fc610f5b4f19601093915b7cded943"
+    },
+    "benchmarks/causalgame/official_campaign_rubric.py": {
+      "bytes": 37317,
+      "sha256": "2e65d33dc0b5acb3ab4ed2c613a524ba4311b622e4b23c6dcb04532c8abbc858"
+    },
+    "benchmarks/causalgame/reference_pilot.py": {
+      "bytes": 19785,
+      "sha256": "184601da8aa78c9370f2b7563367f7f51218427c3990760d8c755c95440d0240"
+    },
+    "benchmarks/causalgame/stage1_mcp.py": {
+      "bytes": 31390,
+      "sha256": "5a6db2ab7457853727690994fefa9f4ba958185df23d9159dbbb38c14086d8af"
+    },
+    "benchmarks/causalgame/upstream_manifest.json": {
+      "bytes": 3352,
+      "sha256": "7772f81d91376b18ad28f367b97540f209b8398ba090751f5af31d4d1a7c9903"
+    },
+    "pyproject.toml": {
+      "bytes": 3345,
+      "sha256": "f5648510a285514da3ecf8e2d801dcf6ed06e97052515d031fa660e75f84b30e"
+    },
+    "src/carbonforge_minilab_host/__init__.py": {
+      "bytes": 1750,
+      "sha256": "ce05dd6c264e26f5c564c046ff8650f4007ad0d80dfcebf5c3a1b99cb2bb846c"
+    },
+    "src/carbonforge_minilab_host/_evaluation_grid.py": {
+      "bytes": 1453,
+      "sha256": "a5a1f63b15023579cf24511a406235a229b1d3ed24ca627ab5b933ff6738dcd9"
+    },
+    "src/carbonforge_minilab_host/agent_benchmark.py": {
+      "bytes": 45032,
+      "sha256": "f76d8bda71daa434640d3c2afe39bcb1dd4bc1380ac63ed0afd518e337702375"
+    },
+    "src/carbonforge_minilab_host/artifact_store.py": {
+      "bytes": 2670,
+      "sha256": "f552f7fe7b094e3f8c3da272a4f4bbbb4e0926cd9d890abd6336b5b7befa2a70"
+    },
+    "src/carbonforge_minilab_host/artifacts.py": {
+      "bytes": 17294,
+      "sha256": "90f2d0c9f5ca34b858bcf8a02536f2717e4fb295ae7541b49401d115dcf3dfa9"
+    },
+    "src/carbonforge_minilab_host/benchmark.py": {
+      "bytes": 38965,
+      "sha256": "c97d0d9864158112b413617b476abc643ea8224ddbe7a4c20eab23c193e93b1c"
+    },
+    "src/carbonforge_minilab_host/calibration.py": {
+      "bytes": 15613,
+      "sha256": "d0386b81357500019a33fdb0ef7ccafd84289c1d34e07fa41897d788dcb92d5d"
+    },
+    "src/carbonforge_minilab_host/calibration_adapter.py": {
+      "bytes": 8784,
+      "sha256": "9f11d9e5e58800d15248cfe6219f6c02eef2d75669c4ba52e3e300d774833bfd"
+    },
+    "src/carbonforge_minilab_host/episode.py": {
+      "bytes": 15467,
+      "sha256": "6f4f7e01560bab32b6894248f24b12e45a31b126270bf928786d87b7205daa22"
+    },
+    "src/carbonforge_minilab_host/episode_audit.py": {
+      "bytes": 13130,
+      "sha256": "2ea0d879454c07810ccec8613af0c3556cbe4ce182529117a2cc2d4f1b1749a5"
+    },
+    "src/carbonforge_minilab_host/episode_cli.py": {
+      "bytes": 17455,
+      "sha256": "a8b6c3074bfb57e11603036386f0dca5b612505a8d9faef3d31b93f347fd2333"
+    },
+    "src/carbonforge_minilab_host/evaluation.py": {
+      "bytes": 16016,
+      "sha256": "113161dae85934dce64392e1fb9cca0a5529e75b545256ad2c9bb81e28312b7b"
+    },
+    "src/carbonforge_minilab_host/external_lab.py": {
+      "bytes": 12800,
+      "sha256": "537a43f8da1eb81f0849ed82621ac23bc554a6ffd68bc860a499172ed1757861"
+    },
+    "src/carbonforge_minilab_host/host.py": {
+      "bytes": 3660,
+      "sha256": "fb1fb451e5c3648a5cb24fc541a779bc2aedab1ae648646d244d28b9cf055d43"
+    },
+    "src/carbonforge_minilab_host/investigation_skill.py": {
+      "bytes": 2052,
+      "sha256": "b444da5e87b1ee3db54edd91acdbc02bcd466ef65ebbcc2d0a65dde05b17f1cc"
+    },
+    "src/carbonforge_minilab_host/lab_mcp.py": {
+      "bytes": 11241,
+      "sha256": "38ae5a0d2fc55e44dd3c3200de16bf39a2bd7a378c6866e14b1971bfac607066"
+    },
+    "src/carbonforge_minilab_host/oracle.py": {
+      "bytes": 29118,
+      "sha256": "e20a2c20cfb1910c72bcdd732fbc4e2d955b8a1491468c52bdbb9a2b6d963196"
+    },
+    "src/carbonforge_minilab_host/pilot_client.py": {
+      "bytes": 4070,
+      "sha256": "7ac701c20f7eabd50957f90f9eb3202a0217ce74a2fde63baacdc91dfda20ec8"
+    },
+    "src/carbonforge_minilab_host/pilot_schema.py": {
+      "bytes": 12770,
+      "sha256": "3bb90d23830b9e72a6cfc4328551c83c4026621351af56e0fe1bf3110bd01d5e"
+    },
+    "src/carbonforge_minilab_host/pilot_service.py": {
+      "bytes": 15265,
+      "sha256": "4e8941fbb49508cf8e85cea4733eceb3d2041e44ddc812ac3ea7a08805031566"
+    },
+    "src/carbonforge_minilab_host/provider.py": {
+      "bytes": 28827,
+      "sha256": "f66569c2836afa52af4dd6d301a86b51e055792fc9d9470b0ede0a4bad2b28d3"
+    },
+    "src/carbonforge_minilab_host/public_schema.py": {
+      "bytes": 26821,
+      "sha256": "c0174137fd927dd9efbffbe8588f0864992d476af4c03d43fbb469a1ab3c86bd"
+    },
+    "src/carbonforge_minilab_host/realism.py": {
+      "bytes": 11326,
+      "sha256": "9c39e4540e50f75b5fd90eaeeda616e8335eee5de8d4f9bbcb457cb2c174acfb"
+    },
+    "src/carbonforge_minilab_host/replication.py": {
+      "bytes": 10123,
+      "sha256": "de85a69dfc773a4b5ba20f5e097e34d0b909c9c9436176f53be4a7e9de8bdd85"
+    },
+    "src/carbonforge_minilab_host/reservations.py": {
+      "bytes": 7414,
+      "sha256": "19fde53d7cba6b6dfcbfdfd2cdc661d4ee57fc73500a36c1b9a4a72fbad137c3"
+    },
+    "src/carbonforge_minilab_host/reviewer_trace.py": {
+      "bytes": 33462,
+      "sha256": "5cd88ef3dd1f9ceef0759914f5d435682dda59dd9f74326ade8ae92fabcffece"
+    },
+    "src/carbonforge_minilab_host/simulator.py": {
+      "bytes": 3338,
+      "sha256": "00c64733f8d2a1e898f1c441b3a4f4ef8d7a03f1b9174fa9b8cab76595a1f0e5"
+    },
+    "src/carbonforge_minilab_host/smoke.py": {
+      "bytes": 7491,
+      "sha256": "299e6f0a3106053a2218185834715ed7a673065c4c7eb3c2742293ef45fd1c52"
+    },
+    "src/carbonforge_minilab_host/world_generator.py": {
+      "bytes": 13165,
+      "sha256": "ee751a8d5c5d018b471d0f3052e20d31bbdae72150a296aad61bb3b86ada4382"
+    },
+    "src/evidence_tree/__init__.py": {
+      "bytes": 660,
+      "sha256": "f9cfdfca20877aeca113cdecbd6421645eaab780e013c7d02ed4623d6bf64b15"
+    },
+    "src/evidence_tree/cli.py": {
+      "bytes": 8693,
+      "sha256": "d494cdd67f53a31bd996a24bcbd8a5b07e59688dab9e51bbf6f3cef21a1b5a14"
+    },
+    "src/evidence_tree/codex_hooks.py": {
+      "bytes": 10238,
+      "sha256": "317d051920553187b198c62d3a2e3b91fd66c614b6f659721d4cbd334b385a61"
+    },
+    "src/evidence_tree/codex_runner.py": {
+      "bytes": 45043,
+      "sha256": "cb6e0ab2c701cf310661d5864ac9802933d76305724d79fe7fddff94532e9efb"
+    },
+    "src/evidence_tree/compiler.py": {
+      "bytes": 13306,
+      "sha256": "1ba6e579853558057f941583015738719efb755b991ff12c07718258769c70d6"
+    },
+    "src/evidence_tree/demo_host.py": {
+      "bytes": 4055,
+      "sha256": "f3623baf19de680c87e051edb1f67b58186569a42833f5f90be8d423583320eb"
+    },
+    "src/evidence_tree/events.py": {
+      "bytes": 13157,
+      "sha256": "72dbe3c6faa6cc849f437bf60af1952c6019b0a173985e8613356c39f64c8490"
+    },
+    "src/evidence_tree/git.py": {
+      "bytes": 5125,
+      "sha256": "ecadf60e536249aa0a17f008a540d9458d67a40f017e48d4c36226e3c40187f7"
+    },
+    "src/evidence_tree/ir.py": {
+      "bytes": 41882,
+      "sha256": "54353df6584e9ec4fa34753e9d04d9759d60e479f46eafc81940541091ce0f8a"
+    },
+    "src/evidence_tree/mcp_server.py": {
+      "bytes": 19726,
+      "sha256": "a54e4462f8772c85792a00f541d1949f4456027f614cea520129b7fcae998028"
+    },
+    "src/evidence_tree/models.py": {
+      "bytes": 1231,
+      "sha256": "b0a81e540c2b0e32b81f0625de4a3e4ecd2f93b3dfd2e208c53f6ff3dea1899c"
+    },
+    "src/evidence_tree/procedures.py": {
+      "bytes": 3300,
+      "sha256": "d9adabdd4718414aedee6b2ca5a99a86fd1c082cd94d16113bd424fb6660956e"
+    },
+    "src/evidence_tree/provider.py": {
+      "bytes": 7963,
+      "sha256": "04ab183de1408ec87f72ef5c38e8a41181a7a7ff26002e40cfe8edcb6baee943"
+    },
+    "src/evidence_tree/replay.py": {
+      "bytes": 26999,
+      "sha256": "68c32bb772e95eeb2c5861f93d5614272fee730bcd39161137b0846a0044ff17"
+    },
+    "src/evidence_tree/service.py": {
+      "bytes": 36618,
+      "sha256": "7ae9d4ba9d6048011a2c4c443c5c40beb6b6e8a15f1485cdafe44f2034df1c79"
+    },
+    "src/evidence_tree/stats.py": {
+      "bytes": 18121,
+      "sha256": "8dea9a8a312947936bf71d146483169fd961a803cb040ea675eac3dd1850716c"
+    },
+    "uv.lock": {
+      "bytes": 494787,
+      "sha256": "a77c6b3404ec1697f999a8172d4b2a560d01441504777b37ce51bf4c9e4198f3"
+    }
+  },
+  "files_digest_sha256": "8cd698efae69af92d439777de4039b431d4f116a3481d82ca1a41cf8332dfa5d",
+  "runtime": {
+    "evidence_tree": "0.5.0",
+    "mcp": "1.29.0",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "pydantic": "2.13.4",
+    "python": "3.13.7 (main, Aug 14 2025, 11:12:11) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "python_executable": "<USER_HOME>/Documents/ChatGPT/evidence-tree/.venv/bin/python3",
+    "python_executable_sha256": "c3ddfe9e2a1aeac48a1703a90205bceb0fe01df16257c99405c5f1e5fbc55172"
+  },
+  "schema_version": "evidencetree.causalgame-code-manifest.v2"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "evidencetree.llmservingsim-global-evaluator-preregistration.v1",
+  "created_at_utc": "2026-08-26T19:42:40Z",
+  "scientist_array_job_id": "10512134",
+  "scientist_output_status_at_commitment": "no_episode_output_published_or_inspected",
+  "selection_rule": "Use the seed-100 evaluator design, already committed before the first tool action in matched pair 0, to adjudicate every selected claim in both conditions.",
+  "evaluator_design_seed": 100,
+  "evaluator_design_sha256": "f403f134249c1e8ca5d47b1ec692b28c729bf6ead7b2f6922f675965eb38c8a6",
+  "factorial_rounds": 16,
+  "contexts_per_round": 8,
+  "workload_count": 128,
+  "generator_index_min": 20000000,
+  "generator_index_max": 20000127,
+  "population": "balanced eight-context LLMServingSim grid with sixteen fresh workloads per context",
+  "tape_status": "committed_not_instantiated"
+}

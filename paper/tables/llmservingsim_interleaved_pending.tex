@@ -1,0 +1,36 @@
+% Generated only from an authenticated complete two-turn fallback score.
+\newif\ifLSSInterleavedResultsReady
+\LSSInterleavedResultsReadytrue
+\newcommand{\LSSInterleavedScoreFileSHA}{f80029c897535502447b7abea96d62d29db2ee2b9442a471e155d0907a9e454c}
+\newcommand{\LSSInterleavedCampaignSHA}{34611f65f8c6ba0e8f3f206480247e25ee57cab9e4a91b644b8283c663d34afb}
+\newcommand{\LSSInterleavedPrecommitFileSHA}{27751a5cc5e843566fb505abe592f779fa6ca93207cc80e404935643e117852f}
+\newcommand{\LSSInterleavedCampaignAuditFileSHA}{cc908105b044b1ef60436dbb72080e5d5e405da5b49c0b7f4d2a4202b761563b}
+\newcommand{\LSSInterleavedETPublishable}{0}
+\newcommand{\LSSInterleavedETPublishableMeeting}{0}
+\newcommand{\LSSInterleavedETSelectedMeeting}{2}
+\newcommand{\LSSInterleavedControlPublishableMeeting}{3}
+\newcommand{\LSSInterleavedResultTable}{%
+  \begin{table}[!ht]
+  \centering
+  \scriptsize
+  \caption{\textbf{Fresh evaluation of four setting-matched two-turn pairs.} Publishable denotes the workflow gate; M/N/I means criterion met, null side, or indeterminate. The last column gives each fresh mean contrast $\widehat{\Delta}$ or policy robust-win probability $\widehat q$.}
+  \label{tab:llmservingsim-interleaved}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llrrcl@{}}
+  \toprule
+  Condition & Claim type & Selected & Publishable & M/N/I & Fresh estimate by pair \\
+  \midrule
+  EvidenceTree & Factor interaction & 2 & 0 & 2/0/0 & $\widehat{\Delta}\; p_{1}:0.266,\;p_{3}:0.266$ \\
+  EvidenceTree & Policy rule & 2 & 0 & 0/2/0 & $\widehat q\; p_{0}:0.133,\;p_{2}:0.133$ \\
+  No EvidenceTree & Factor interaction & 3 & 3 & 3/0/0 & $\widehat{\Delta}\; p_{0}:0.266,\;p_{2}:0.266,\;p_{3}:0.266$ \\
+  No EvidenceTree & Policy rule & 1 & 1 & 0/1/0 & $\widehat q\; p_{1}:0.133$ \\
+  \bottomrule
+  \end{tabular}
+  \end{table}
+}
+\newcommand{\LSSInterleavedResultParagraph}{%
+  \paragraph{Secondary two-turn comparison (descriptive feasibility result).}%
+  EvidenceTree's confirmation gate made 0/4 selected claims publishable; 0 of them met their prespecified fresh criterion. The ungated control would publish 4/4, of which 3 met the criterion. The shared fresh evaluator ran only after every selection was immutable.%
+  \LSSInterleavedResultTable
+  Because only EvidenceTree used protected simulations and lifecycle actions, this descriptive comparison is neither equal-compute nor a causal estimate. An earlier one-turn campaign ended incomplete and was not scored, and the two-turn protocol allowed no replacement (Appendix~\ref{app:llmservingsim-interleaved}).%
+}

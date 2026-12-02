@@ -1,0 +1,54 @@
+{
+  "schema_version": "evidencetree.causalgame-upstream-manifest.v1",
+  "retrieved_utc_date": "2026-08-22",
+  "paper": {
+    "title": "CausalGame: Benchmarking Causal Thinking of LLM Agents in Games",
+    "arxiv": "https://arxiv.org/abs/2607.04293",
+    "arxiv_version": "v1",
+    "submitted_utc_date": "2026-07-05",
+    "venue_note": "ICML 2026 Oral"
+  },
+  "repository": {
+    "canonical_url": "https://github.com/viewsetting/CausalGame",
+    "canonical_source": "README.md clone instruction and CITATION.cff repository-code",
+    "observed_clone_remote": "https://github.com/CausalGame/CausalGame.git",
+    "commit": "34223510a0e7466ad399ff19714425f8708b7fbe",
+    "commit_utc": "2026-07-01T06:51:10+00:00",
+    "commit_subject": "security: gate /api/admin/* behind X-Admin-Token header",
+    "canonical_head_verified_utc_date": "2026-08-22",
+    "adapter_requires_no_tracked_worktree_changes": true
+  },
+  "files": {
+    "README.md": "9aae1a9b0380c75414100114dff0ffe91d32e1bca42b5d4f35888b073b1986f0",
+    "CITATION.cff": "fe18b7214116b778bfdf27f0859af618cc2bec86a28bdb29cd5687c78f62c1eb",
+    "api/modules/agent/action_space.py": "fceca0065912ac80fe67caf0cdf6f5a18581c87aede676fa70677a78c4ad3330",
+    "experiments/antenna_trap/game.json": "fdc59d7b2766206928cf5c37dca985390e36e28c2fc57d00dc9224f0463f3f31",
+    "experiments/antenna_trap/action_space.json": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3"
+  },
+  "submit_method": {
+    "qualified_name": "api.modules.agent.action_space.AgentActionSpace._execute_submit",
+    "inspect_getsource_sha256": "d40e26f5590abd12850bf2fb9a14e1b5b22f698337c7c55416e41998b9d85f93",
+    "native_return_surface": [
+      "fleet_size",
+      "survived",
+      "survival_rate",
+      "final_score",
+      "victory",
+      "victory_threshold"
+    ],
+    "per_drone_stage2_outcomes_exposed": false,
+    "outcome_seam": "pinned_runtime_judge_instrumentation_v1",
+    "outcome_seam_description": "Temporarily wrap the module-level judge_survival symbol, delegate every call to the pinned official judge, capture only judgment.survived, restore the symbol, and reject unless count and sum equal the official native aggregate.",
+    "upstream_patch_applied": false,
+    "adapter_status": "narrow pinned runtime instrumentation required because upstream has no Stage-2 per-outcome callback"
+  },
+  "validity_contract": {
+    "adapter_scope": "antenna_trap Stage 2 only",
+    "rng_policy": "python_random_only_antenna_trap_stage2_v1",
+    "rng_audit": "The pinned antenna_trap Stage-2 path uses Python random in AntennaTrapSCM and combat. NumPy observation-noise paths are Stage-1-only for this scenario. Other scenarios are rejected by adapter v1.",
+    "observation": "ordered Bernoulli indicator of official Stage-2 drone survival",
+    "strict_seed_policy": "The provider samples a hidden uniform uint64 seed after submission freeze and commits its digest before activation.",
+    "conditional_null": "Under that seed policy, each next official Stage-2 survival indicator has conditional mean at most the scenario victory threshold under the benchmark RNG model.",
+    "qualification": "This is an explicit benchmark-generative and PRNG idealization assumption. Fixed-seed parity or replay checks integration and provenance, not empirical e-value calibration or repeated-sampling validity."
+  }
+}

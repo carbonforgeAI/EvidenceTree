@@ -1,0 +1,164 @@
+{
+  "conditions": {
+    "evidencetree": {
+      "claim_types": {
+        "conditional_policy_rule": {
+          "continuous_metric": "fresh_balanced_grid_robust_win_rate",
+          "fresh_evaluator_categories": {
+            "indeterminate": 0,
+            "meets_fresh_criterion": 0,
+            "null_side": 2
+          },
+          "protocol_retained_claims": 0,
+          "selected_claims": 2,
+          "values_by_pair": [
+            {
+              "fresh_evaluator_category": "null_side",
+              "pair": 0,
+              "protocol_retained": false,
+              "value": 0.1328125
+            },
+            {
+              "fresh_evaluator_category": "null_side",
+              "pair": 2,
+              "protocol_retained": false,
+              "value": 0.1328125
+            }
+          ]
+        },
+        "factor_interaction": {
+          "continuous_metric": "fresh_mean_robust_win_contrast",
+          "fresh_evaluator_categories": {
+            "indeterminate": 0,
+            "meets_fresh_criterion": 2,
+            "null_side": 0
+          },
+          "protocol_retained_claims": 0,
+          "selected_claims": 2,
+          "values_by_pair": [
+            {
+              "fresh_evaluator_category": "meets_fresh_criterion",
+              "pair": 1,
+              "protocol_retained": false,
+              "value": 0.265625
+            },
+            {
+              "fresh_evaluator_category": "meets_fresh_criterion",
+              "pair": 3,
+              "protocol_retained": false,
+              "value": 0.265625
+            }
+          ]
+        }
+      },
+      "protocol_retained_claims": 0,
+      "protocol_retained_claims_meeting_fresh_criterion": 0,
+      "protocol_retained_fresh_categories": {
+        "indeterminate": 0,
+        "meets_fresh_criterion": 0,
+        "null_side": 0
+      },
+      "selected_claims": 4,
+      "selected_claims_meeting_fresh_criterion": 2
+    },
+    "no_evidencetree": {
+      "claim_types": {
+        "conditional_policy_rule": {
+          "continuous_metric": "fresh_balanced_grid_robust_win_rate",
+          "fresh_evaluator_categories": {
+            "indeterminate": 0,
+            "meets_fresh_criterion": 0,
+            "null_side": 1
+          },
+          "protocol_retained_claims": 1,
+          "selected_claims": 1,
+          "values_by_pair": [
+            {
+              "fresh_evaluator_category": "null_side",
+              "pair": 1,
+              "protocol_retained": true,
+              "value": 0.1328125
+            }
+          ]
+        },
+        "factor_interaction": {
+          "continuous_metric": "fresh_mean_robust_win_contrast",
+          "fresh_evaluator_categories": {
+            "indeterminate": 0,
+            "meets_fresh_criterion": 3,
+            "null_side": 0
+          },
+          "protocol_retained_claims": 3,
+          "selected_claims": 3,
+          "values_by_pair": [
+            {
+              "fresh_evaluator_category": "meets_fresh_criterion",
+              "pair": 0,
+              "protocol_retained": true,
+              "value": 0.265625
+            },
+            {
+              "fresh_evaluator_category": "meets_fresh_criterion",
+              "pair": 2,
+              "protocol_retained": true,
+              "value": 0.265625
+            },
+            {
+              "fresh_evaluator_category": "meets_fresh_criterion",
+              "pair": 3,
+              "protocol_retained": true,
+              "value": 0.265625
+            }
+          ]
+        }
+      },
+      "protocol_retained_claims": 4,
+      "protocol_retained_claims_meeting_fresh_criterion": 3,
+      "protocol_retained_fresh_categories": {
+        "indeterminate": 0,
+        "meets_fresh_criterion": 3,
+        "null_side": 1
+      },
+      "selected_claims": 4,
+      "selected_claims_meeting_fresh_criterion": 3
+    }
+  },
+  "inference_scope": {
+    "descriptive_workflow_comparison": true,
+    "equal_public_exploration_and_model_ceilings": true,
+    "equal_total_compute": false,
+    "powered_causal_effect_estimate": false,
+    "protected_confirmation_only_in_evidencetree": true
+  },
+  "matched_pairs": 4,
+  "schema_version": "evidencetree.llmservingsim-interleaved-paper-summary.v2",
+  "source": {
+    "campaign_audit_file_sha256": "cc908105b044b1ef60436dbb72080e5d5e405da5b49c0b7f4d2a4202b761563b",
+    "campaign_audit_sha256": "1bbeaeeda5412c8368eab9bb5edefa96f53881afac394d1f67dc0250ede8b5df",
+    "campaign_label": "secondary-fixed-two-turn-fallback-v19",
+    "campaign_score_sha256": "34611f65f8c6ba0e8f3f206480247e25ee57cab9e4a91b644b8283c663d34afb",
+    "dependencies": {
+      "audit_dependency": "afterok:10536269",
+      "evaluator_dependency": "afterok:10536269",
+      "reducer_dependency": "afterok:10536288",
+      "score_dependency": "afterok:10536290:10536289"
+    },
+    "evaluation_launch_receipt_file_sha256": "2a25960bda207857bfaee5c25913666d2c6fbb40c703c639742bad47921153fd",
+    "evaluator_bank_sha256": "8eca2d7a5da51e6b3aa301f8eb56fb230467cc711312a8c0ca9b4616cf03583a",
+    "job_ids": {
+      "campaign_audit": "10536289",
+      "campaign_score": "10536291",
+      "evaluator_array": "10536288",
+      "evaluator_reducer": "10536290",
+      "scientist_array": "10536269"
+    },
+    "precommit_file_sha256": "27751a5cc5e843566fb505abe592f779fa6ca93207cc80e404935643e117852f",
+    "precommit_sha256": "7c671314adede9302d5e5c7ca15a5550b40aa66cdc6c00c7d6bb9745fe99e612",
+    "preregistration_file_sha256": "938e224e14328775fc33dd9290c4493336bdc9c09a28b8d16d53cd6b865a10cf",
+    "run_root": "/network/scratch/u/user/evidencetree-llmservingsim-two-turn-fallback-v19-20260828",
+    "scientist_launch_receipt_file_sha256": "a659ff00ce7cb70ba7566abaf906da26a8ef88519181a62d7b300d7d20b30495",
+    "score_file_sha256": "f80029c897535502447b7abea96d62d29db2ee2b9442a471e155d0907a9e454c",
+    "source_tree_sha256": "212a91612c91c8c59d0d1660e4d355c15ad87cc3fdefc867f8411699839c7e59",
+    "staged_source_root": "/network/scratch/u/user/evidencetree-llmservingsim-src-two-turn-fallback-v19-20260828"
+  }
+}

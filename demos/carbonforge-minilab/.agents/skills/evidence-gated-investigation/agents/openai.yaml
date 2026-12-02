@@ -1,0 +1,6 @@
+interface:
+  display_name: "Evidence-Gated Investigation"
+  short_description: "Run disciplined empirical investigations"
+  default_prompt: "Use $evidence-gated-investigation to investigate this system and gate any promoted claim with prospective evidence."
+policy:
+  allow_implicit_invocation: true

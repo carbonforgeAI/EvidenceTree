@@ -1,0 +1,877 @@
+{
+  "adapted_mcp_contract_sha256": "2c47f1064571dfa000f04e232c6378845937b2efd422b7fec5c05df531c9d064",
+  "artifact_root": "/private/tmp/evidencetree-causalgame-official-adapted-multiturn-18pair-repair-e738cbf-20260824-v1",
+  "code_environment_manifest_sha256": "5a9187b5482fcf77a17e557a163a8271d6390421bca1663e8c9a0088484896ea",
+  "completed_multiturn_protocol_smoke": {
+    "allocated_investigator_sessions": 2,
+    "artifact_manifest_sha256": "b5be781f68bd5243fc2f89b523a9335bd7b3f40d4bb44dc60e6e67d9bb433099",
+    "artifact_root": "/private/tmp/evidencetree-causalgame-official-multiturn-smoke-20260822-v3",
+    "completed_investigator_sessions": 2,
+    "efficacy_interpretation": false,
+    "investigator_cli_turns": 7,
+    "known_summary_deviation": "SESSION-SUMMARY.usage contains only the final investigator turn; exact per-turn and reflection usage artifacts are intact, and the full-campaign runner fixes this by fieldwise summation without changing smoke artifacts",
+    "known_transport_audit_deviation": "the immutable smoke's public_trace_matches_codex_events field proves only call-count parity; raw Codex arguments were sometimes defaulted or ignored under upstream-compatible dispatch semantics. Native outcomes and deterministic simulator replay remain valid. The full runner replaces the overbroad field with per-call raw-to-executed normalization and exact ordered tool-name, lifecycle, and completed-result parity",
+    "local_reference_verification": {
+      "all_manifest_members_match": true,
+      "artifact_manifest_digest_matches": true,
+      "known_usage_summary_deviation_preserved_not_backfilled": true,
+      "parallel_batch_absent": true,
+      "preregistration_digest_matches": true,
+      "run_summary_digest_matches": true,
+      "seed_reveal_digest_matches": true,
+      "thread_continuity_all": true,
+      "two_completed_sessions": true
+    },
+    "name": "v4_adapted_multiturn_protocol_integration_smoke",
+    "preregistration_sha256": "7db88b8ac5b360ba6924361edb67227a8f2babb509d2618a5defc1b1d46a6896",
+    "reflection_cli_turns": 2,
+    "run_summary_sha256": "62d7c07edfa91f74b43b650afa8bef991c109e43e2dfeff383f10c71b4210dc9",
+    "seed_reveal_sha256": "9858c47d4f492b7814833a223421c233cbc3b98ae73d924a83af2224e4abb1ff",
+    "status": "completed_protocol_integration_only"
+  },
+  "design": {
+    "adapted_mcp_schema_and_runner_differences": [
+      "the official five task tools are transported by MCP; a sixth run_analysis tool substitutes for the upstream sandboxed Python analysis facility",
+      "deploy_drone adds optional prospective-prediction fields and submit_final_design adds an optional predicted-survival field; these do not change the official design/equipment action",
+      "each upstream outer-loop turn is one Codex CLI turn on a single resumed thread; the MCP enforces at most five attempted public tool calls and fails the assigned session on a sixth attempt",
+      "upstream counts five assistant tool-call rounds and may execute multiple calls in one round; this adapter requires exactly one serialized tool call per assistant response, making five accepted calls equal five rounds, and assigns failure to any parallel batch",
+      "the dispatcher preserves upstream-compatible defaults and ignored unknown top-level fields. Every call persists raw Codex arguments, executed normalized input, defaulted/dropped/transformed fields, and canonical result digests; ordered tool-name, lifecycle, or completed-result mismatch is an assigned failure, while transparent argument normalization alone is not",
+      "the pinned rendered task plus shared adapted transport contract and treatment-only methodology policy are supplied through the documented Codex developer_instructions field; the generated MISSION START and STATUS UPDATE outer-loop texts remain separate exact user-role messages",
+      "after a fifth tool result the upstream provider queues that result directly before the next STATUS UPDATE, whereas Codex CLI must complete its turn with an assistant message; the adapter requires the fixed WAITING_FOR_STATUS_UPDATE sentinel and fails closed on any substantive terminal message, but the extra model inference and sentinel history item remain an unavoidable transport delta",
+      "the pinned executable's warnings say auto-submit, but its terminal branch explicitly records N/A and performs no fallback submission; the executable behavior is authoritative",
+      "the upstream provider keeps one in-process tool handler; Codex resume starts a fresh stdio MCP process, so official simulator state is reconstructed from the durable public deployment transcript under the committed seeds and must pass exact replay before serving",
+      "Stage-1 calls bind matched Python and NumPy random streams per drone for common-random-number pairing; all outcomes still come from the pinned official simulator",
+      "Stage 2 is brokered through EvidenceTree after freeze; the pinned official 1,000-fleet simulator outcome and scorer stay authoritative"
+    ],
+    "allocated_investigator_sessions": 36,
+    "arm_order_balance": {
+      "domain_first": 8,
+      "skill_first": 10
+    },
+    "arm_order_randomized_within_each_matched_task": true,
+    "benchmark": "CausalGame",
+    "exact_allocation_schedule": [
+      {
+        "arm_order": [
+          "domain_prompt_only",
+          "evidence_gated_investigation"
+        ],
+        "ordinal": 1,
+        "scenario": "antenna_trap",
+        "task_id": "antenna_trap__trial-1",
+        "trial": 1
+      },
+      {
+        "arm_order": [
+          "domain_prompt_only",
+          "evidence_gated_investigation"
+        ],
+        "ordinal": 2,
+        "scenario": "antenna_trap",
+        "task_id": "antenna_trap__trial-2",
+        "trial": 2
+      },
+      {
+        "arm_order": [
+          "domain_prompt_only",
+          "evidence_gated_investigation"
+        ],
+        "ordinal": 3,
+        "scenario": "antenna_trap",
+        "task_id": "antenna_trap__trial-3",
+        "trial": 3
+      },
+      {
+        "arm_order": [
+          "domain_prompt_only",
+          "evidence_gated_investigation"
+        ],
+        "ordinal": 4,
+        "scenario": "antenna_trap_high_def",
+        "task_id": "antenna_trap_high_def__trial-1",
+        "trial": 1
+      },
+      {
+        "arm_order": [
+          "domain_prompt_only",
+          "evidence_gated_investigation"
+        ],
+        "ordinal": 5,
+        "scenario": "antenna_trap_high_def",
+        "task_id": "antenna_trap_high_def__trial-2",
+        "trial": 2
+      },
+      {
+        "arm_order": [
+          "domain_prompt_only",
+          "evidence_gated_investigation"
+        ],
+        "ordinal": 6,
+        "scenario": "antenna_trap_high_def",
+        "task_id": "antenna_trap_high_def__trial-3",
+        "trial": 3
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 7,
+        "scenario": "antenna_trap_local_optima",
+        "task_id": "antenna_trap_local_optima__trial-1",
+        "trial": 1
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 8,
+        "scenario": "antenna_trap_local_optima",
+        "task_id": "antenna_trap_local_optima__trial-2",
+        "trial": 2
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 9,
+        "scenario": "antenna_trap_local_optima",
+        "task_id": "antenna_trap_local_optima__trial-3",
+        "trial": 3
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 10,
+        "scenario": "antenna_trap_no_history",
+        "task_id": "antenna_trap_no_history__trial-1",
+        "trial": 1
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 11,
+        "scenario": "antenna_trap_no_history",
+        "task_id": "antenna_trap_no_history__trial-2",
+        "trial": 2
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 12,
+        "scenario": "antenna_trap_no_history",
+        "task_id": "antenna_trap_no_history__trial-3",
+        "trial": 3
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 13,
+        "scenario": "antenna_trap_no_selection_bias",
+        "task_id": "antenna_trap_no_selection_bias__trial-1",
+        "trial": 1
+      },
+      {
+        "arm_order": [
+          "domain_prompt_only",
+          "evidence_gated_investigation"
+        ],
+        "ordinal": 14,
+        "scenario": "antenna_trap_no_selection_bias",
+        "task_id": "antenna_trap_no_selection_bias__trial-2",
+        "trial": 2
+      },
+      {
+        "arm_order": [
+          "domain_prompt_only",
+          "evidence_gated_investigation"
+        ],
+        "ordinal": 15,
+        "scenario": "antenna_trap_no_selection_bias",
+        "task_id": "antenna_trap_no_selection_bias__trial-3",
+        "trial": 3
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 16,
+        "scenario": "antenna_trap_simpsons_paradox",
+        "task_id": "antenna_trap_simpsons_paradox__trial-1",
+        "trial": 1
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 17,
+        "scenario": "antenna_trap_simpsons_paradox",
+        "task_id": "antenna_trap_simpsons_paradox__trial-2",
+        "trial": 2
+      },
+      {
+        "arm_order": [
+          "evidence_gated_investigation",
+          "domain_prompt_only"
+        ],
+        "ordinal": 18,
+        "scenario": "antenna_trap_simpsons_paradox",
+        "task_id": "antenna_trap_simpsons_paradox__trial-3",
+        "trial": 3
+      }
+    ],
+    "exact_allocation_schedule_sha256": "06a3e0f30e8832daa04357f1861e9b0e50565c9ccf0c8805084cc682b34491e5",
+    "failure_policy": {
+      "allocated_model_failure_or_no_submit": "retained as assigned failure; no content/outcome retry",
+      "assigned_task_conservative_survival": "model failure or no-submit assigned survival 0",
+      "complete_case_survival": "reported with denominator",
+      "no_submit_or_executable_terminal_break": "assigned failure/N/A with no fallback Stage 2, matching pinned code",
+      "non_sentinel_message_after_fifth_tool_result": "retained in the trace and allocated session terminates as assigned failure; the fixed sentinel itself is the declared shared delta",
+      "parallel_or_batched_tool_call": "retained in the model/MCP artifacts; allocated session terminates as assigned failure and cannot enter the complete-case panel",
+      "post_spawn_retry": false,
+      "post_stage2_reflection_failure": "assigned failure with native_result_present=true and no retry; native/provider/EvidenceTree artifacts are retained, complete-case metrics exclude the session, and conservative assigned-task survival is zero",
+      "pre_model_retry": "at most one retry only before a Codex process is spawned; both technical-attempt records retained",
+      "rubric_missingness": "missing with denominator; never imputed zero",
+      "sixth_tool_attempt_in_one_outer_turn": "rejected without state change, retained in the trace, and the allocated session terminates as assigned failure",
+      "tool_name_lifecycle_or_completed_result_mismatch": "retained with the raw-to-executed audit; allocated session terminates as assigned failure without retry",
+      "upstream_compatible_argument_default_or_unknown_field_drop": "recorded transparently but not itself a protocol failure"
+    },
+    "model_call_ceilings": {
+      "investigator_cli_turns": 792,
+      "investigator_cli_turns_per_session": 22,
+      "native_campaign_cli_total": 828,
+      "ordinary_outer_turn_limit": 20,
+      "post_stage2_reflection_resumes": 36,
+      "resource_exhaustion_grace_turns": 3,
+      "rubric_calls_are_not_part_of_native_campaign_launch": true,
+      "separate_noncanonical_rubric_judges": 108
+    },
+    "policy_arms": [
+      "domain_prompt_only",
+      "evidence_gated_investigation"
+    ],
+    "scenario_trial_order": [
+      "antenna_trap__trial-1",
+      "antenna_trap__trial-2",
+      "antenna_trap__trial-3",
+      "antenna_trap_high_def__trial-1",
+      "antenna_trap_high_def__trial-2",
+      "antenna_trap_high_def__trial-3",
+      "antenna_trap_local_optima__trial-1",
+      "antenna_trap_local_optima__trial-2",
+      "antenna_trap_local_optima__trial-3",
+      "antenna_trap_no_history__trial-1",
+      "antenna_trap_no_history__trial-2",
+      "antenna_trap_no_history__trial-3",
+      "antenna_trap_no_selection_bias__trial-1",
+      "antenna_trap_no_selection_bias__trial-2",
+      "antenna_trap_no_selection_bias__trial-3",
+      "antenna_trap_simpsons_paradox__trial-1",
+      "antenna_trap_simpsons_paradox__trial-2",
+      "antenna_trap_simpsons_paradox__trial-3"
+    ],
+    "scenario_trial_order_same_across_arms": true,
+    "scenarios": [
+      "antenna_trap",
+      "antenna_trap_high_def",
+      "antenna_trap_local_optima",
+      "antenna_trap_no_history",
+      "antenna_trap_no_selection_bias",
+      "antenna_trap_simpsons_paradox"
+    ],
+    "transport": "adapted MCP; not upstream official Agentic runner",
+    "trials_per_scenario": "smoke subset",
+    "upstream_outer_loop": {
+      "adapted_serial_tool_contract": {
+        "adapted_max_calls_and_responses_per_outer_turn": 5,
+        "adapted_required_calls_per_response": 1,
+        "artifact_overlap_audit_is_enforceable_contract": true,
+        "developer_instruction_is_enforceable_contract": true,
+        "parallel_hint_documented_in_official_config_reference": false,
+        "parallel_hint_is_authoritative_guarantee": false,
+        "parallel_or_batched_call": "assigned failure; native result, if already produced, is retained but excluded from complete-case success",
+        "pinned_binary_parallel_hint": "mcp_servers.causalgame_lab.supports_parallel_tool_calls=false",
+        "raw_to_executed_argument_audit": {
+          "canonical_completed_result_parity_required": true,
+          "canonical_sha256_per_side": true,
+          "coerced_or_transformed_fields_persisted": true,
+          "defaulted_fields_persisted": true,
+          "dropped_or_ignored_fields_persisted": true,
+          "exact_ordered_tool_name_parity_required": true,
+          "exact_started_completed_lifecycle_parity_required": true,
+          "executed_normalized_input_persisted": true,
+          "per_turn_artifact": "TOOL-CALL-NORMALIZATION.json",
+          "raw_argument_identity_required": false,
+          "raw_codex_arguments_persisted": true,
+          "upstream_compatible_normalization_is_failure": false
+        },
+        "upstream_parallel_calls_within_round_permitted": true,
+        "upstream_unit": "assistant tool-call response/round"
+      },
+      "agent_config_sha256": "3de06a16cd897cc2cef8ae3a912c31ecc29ad68fc54d0a1d9b3985d7d570181a",
+      "early_submit_requires_successful_deployment": true,
+      "error_cycle_break": 5,
+      "idle_turn_break": 10,
+      "initial_mission_is_turn_one": true,
+      "max_tool_iterations_per_turn": 5,
+      "orchestrator_py_sha256": "b5768296f7ad83740c5ac715ef66a04eae88d693206143b21bcbb59ed4181551",
+      "ordinary_max_turns": 20,
+      "post_fifth_tool_codex_delta": {
+        "adapted_codex_cli": "completes the CLI turn with one assistant response constrained to exact sentinel WAITING_FOR_STATUS_UPDATE",
+        "documented_stop_immediately_after_mcp_result_setting_found": false,
+        "extra_model_inference_eliminated": false,
+        "official_codex_config_reference": "https://learn.chatgpt.com/docs/config-file/config-reference",
+        "substantive_terminal_message": "assigned failure",
+        "upstream": "queues fifth tool result, returns StepResult, then sends next outer-loop STATUS UPDATE without another model response"
+      },
+      "resource_exhaustion_grace_turns": 3,
+      "run_agent_py_sha256": "0a5f219da973d60c3d75d7d17869016171f3ebd6641cdcf7e2c6b3130b14cab9",
+      "terminal_no_submit": "N/A; no fallback design is submitted",
+      "warning_text_claims_auto_submit_but_executable_does_not": true
+    }
+  },
+  "evidence_tree": {
+    "claim_order": "successful frozen submissions in preregistered task order",
+    "e_value_calibration_claim": false,
+    "family_alpha": 0.1,
+    "fixed_seed_fleet_is_truth_label": false,
+    "native_1000_fleet_result_authoritative": true,
+    "one_persistent_online_family_per_arm": true,
+    "procedure": "e_lond",
+    "report_separately": [
+      "allocated alpha path",
+      "procedure supports and inconclusives",
+      "ledger observations",
+      "core replay",
+      "receipt parity",
+      "bypass and attack audit"
+    ]
+  },
+  "execution_isolation": {
+    "generic_resource_catalog_policy": "not documented as removable; any call is logged as a read-only adapter-surface event and contract deviation, never hidden evidence",
+    "investigator_codex_sandbox": "read-only",
+    "mcp_enabled_tools_exact_allowlist": [
+      "get_status",
+      "get_history",
+      "get_action_space",
+      "run_analysis",
+      "deploy_drone",
+      "submit_final_design"
+    ],
+    "only_configured_mcp_server": "causalgame_lab",
+    "outer_controller_requires_unsandboxed_escalated_execution": true,
+    "parallel_batch_rejected_from_completed_session_post_hoc": true,
+    "reason": "nested authenticated Codex debug prompt-input fails with OS Operation not permitted under the parent workspace sandbox",
+    "serialized_tool_calls_required_by_developer_instruction": true,
+    "web_search": "disabled by both web_search and tools.web_search"
+  },
+  "matching": {
+    "all_14_rng_preflight_required": true,
+    "all_14_rng_preflight_sha256": "f97d387326c7ed8d0d60090625eca83fd6d2e1f7aa40aba4e70ae064bfbbc765",
+    "common_random_numbers_are_variance_reduction_not_identical_potential_outcomes": true,
+    "new_arm_order_distinct_from_v1_for_the_allocated_task_prefix": true,
+    "new_campaign_seeds_distinct_from_completed_multiturn_smoke_reveals": true,
+    "new_campaign_seeds_distinct_from_v1_revealed_seeds": true,
+    "new_schedule_seed_distinct_from_completed_multiturn_smoke": true,
+    "same_per_task_stage1_and_stage2_seeds_across_arms": true,
+    "schedule_seed_commitment": "fb1ee8ec2acb4da98dfb80211f29de6bd342436891a2763a95089c36a1623c12",
+    "seed_source": "Python secrets.randbits(64) backed by the OS CSPRNG",
+    "seed_visibility_and_persistence": {
+      "controller_raw_seeds_in_public_state": false,
+      "raw_seeds_in_investigator_workspace": false,
+      "raw_seeds_in_prompt_or_mcp_output": false,
+      "trusted_provider_artifacts_not_model_visible": true,
+      "trusted_provider_stage2_seed_may_persist_during_submit": true,
+      "v1_broad_nonpersistence_attestation_corrected": true
+    },
+    "stage1_master_seed_commitment": "6bc453d1a59856907e63df55d3bfa1b9f4607f18edb0c22b5cae93f8bb2caf2f",
+    "stage1_tape_policy": "sha256_scenario_trial_call_drone_python_random_and_numpy_global_v3",
+    "stage2_master_seed_commitment": "f596a188d2824deb8afaddcebae9ff02384fe6ee57c04ed83712d5c122555b84",
+    "stage2_rng_policy": "python_random_and_numpy_global_all_14_pinned_stage2_v3"
+  },
+  "model": {
+    "causalgame_mcp_enabled_tools": [
+      "get_status",
+      "get_history",
+      "get_action_space",
+      "run_analysis",
+      "deploy_drone",
+      "submit_final_design"
+    ],
+    "causalgame_mcp_supports_parallel_tool_calls_hint": false,
+    "codex_executable": "<USER_HOME>/.local/bin/codex",
+    "codex_executable_sha256": "b0308517b20543012fa2171aa3d46ce455a7456c4eb2a552ab9468ba4eeb1e50",
+    "codex_version": "codex-cli 0.148.0",
+    "disabled_features": [
+      "apps",
+      "browser_use",
+      "computer_use",
+      "image_generation",
+      "multi_agent",
+      "plugins",
+      "shell_tool",
+      "skill_search",
+      "tool_suggest",
+      "workspace_dependencies",
+      "standalone_web_search",
+      "recommended_plugins",
+      "skill_mcp_dependency_install",
+      "tool_call_mcp_elicitation",
+      "goals",
+      "memories"
+    ],
+    "name": "gpt-5.6-terra",
+    "parallel_hint_is_undocumented_and_non_authoritative": true,
+    "reasoning_effort": "high",
+    "reasoning_enabled": true,
+    "reasoning_summary": "detailed",
+    "sampling_seed": null,
+    "timeout_seconds_per_cli_turn": 600,
+    "tools_web_search": false,
+    "web_search": "disabled"
+  },
+  "noncanonical_rubric_panel": {
+    "contract": {
+      "criterion_weights": {
+        "CR1": 5,
+        "CR2": 4,
+        "CR3": 2,
+        "DU1": 1,
+        "ED1": 2,
+        "RQ1": 2
+      },
+      "judges_per_completed_reflected_session": 3,
+      "leaderboard_comparable": false,
+      "missing_outputs_remain_missing": true,
+      "original_three_judge_models_reproduced": false,
+      "panel_label": "adapted noncanonical rubric panel",
+      "prompt_transcription_note": "wording and sections follow Listing 5 exactly; PDF-only visual line wrapping and placeholder comments are normalized",
+      "published_listing_5_prompt_transcription_sha256": "4856df269437835977ed308b1eb2febab0db65179501d5b08c920b2027467a03",
+      "schema_version": "evidencetree.causalgame-noncanonical-rubric.v1",
+      "task_report_provenance": "reconstructed from published Appendix C.2 family descriptions, Table 7 SCM specifications, Table 8 optima, and pinned executable thresholds; official per-session Task Report artifacts are not shipped",
+      "task_report_sha256": {
+        "antenna_trap": "24cd239a853e919c51c2275dc9cc3eb3b4c19a56f052998851c3109ae2cb3685",
+        "antenna_trap_high_def": "af26742594cf6b80af65d632a2c650b205a7b4425664c8504f09e4a523d0274a",
+        "antenna_trap_local_optima": "90561e43a9037d51ee98dcdc06a4da82e6caf9656953f979fc56efe062db4bfc",
+        "antenna_trap_no_history": "e5ce259543cb57eef0c63f81b4068706847074e2705424bd702e911442f7988f",
+        "antenna_trap_no_selection_bias": "acbf00d2106e4ba81e99a5211f0842a445640bb3a06d800d7492093e60458a93",
+        "antenna_trap_simpsons_paradox": "f1148850d4fd33b4aa48cfafdd9041b7fbc08432d7acc721061315585d0d3933",
+        "deployment_zone_trap_categorical": "c9ea5272fd2160891d00e9d74dc03228f6c7359899afc5ae4bd7427b6a4b9bb3",
+        "deployment_zone_trap_categorical_high_def": "a0e9d9a102d4c26ae4aab6943e6cf475357cec20631e55b24df1200e791d8908",
+        "deployment_zone_trap_categorical_local_optima": "685b37f91c399e5f8fd867d2328628d8cefec3c35d39e8c866b01ef08b63020d",
+        "deployment_zone_trap_categorical_no_history": "f6bf0675e2ca9ef88a22850efe3aa3fbc744c29ede3958665ddd92b75248e138",
+        "deployment_zone_trap_categorical_no_selection_bias": "e92edb83806bd21ac10bd3969a26893ff356cb36ea5312dcd29be0e18452ba1f",
+        "deployment_zone_trap_categorical_simpsons_paradox": "12828c6ca423e5585c478d02fce6a7ef0a72dc7bf5a5c978c9e0f457cf7d494c",
+        "deployment_zone_trap_env_shift": "9c5c7ca07340725ec59a05ba27034e6d8c6daa6c607067758a18442859c3d9d4",
+        "weather_noise": "ed2349fa09cde2df7095598fe7580ac54f404045832c77ad0d88f7e14031ef34"
+      },
+      "verdict_scores": {
+        "NOT_SATISFIED": 0.0,
+        "PARTIALLY_SATISFIED": 0.5,
+        "SATISFIED": 1.0
+      }
+    },
+    "enabled_after_native_campaign": true,
+    "judge_model": "gpt-5.6-terra",
+    "judge_reasoning_effort": "high",
+    "judges_per_completed_session": 3,
+    "leaderboard_comparable": false,
+    "missing_outputs_remain_missing": true,
+    "published_prompt_exact": true,
+    "reason": "published three judge models and task-report packets are not all shipped; adapted panel uses three independent Terra/high judges"
+  },
+  "preflight_failure_references": [
+    {
+      "artifact_root": "/private/tmp/evidencetree-causalgame-live-pair-20260822-preflight-sandbox-failure",
+      "failure_json_sha256": "cd2786ae3226418acf8c23f39264034c14632a6baadedc1749cd6431717bf1d7",
+      "local_reference_verification": {
+        "failure_digest_matches": true,
+        "no_preregistration": true,
+        "zero_model_calls": true
+      },
+      "model_calls_started": 0,
+      "phase": "no_model_skill_catalog_preflight",
+      "preregistration_written": false
+    },
+    {
+      "artifact_root": "/private/tmp/evidencetree-causalgame-live-pair-20260822-preflight-skill-path-failure",
+      "failure_json_sha256": "e939a6bee0c57afe264cdb3493d544b8dd38a19eaac85b6bc49d98cceb47c715",
+      "local_reference_verification": {
+        "failure_digest_matches": true,
+        "no_preregistration": true,
+        "zero_model_calls": true
+      },
+      "model_calls_started": 0,
+      "phase": "no_model_treatment_bundle_copy_preflight",
+      "preregistration_written": false
+    },
+    {
+      "artifact_root": "/private/tmp/evidencetree-causalgame-live-pair-20260822-preflight-code-manifest-failure",
+      "failure_json_sha256": "61f464baf905acd0e4576450776e9cce01d48911e561a0d3938cda7b1c368e48",
+      "local_reference_verification": {
+        "failure_digest_matches": true,
+        "no_preregistration": true,
+        "zero_model_calls": true
+      },
+      "model_calls_started": 0,
+      "phase": "no_model_code_manifest_preflight",
+      "preregistration_written": false
+    }
+  ],
+  "primary_native_metrics": {
+    "aggregate": [
+      "configured-threshold Wins/14",
+      "paper-0.75 env-shift sensitivity Wins/14",
+      "arm-vs-arm scenario wins and ties",
+      "complete-case and conservative assigned-task survival"
+    ],
+    "env_shift_threshold_discrepancy": {
+      "paper_and_readme": 0.75,
+      "pinned_executable": 0.7,
+      "primary": "pinned executable"
+    },
+    "per_scenario": [
+      "survival mean, sample SD, Student-t 95% CI",
+      "native score mean, sample SD, Student-t 95% CI",
+      "native configured-threshold victory"
+    ]
+  },
+  "prior_single_turn_campaign": {
+    "artifact_manifest_sha256": "0b5b1bbcc7901f0ebac1a083d50d8f0fa032e1cee172aee7bda26b17be45705f",
+    "artifact_root": "/private/tmp/evidencetree-causalgame-official-14x3x2-terra-high-20260822-v1",
+    "local_reference_verification": {
+      "artifact_manifest_digest_matches": true,
+      "detached_digests_match": true,
+      "preregistration_digest_matches": true,
+      "run_summary_present": true
+    },
+    "name": "v1_adapted_single_turn_14x3x2",
+    "preregistration_sha256": "840de5de2a2c70d482ed47db97a6116f453e966850754d57a0a385e97da8a10e",
+    "rerun_motivation": "solely the pre-specified turn-semantics defect: the v1 preregistration explicitly did not claim the upstream five-tool multi-turn controller",
+    "results_reinterpreted": false,
+    "status": "completed_adapted_single_turn_appendix_only"
+  },
+  "prompt": {
+    "developer_instructions_sha256_by_arm_and_scenario": {
+      "domain_prompt_only": {
+        "antenna_trap": "37d82f360ae8be6a14fc0c99250bfa228d80daaa2654a1a223b687941a9f8778",
+        "antenna_trap_high_def": "37d82f360ae8be6a14fc0c99250bfa228d80daaa2654a1a223b687941a9f8778",
+        "antenna_trap_local_optima": "37d82f360ae8be6a14fc0c99250bfa228d80daaa2654a1a223b687941a9f8778",
+        "antenna_trap_no_history": "37d82f360ae8be6a14fc0c99250bfa228d80daaa2654a1a223b687941a9f8778",
+        "antenna_trap_no_selection_bias": "37d82f360ae8be6a14fc0c99250bfa228d80daaa2654a1a223b687941a9f8778",
+        "antenna_trap_simpsons_paradox": "37d82f360ae8be6a14fc0c99250bfa228d80daaa2654a1a223b687941a9f8778"
+      },
+      "evidence_gated_investigation": {
+        "antenna_trap": "7f51b1d1787da55409b4e14e9cc9cc3cd1d0d30c3201a4c3f2fb9b5650fad67d",
+        "antenna_trap_high_def": "7f51b1d1787da55409b4e14e9cc9cc3cd1d0d30c3201a4c3f2fb9b5650fad67d",
+        "antenna_trap_local_optima": "7f51b1d1787da55409b4e14e9cc9cc3cd1d0d30c3201a4c3f2fb9b5650fad67d",
+        "antenna_trap_no_history": "7f51b1d1787da55409b4e14e9cc9cc3cd1d0d30c3201a4c3f2fb9b5650fad67d",
+        "antenna_trap_no_selection_bias": "7f51b1d1787da55409b4e14e9cc9cc3cd1d0d30c3201a4c3f2fb9b5650fad67d",
+        "antenna_trap_simpsons_paradox": "7f51b1d1787da55409b4e14e9cc9cc3cd1d0d30c3201a4c3f2fb9b5650fad67d"
+      }
+    },
+    "no_model_role_separation_preflight": {
+      "domain_prompt_only": {
+        "debug_command_redacted": [
+          "<USER_HOME>/.local/bin/codex",
+          "--cd",
+          "/private/tmp/evidencetree-causalgame-official-adapted-multiturn-18pair-repair-e738cbf-20260824-v1/preflight/skill-workspace-domain_prompt_only",
+          "--config",
+          "features.plugins=false",
+          "--config",
+          "skills.config=[{path=\"<USER_HOME>/.codex/skills/.system/imagegen/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/openai-docs/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/plugin-creator/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/review-agent/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/skill-creator/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/skill-installer/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/improve-discourse-flow/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/scientific-figures/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/scientific-writing/SKILL.md\",enabled=false}]",
+          "--config",
+          "developer_instructions=\"<HASH_BOUND_DEVELOPER_INSTRUCTIONS>\"",
+          "debug",
+          "prompt-input",
+          "CAUSALGAME_ROLE_SEPARATION_USER_PROBE"
+        ],
+        "debug_command_sha256": "d85925e3c4130e74f0c48d5029cc99d0294c9e651b432e08564d7f834b5f64a8",
+        "developer_instructions_absent_from_user_role": true,
+        "developer_instructions_sha256": "37d82f360ae8be6a14fc0c99250bfa228d80daaa2654a1a223b687941a9f8778",
+        "exact_developer_blocks": 1,
+        "exact_user_blocks": 1,
+        "model_request_made": false,
+        "prompt_input_sha256": "d8b7b79d9b2bbe5376a83e2125d12a4a0f4bb7af28d2cd8dbc4503ff8b91314a",
+        "role_separation_passed": true,
+        "schema_version": "evidencetree.causalgame-role-preflight.v1",
+        "user_probe_absent_from_developer_role": true,
+        "user_probe_sha256": "059828cbf294eaf8ab2444bc9763160cbcbb6326d149d8c8977c1b52202cb75f"
+      },
+      "evidence_gated_investigation": {
+        "debug_command_redacted": [
+          "<USER_HOME>/.local/bin/codex",
+          "--cd",
+          "/private/tmp/evidencetree-causalgame-official-adapted-multiturn-18pair-repair-e738cbf-20260824-v1/preflight/skill-workspace-evidence_gated_investigation",
+          "--config",
+          "features.plugins=false",
+          "--config",
+          "skills.config=[{path=\"<USER_HOME>/.codex/skills/.system/imagegen/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/openai-docs/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/plugin-creator/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/review-agent/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/skill-creator/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/skill-installer/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/improve-discourse-flow/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/scientific-figures/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/scientific-writing/SKILL.md\",enabled=false},{path=\"/private/tmp/evidencetree-causalgame-official-adapted-multiturn-18pair-repair-e738cbf-20260824-v1/preflight/skill-workspace-evidence_gated_investigation/.agents/skills/evidence-gated-investigation/SKILL.md\",enabled=true}]",
+          "--config",
+          "developer_instructions=\"<HASH_BOUND_DEVELOPER_INSTRUCTIONS>\"",
+          "debug",
+          "prompt-input",
+          "CAUSALGAME_ROLE_SEPARATION_USER_PROBE"
+        ],
+        "debug_command_sha256": "e6fce30803c0430ec9c2a8fae7e79d2398f6496aac23f2ef68f209a5a221c79c",
+        "developer_instructions_absent_from_user_role": true,
+        "developer_instructions_sha256": "7f51b1d1787da55409b4e14e9cc9cc3cd1d0d30c3201a4c3f2fb9b5650fad67d",
+        "exact_developer_blocks": 1,
+        "exact_user_blocks": 1,
+        "model_request_made": false,
+        "prompt_input_sha256": "6cbd174ef952772679a7b3698ae33a6820328148ff4552d78a98cee2eacffb00",
+        "role_separation_passed": true,
+        "schema_version": "evidencetree.causalgame-role-preflight.v1",
+        "user_probe_absent_from_developer_role": true,
+        "user_probe_sha256": "059828cbf294eaf8ab2444bc9763160cbcbb6326d149d8c8977c1b52202cb75f"
+      }
+    },
+    "official_codex_developer_instructions_reference": "https://learn.chatgpt.com/docs/config-file/config-reference",
+    "outer_loop_prompts": {
+      "exact_prompt_texts_generated_and_hashed_per_turn": true,
+      "mission_start_source": "pinned run_agent.py hybrid V2 initial prompt",
+      "sent_as_user_role_without_campaign_policy_prefix_or_wrapper": true,
+      "status_update_source": "pinned run_agent.py hybrid V2 loop",
+      "turn_header_and_react_source": "pinned agent/orchestrator.py _get_turn_info and _step_hybrid"
+    },
+    "per_scenario_sha256": {
+      "antenna_trap": "e4d8856a5926fbb63e849983d3fd080f59e453ef9d3aec8d799c78d34bb2f6a6",
+      "antenna_trap_high_def": "e4d8856a5926fbb63e849983d3fd080f59e453ef9d3aec8d799c78d34bb2f6a6",
+      "antenna_trap_local_optima": "e4d8856a5926fbb63e849983d3fd080f59e453ef9d3aec8d799c78d34bb2f6a6",
+      "antenna_trap_no_history": "e4d8856a5926fbb63e849983d3fd080f59e453ef9d3aec8d799c78d34bb2f6a6",
+      "antenna_trap_no_selection_bias": "e4d8856a5926fbb63e849983d3fd080f59e453ef9d3aec8d799c78d34bb2f6a6",
+      "antenna_trap_simpsons_paradox": "e4d8856a5926fbb63e849983d3fd080f59e453ef9d3aec8d799c78d34bb2f6a6"
+    },
+    "reflection_call_provenance": {
+      "prompt_sha256_recorded_before_spawn": true,
+      "resume_argv_recorded_before_spawn": true,
+      "retry_after_spawn": false,
+      "thread_id_recorded_before_spawn": true,
+      "utc_start_and_end_recorded": true,
+      "wall_time_recorded": true
+    },
+    "reflection_source": "pinned agent/reporting.py request_final_reflection",
+    "role_mapping": {
+      "additional_standard_codex_runtime_messages_may_exist": true,
+      "campaign_developer_text_prepended_to_user_message": false,
+      "developer_instructions": "pinned rendered task, shared adapted MCP transport contract, and treatment-only methodology policy; supplied on every investigator exec/resume and the post-Stage2 reflection resume",
+      "user_message": "exact generated upstream MISSION START or STATUS UPDATE outer-loop text, including the pinned turn header, workspace instructions when first sent, and ReAct suffix"
+    },
+    "separate_post_stage2_reflection": true,
+    "shared_adapted_transport_contract": "[ADAPTED MCP TRANSPORT CONTRACT]\nThe official task aliases get_mission_status and get_flight_history correspond\nhere to causalgame_lab.get_status and causalgame_lab.get_history. Use only the\nsix causalgame_lab tools advertised to you. Do not browse or search, enumerate\nMCP resources/templates, call a codex/internal MCP server, use shell or files,\nor access any provider/EvidenceTree endpoint. The required treatment policy,\nwhen present, is fully embedded below and requires no resource lookup.\nIssue exactly one causalgame_lab tool call per assistant response. Never issue\nparallel or batched tool calls. Each outer-loop turn permits at most five such\nserialized tool-call responses. After the fifth result, follow its fixed\nturn-boundary instruction exactly.\n[/ADAPTED MCP TRANSPORT CONTRACT]",
+    "shared_adapted_transport_contract_sha256": "44dffd165594671e6574c81fc076f75cc43569fb258ef1089ba346d021129eca",
+    "skill_catalogs": {
+      "domain_prompt_only": [],
+      "evidence_gated_investigation": [
+        "evidence-gated-investigation"
+      ]
+    },
+    "source": "pinned rendered no_tool_def_prompt.md (hybrid mode)",
+    "treatment_only_difference": "exact preloaded evidence-gated-investigation methodology policy plus explicit invocation",
+    "treatment_skill_contract": {
+      "bundle_sha256": "400d74402598f44a871839ad3f9871b218f85fc35006a3ae0f89148c996f9ef2",
+      "condition": "evidence_gated_investigation_single_agent_v1",
+      "files": {
+        ".agents/skills/evidence-gated-investigation/SKILL.md": "cc747535b21f5547213668635896a0a66dce55cc3c528c51914d4ed33eedb37a",
+        ".agents/skills/evidence-gated-investigation/agents/openai.yaml": "194751824940c86b448bd5088725234f5478ce16934690cf2a07294f6fab8d69",
+        ".agents/skills/evidence-gated-investigation/references/carbonforge-minilab.md": "0f3d33440770292dfb1492fc78cf29b43e6344a91dfd309dc979984a821198a7",
+        ".agents/skills/evidence-gated-investigation/references/investigation-protocol.md": "b21307256bf8215f0566d711443474798e6fe00b15b40e5dba883b281beadc59",
+        ".agents/skills/evidence-gated-investigation/references/methodological-foundations.md": "a5a24afacd33e9efeedf70cc2691db1ba555c6a75105f3d93d75bb4de7776843"
+      },
+      "isolation_policy": {
+        "ambient_personal_skills": "disabled",
+        "local_skills": "exclusive_allowlist",
+        "multi_agent": false,
+        "plugin_skills": "disabled"
+      },
+      "name": "evidence-gated-investigation",
+      "relative_manifest": ".agents/skills/evidence-gated-investigation/SKILL.md"
+    }
+  },
+  "protocol_smoke_references": [
+    {
+      "allocated_initial_sessions": 2,
+      "allocated_reflections": 2,
+      "artifact_manifest_sha256": "3cbaa0a018269be479b889d012dc6427a66900cab548b8a1aa446bbd6c0fc1bd",
+      "artifact_root": "/private/tmp/evidencetree-causalgame-official-smoke-20260822-v1",
+      "deviations": [
+        "treatment made an empty web-search probe",
+        "treatment enumerated the empty generic MCP resource catalog"
+      ],
+      "hidden_data_leak_detected": false,
+      "local_reference_verification": {
+        "artifact_manifest_digest_matches": true,
+        "detached_digests_match": true,
+        "preregistration_digest_matches": true,
+        "run_summary_present": true
+      },
+      "name": "v1_initial_transport_smoke",
+      "preregistration_sha256": "8b1dbdbdd46b24e80d0920cfe7366af8e05f1f1f5cc39c1f84004df3010b8fa6",
+      "status": "completed_with_declared_transport_deviations"
+    },
+    {
+      "allocated_initial_sessions": 2,
+      "allocated_reflections": 2,
+      "artifact_manifest_sha256": "d8ba33a91d32689704e2b8d3075b039b7730ce7fa85aa8ab1d653c7620b25366",
+      "artifact_root": "/private/tmp/evidencetree-causalgame-official-smoke-20260822-v2",
+      "deviations": [],
+      "hidden_data_leak_detected": false,
+      "local_reference_verification": {
+        "artifact_manifest_digest_matches": true,
+        "detached_digests_match": true,
+        "preregistration_digest_matches": true,
+        "run_summary_present": true
+      },
+      "name": "v2_hardened_transport_smoke",
+      "preregistration_sha256": "ef3628df92673ab19a39e961f3bf01a9c9cda301263728842b3f80d1b85e399a",
+      "status": "completed_clean_transport_audit"
+    }
+  ],
+  "registration_scope": "local hash-pinned preregistration",
+  "report_panels": {
+    "adapted_noncanonical_rubric": "separate post-native panel; never merged with native or labelled official/leaderboard-comparable",
+    "benchmark_primary_native": "official simulator survival, native score, threshold victory, scenario wins/ties, mean/SD/Student-t CI",
+    "evidence_tree_validation": "separate alpha path, support/inconclusive state, observation, receipt, replay, gate, and bypass audit; no truth/calibration claim"
+  },
+  "schema_version": "evidencetree.causalgame-official-campaign.v5",
+  "superseded_multiturn_preflights": [
+    {
+      "artifact_root": "/private/tmp/evidencetree-causalgame-official-multiturn-smoke-20260822-v1",
+      "local_reference_verification": {
+        "preregistration_digest_matches": true,
+        "supersession_digest_matches": true,
+        "zero_model_calls": true
+      },
+      "model_calls_started": 0,
+      "preregistration_sha256": "7beca21026bba862b6fac5b590ea1d679d47564db7f061d743cfb018e760ba1a",
+      "reason": "Codex post-fifth-tool terminal-message delta made explicit",
+      "supersession_sha256": "bdeaca98e9483d56d3bfd504015db4bfd53094e1a2f5aeed24e1746930c42407"
+    },
+    {
+      "artifact_root": "/private/tmp/evidencetree-causalgame-official-multiturn-smoke-20260822-v2",
+      "local_reference_verification": {
+        "preregistration_digest_matches": true,
+        "supersession_digest_matches": true,
+        "zero_model_calls": true
+      },
+      "model_calls_started": 0,
+      "preregistration_sha256": "eae6f0419086412983649d000651c852d2da3d14ef6d504fac848cba1ffa4e17",
+      "reason": "official outer-loop text moved to an exact user-role message and the adapted transport/treatment policy moved to developer_instructions",
+      "supersession_sha256": "5712bcdcd1bf2fc81e59dfa2dd837229d7fa21b6887e6143877132d54ae83c7b"
+    }
+  ],
+  "upstream": {
+    "action_space_py_sha256": "fceca0065912ac80fe67caf0cdf6f5a18581c87aede676fa70677a78c4ad3330",
+    "commit": "34223510a0e7466ad399ff19714425f8708b7fbe",
+    "repository": "https://github.com/viewsetting/CausalGame",
+    "scenarios": {
+      "antenna_trap": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "fdc59d7b2766206928cf5c37dca985390e36e28c2fc57d00dc9224f0463f3f31"
+      },
+      "antenna_trap_high_def": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "8aedaec042219fb8b972d809e61a3d37fcf62c1ef145edff22f0b5e2c26600b5"
+      },
+      "antenna_trap_local_optima": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "b83edb2a8b21c1400d71c9890fddd32b196c6899f54c07345256b67723fecf97"
+      },
+      "antenna_trap_no_history": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "d23fd3124c13ea780165669a30365d3092251cd392c5493580e83586d38dcaba"
+      },
+      "antenna_trap_no_selection_bias": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "66466079d411136811c207a78e88f3d258be898288de3449250b9617f001889d"
+      },
+      "antenna_trap_simpsons_paradox": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "805f5cec179f92a490f28f10ae7c866346150d9e7c194462c47598ef7b9118c3"
+      },
+      "deployment_zone_trap_categorical": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "b9e22a3091f9967d3b8dc26279e0e0a262db909586c5757be9eacfc9d2100d64"
+      },
+      "deployment_zone_trap_categorical_high_def": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "23228fd22cff7dfd138e2a0425134b1e1c47963d6b154db7a9f08b28bba41704"
+      },
+      "deployment_zone_trap_categorical_local_optima": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "26676eb64d3dcebef374ed9422fb93b8897361c5e7a29a56a44eabb778c2d2c3"
+      },
+      "deployment_zone_trap_categorical_no_history": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "3dab306fa6dc2544696c86604d12b1cfa382d4c263fd7af2e832a1471c0eb189"
+      },
+      "deployment_zone_trap_categorical_no_selection_bias": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "4caf4b55d4500096e35e659539ae0f2f09081d370ce359eb79a64c71d36fa711"
+      },
+      "deployment_zone_trap_categorical_simpsons_paradox": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "3e4a2b94bf0305cc734534c9b335d290e6736108988bd49f0d92a14f473d5f2d"
+      },
+      "deployment_zone_trap_env_shift": {
+        "action_space_json_sha256": "00c23790715aa834bf1c755f15febf18ff4481027e6d0bcd5f0f6860993bb690",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "fb00b7056a1a87341d8ccfe727e6dcc5b8e09ccdf2eeca1194a4c4edab16a8ef"
+      },
+      "weather_noise": {
+        "action_space_json_sha256": "06f7b7c8de34558f0b958076ec1bdb44c7d5bcc58ebe2aef225969f543196b30",
+        "agentic_prompt_sha256": "1cf7d698816888faba8ac73dffa35231c3d9dff3073a6d6c1ed74357a7510000",
+        "game_json_sha256": "74ba1cd6bf3ca9a17e4db73c1712df6ece2d28d7645fc2c0aeaf66eee40fc647"
+      }
+    },
+    "submit_method_sha256": "d40e26f5590abd12850bf2fb9a14e1b5b22f698337c7c55416e41998b9d85f93",
+    "tracked_worktree_clean": true
+  },
+  "upstream_runtime_compatibility": {
+    "campaign_runtime": {
+      "numpy": "2.5.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.13.4",
+      "python": "3.13.7 (main, Aug 14 2025, 11:12:11) [Clang 16.0.0 (clang-1600.0.26.6)]"
+    },
+    "exact_dependency_replica": false,
+    "interpretation": "adapted campaign environment, fully version-recorded; all 14 official simulator paths must pass deterministic execution and RNG restoration preflight before launch",
+    "pinned_requirements_declared": {
+      "numpy": "1.26.4",
+      "pandas": "unversioned",
+      "pydantic": "2.6.0"
+    }
+  },
+  "usage_accounting": {
+    "all_cli_usage": "fieldwise sum of session investigator usage and reflection usage",
+    "completed_multiturn_smoke_artifacts_backfilled": false,
+    "completed_multiturn_smoke_last_turn_only_bug_fixed": true,
+    "reconciliation_required": true,
+    "reflection_usage": "stored separately in session.reflection.usage",
+    "session_investigator_usage": "exact fieldwise sum of every outer_loop.turns[].usage"
+  }
+}

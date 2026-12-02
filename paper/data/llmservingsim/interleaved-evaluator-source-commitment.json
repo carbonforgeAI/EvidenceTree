@@ -1,0 +1,25 @@
+{
+  "schema_version": "evidencetree.llmservingsim-interleaved-evaluator-source-commitment.v1",
+  "created_at_utc": "2026-08-26T20:08:39Z",
+  "scientist_array_job_id": "10512134",
+  "evaluator_array_job_id": "10512803",
+  "evaluator_reduce_job_id": "10512804",
+  "evaluator_score_job_id": "10512805",
+  "evaluator_status_at_commitment": "queued_afterok_scientist_array_not_started",
+  "scientist_outputs_inspected": false,
+  "source_root": "/network/scratch/u/user/evidencetree-llmservingsim-src-evaluator-20260826",
+  "files": {
+    "benchmarks/llmservingsim_mcp_pilot/interleaved_oracle.py": "a2b592e246a7d3fa9902cb0503c5bb8416290bc3825cf9c22b5a95e957c665c1",
+    "benchmarks/llmservingsim_mcp_pilot/interleaved_campaign.py": "342de27a8b5690a51ee16f9a7e74bf052e76a61802f6d050087d1b03a40b288f",
+    "slurm/llmservingsim_mcp_pilot/submit_interleaved_evaluator.sh": "8951286170c163cf0f8091f0a6eaf069a43b233777c5203d59937494c9e47cbe",
+    "slurm/llmservingsim_mcp_pilot/interleaved_evaluator_cell.sbatch": "a1796885040e0de9b6716f9de7161f394afd818c364b79f4d408512772aa39cb",
+    "slurm/llmservingsim_mcp_pilot/reduce_interleaved_evaluator.sbatch": "784bd2c1ca207a0c33cee71fd163a72ce4403e5a56a58b2dc5503dc41e82e849",
+    "slurm/llmservingsim_mcp_pilot/score_interleaved_evaluator.sbatch": "10c1e4fc87a6672a44b46b03839068dd58c0a6534d266d25fdd7bda4f6878ce1",
+    "slurm/llmservingsim/common.sh": "69db5f9dc4b58181e237aa790342240b63d47d82d268d437e514b5f6e10d86bb",
+    "src/carbonforge_minilab_host/servingsim/provider_v2.py": "d078be66d636119224e0b7b5e4ec6f425d33f04843d2500212963c9e5673d556",
+    "src/carbonforge_minilab_host/servingsim/claims_v2.py": "86b56dda40d25aecfeedd46a4ec9b18802c2ae40ccf23bf490f8ee707690022d",
+    "src/carbonforge_minilab_host/servingsim/instrument_v2.py": "a1bfca7ffec9fea76bb7f33d567f985e5f1acc04e1997830c162b6d39ac7819b",
+    "paper/data/llmservingsim/interleaved-global-evaluator-preregistration.json": "938e224e14328775fc33dd9290c4493336bdc9c09a28b8d16d53cd6b865a10cf"
+  },
+  "note": "The evaluator array depends on successful completion of the scientist array. This externally recorded manifest binds the exact code that reconstructs, executes, reduces, authenticates, and scores the single shared fresh evaluator bank before any evaluator outcome exists."
+}

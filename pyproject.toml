@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evidence-tree"
+version = "0.5.0"
+description = "Resource-gated prospective verification for adaptive investigators"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "EvidenceTree contributors" }]
+keywords = ["e-values", "sequential-testing", "multiple-testing", "discovery"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.26,<2"]
+paper = ["matplotlib>=3.8,<4"]
+dev = [
+  "hypothesis>=6.100,<7",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "pydantic>=2,<3",
+  "pytest>=8.3,<10",
+  "pyyaml>=6,<7",
+  "ruff>=0.9,<1",
+]
+[project.scripts]
+evidence-tree = "evidence_tree.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evidence_tree", "src/carbonforge_minilab_host"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/.codex/config.toml.example",
+  "/.codex/hooks.json.example",
+  "/LICENSE",
+  "/README.md",
+  "/benchmarks/causalgame",
+  "/benchmarks/llmservingsim_discovery",
+  "/benchmarks/llmservingsim_discovery_v2",
+  "/demos/uci-concrete/.codex/config.toml.example",
+  "/demos/uci-concrete/.codex/hooks.json",
+  "/demos/uci-concrete/.gitignore",
+  "/demos/uci-concrete/AGENTS.md",
+  "/demos/uci-concrete/README.md",
+  "/demos/uci-concrete/candidate_model.py",
+  "/demos/uci-concrete/host.py",
+  "/demos/uci-concrete/pyproject.toml",
+  "/demos/uci-concrete/scripts/plan_candidate.py",
+  "/demos/uci-concrete/scripts/reset_demo.py",
+  "/demos/uci-concrete/scripts/setup_data.py",
+  "/demos/uci-concrete/scripts/train_candidate.py",
+  "/demos/uci-concrete/uv.lock",
+  "/demos/carbonforge-minilab/.agents/skills/evidence-gated-investigation",
+  "/docs",
+  "/examples/__init__.py",
+  "/examples/async_walkthrough.py",
+  "/examples/mcp_demo_host.py",
+  "/examples/resource_gated_demo.py",
+  "/pyproject.toml",
+  "/slurm/llmservingsim",
+  "/src/evidence_tree",
+  "/src/carbonforge_minilab_host",
+  "/tests",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "live_codex: invokes the authenticated Codex CLI and may consume usage",
+]
+
+[tool.ruff]
+line-length = 92
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

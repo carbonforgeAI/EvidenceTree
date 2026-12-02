@@ -1,0 +1,209 @@
+{
+  "candidate": {
+    "feature_map": "quadratic_v1",
+    "name": "engineered-v1",
+    "path": "models/candidates/engineered-v1.json",
+    "ridge_lambda": 1.0,
+    "sha256": "6bf1b86402094f1af8893bf15795526109016d8a146de230d1d41708801d4275"
+  },
+  "claim_plan": {
+    "direction": "greater",
+    "endpoint": "paired clipped absolute-error improvement divided by 100 MPa",
+    "estimand": "mean",
+    "hypothesis_kind": "one_sided",
+    "null_boundary": 0.03,
+    "population": "the deterministic UCI Concrete confirmation bank defined by archive-derived seed 3671612692",
+    "scientific_digest": "13c380c3a136a7c1052b20a106262b5bd76559025b9ed9f3056f112adb196a1a",
+    "statement": "Candidate engineered-v1 improves clipped absolute error over the training-mean baseline by more than 3 MPa on average.",
+    "target_improvement_mpa": 3.0
+  },
+  "compiler": {
+    "eprocess": {
+      "backend": "adaptive_betting_v1",
+      "backend_version": 1,
+      "children": [],
+      "combiner": null,
+      "configuration": {
+        "predictive_denominator_offset": 1.0,
+        "predictive_mean_prior": 0.5,
+        "predictive_variance_prior": 0.25,
+        "truncation": 0.5,
+        "variance_floor": 1e-15
+      },
+      "direction": "greater",
+      "ir_version": 2,
+      "kind": "bounded_mean",
+      "lower": -1.0,
+      "normalization": "affine_to_unit_interval_v1",
+      "null_boundary": 0.03,
+      "upper": 1.0
+    },
+    "policy": {
+      "adaptive_mean_prior": 0.5,
+      "adaptive_truncation": 0.5,
+      "adaptive_variance_floor": 1e-15,
+      "adaptive_variance_prior": 0.25,
+      "betting_strategy": "adaptive_betting_v1",
+      "grid_fractions": [
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.8,
+        1.0
+      ],
+      "grid_weights": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ]
+    }
+  },
+  "discovery_evaluation": {
+    "inner_folds": 4,
+    "leaderboard": [
+      {
+        "feature_map": "quadratic_v1",
+        "label": "quadratic_v1:ridge=1",
+        "oof_candidate_mae_mpa": 4.854570007894133,
+        "oof_improvement_mpa": 8.30038110495561,
+        "ridge_lambda": 1.0
+      },
+      {
+        "feature_map": "quadratic_v1",
+        "label": "quadratic_v1:ridge=0.1",
+        "oof_candidate_mae_mpa": 4.863782754237949,
+        "oof_improvement_mpa": 8.291168358611793,
+        "ridge_lambda": 0.1
+      },
+      {
+        "feature_map": "quadratic_v1",
+        "label": "quadratic_v1:ridge=10",
+        "oof_candidate_mae_mpa": 4.8792383133136665,
+        "oof_improvement_mpa": 8.275712799536079,
+        "ridge_lambda": 10.0
+      },
+      {
+        "feature_map": "quadratic_v1",
+        "label": "quadratic_v1:ridge=100",
+        "oof_candidate_mae_mpa": 5.098571234369961,
+        "oof_improvement_mpa": 8.056379878479781,
+        "ridge_lambda": 100.0
+      },
+      {
+        "feature_map": "raw_plus_log_age_v1",
+        "label": "raw_plus_log_age_v1:ridge=0.1",
+        "oof_candidate_mae_mpa": 5.396261525646328,
+        "oof_improvement_mpa": 7.758689587203415,
+        "ridge_lambda": 0.1
+      },
+      {
+        "feature_map": "raw_plus_log_age_v1",
+        "label": "raw_plus_log_age_v1:ridge=1",
+        "oof_candidate_mae_mpa": 5.396438159738265,
+        "oof_improvement_mpa": 7.758512953111481,
+        "ridge_lambda": 1.0
+      },
+      {
+        "feature_map": "raw_plus_log_age_v1",
+        "label": "raw_plus_log_age_v1:ridge=10",
+        "oof_candidate_mae_mpa": 5.434554545386127,
+        "oof_improvement_mpa": 7.720396567463618,
+        "ridge_lambda": 10.0
+      },
+      {
+        "feature_map": "raw_plus_log_age_v1",
+        "label": "raw_plus_log_age_v1:ridge=100",
+        "oof_candidate_mae_mpa": 6.006241181630132,
+        "oof_improvement_mpa": 7.148709931219612,
+        "ridge_lambda": 100.0
+      },
+      {
+        "feature_map": "raw_v1",
+        "label": "raw_v1:ridge=0.1",
+        "oof_candidate_mae_mpa": 8.104562159692335,
+        "oof_improvement_mpa": 5.05038895315741,
+        "ridge_lambda": 0.1
+      },
+      {
+        "feature_map": "raw_v1",
+        "label": "raw_v1:ridge=1",
+        "oof_candidate_mae_mpa": 8.11409664491104,
+        "oof_improvement_mpa": 5.040854467938704,
+        "ridge_lambda": 1.0
+      },
+      {
+        "feature_map": "raw_v1",
+        "label": "raw_v1:ridge=10",
+        "oof_candidate_mae_mpa": 8.199988023346918,
+        "oof_improvement_mpa": 4.954963089502826,
+        "ridge_lambda": 10.0
+      },
+      {
+        "feature_map": "raw_v1",
+        "label": "raw_v1:ridge=100",
+        "oof_candidate_mae_mpa": 8.589676934295575,
+        "oof_improvement_mpa": 4.565274178554169,
+        "ridge_lambda": 100.0
+      }
+    ],
+    "method": "nested_oof_model_selection_v1",
+    "nested_oof_baseline_mae_mpa": 13.144985891011055,
+    "nested_oof_candidate_mae_mpa": 4.914280103338938,
+    "nested_oof_improvement_mpa": 8.230705787672116,
+    "nested_oof_improvement_sd_mpa": 9.540937997258926,
+    "nested_oof_improvement_se_mpa": 0.3553230989826734,
+    "nested_oof_lower_90_mpa": 7.646251299570829,
+    "outer_folds": 5,
+    "outer_selections": [
+      "quadratic_v1:ridge=1",
+      "quadratic_v1:ridge=0.1",
+      "quadratic_v1:ridge=10",
+      "quadratic_v1:ridge=1",
+      "quadratic_v1:ridge=10"
+    ],
+    "seed": 3671612692
+  },
+  "kind": "uci_concrete_candidate_prospectus",
+  "multiplicity_plan": {
+    "claim_index": 1,
+    "completed_supports": 0,
+    "procedure": {
+      "alpha": 0.1,
+      "gamma": "inverse_square",
+      "name": "e_lond"
+    }
+  },
+  "power_simulation": {
+    "allocated_alpha": 0.060792710185402665,
+    "estimated_power": 0.843,
+    "log_threshold": 2.800285395464791,
+    "method": "bootstrap_nested_oof_exact_chunk_reset_eprocess_v1",
+    "seed": 3661578282,
+    "supports": 1686,
+    "trials": 2000
+  },
+  "readiness": {
+    "eligible": true,
+    "margin_pass": true,
+    "minimum_power": 0.8,
+    "power_pass": true,
+    "reasons": []
+  },
+  "resource_plan": {
+    "chunk_sizes": [
+      78,
+      77
+    ],
+    "planned_resources": 2,
+    "resource_ids": [
+      "uci-concrete/heldout-v1",
+      "uci-concrete/heldout-v2"
+    ],
+    "total_observations": 155
+  },
+  "schema_version": 1
+}

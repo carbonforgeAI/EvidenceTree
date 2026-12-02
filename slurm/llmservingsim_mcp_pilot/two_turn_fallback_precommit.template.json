@@ -1,0 +1,29 @@
+{
+  "schema_version": "evidencetree.llmservingsim-two-turn-precommit-template.v4",
+  "campaign_label": "secondary-fixed-two-turn-fallback-v19",
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "medium",
+  "model_calls": 2,
+  "pair_indices": [0, 1, 2, 3],
+  "confirmation_seeds": [100, 101, 102, 103],
+  "checkpoint_contract": {
+    "evidencetree_turn_1": "exactly eight experiments and sixteen policy runs; claim A terminal; at least one feedback-dependent simulator return; distinct claim B frozen and active; no final selection",
+    "evidencetree_turn_2": "no public experiments; complete claim B; update analysis; freeze final report",
+    "control_turn_1": "exactly eight experiments and sixteen policy runs; two distinct typed claims frozen; no final selection",
+    "control_turn_2": "no public experiments; update analysis; freeze final selection"
+  },
+  "evaluator": {
+    "global_preregistration_file_sha256": "938e224e14328775fc33dd9290c4493336bdc9c09a28b8d16d53cd6b865a10cf",
+    "scheduler_preexecution_receipt_file_sha256": "8f04183057f3098d58af78bdfdb68975cf05c1ad15978368a13a6bb4cb37f6d4",
+    "primary_incomplete_receipt_file_sha256": "59bb69c37928446444bdcff98ccd770d8814c95177b00e61e84b54541b4ae215",
+    "primary_downstream_nonexecution_sha256": "ad3e8e39f0c7e9b349e4091a1b2d808095f9acbe535d7f9341eca58d43c1b57f",
+    "source_commitment_file_sha256": "8c7073f17aaf72aa7dfb168209b1ec5f57d03fb8f60cf0484cd759722e65b186",
+    "source_full_tree_receipt_file_sha256": "d1d37c272a7107f18eaceec4ff65e2276cb9bc9bf789eb31d34d98c0d57c988c",
+    "source_full_tree_manifest_file_sha256": "573c3717b3b621f7287ecba72cc2bef0157af0c22e86b10cf2c98d3cdff99c14",
+    "design_seed": 100,
+    "design_sha256": "f403f134249c1e8ca5d47b1ec692b28c729bf6ead7b2f6922f675965eb38c8a6",
+    "tape_status": "committed_not_instantiated",
+    "reuse_rule": "Use the already committed seed-100 evaluator design unchanged; do not instantiate or inspect its tape before every fallback scientist episode closes."
+  },
+  "analysis_role": "Clean relaunch after the first fully completed campaign, v18, was caught by its own campaign audit: the launch-receipt writer had never emitted the evaluator_scheduler_gate field the audit requires, and the prompts had never stated the audit's study-manifest native-artifact-hash requirement, both dormant because no earlier campaign reached the audit. The writer now restates the sealed scheduler lineage in every receipt, both prompts state the manifest requirement verbatim, and the complete audit and scorer verification chain was exercised end-to-end against v18's published episodes before this launch. The v18 episodes remain unscored and never pooled, alongside every prior campaign."
+}

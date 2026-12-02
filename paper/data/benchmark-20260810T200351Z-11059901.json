@@ -1,0 +1,315 @@
+{
+  "benchmark_id": "20260810T200351Z-11059901",
+  "cells": [
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.4322,
+        "fdr_upper_99": 0.45928664139263986,
+        "fwer": 0.4322,
+        "fwer_upper_99": 0.45032495236081643,
+        "mean_confirmation_samples": 2017.7878,
+        "mean_deepest_true_node": 0.0,
+        "mean_discoveries": 1.1388,
+        "median_confirmation_samples": 1024.0,
+        "true_discovery_probability": 0.0
+      },
+      "policy": "naive_peek",
+      "world": "lucky_null"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.1542,
+        "fdr_upper_99": 0.17487393121562464,
+        "fwer": 0.1542,
+        "fwer_upper_99": 0.1678139808073344,
+        "mean_confirmation_samples": 1208.5758,
+        "mean_deepest_true_node": 0.0,
+        "mean_discoveries": 0.1986,
+        "median_confirmation_samples": 1024.0,
+        "true_discovery_probability": 0.0
+      },
+      "policy": "per_claim_e",
+      "world": "lucky_null"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.0198,
+        "fdr_upper_99": 0.02987722031262375,
+        "fwer": 0.0198,
+        "fwer_upper_99": 0.025548041267905577,
+        "mean_confirmation_samples": 1042.5612,
+        "mean_deepest_true_node": 0.0,
+        "mean_discoveries": 0.02,
+        "median_confirmation_samples": 1024.0,
+        "true_discovery_probability": 0.0
+      },
+      "policy": "e_fwer_grid",
+      "world": "lucky_null"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.017,
+        "fdr_upper_99": 0.026597541978511406,
+        "fwer": 0.017,
+        "fwer_upper_99": 0.022389746212459188,
+        "mean_confirmation_samples": 1040.1386,
+        "mean_deepest_true_node": 0.0,
+        "mean_discoveries": 0.0172,
+        "median_confirmation_samples": 1024.0,
+        "true_discovery_probability": 0.0
+      },
+      "policy": "e_fwer_adaptive",
+      "world": "lucky_null"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.017,
+        "fdr_upper_99": 0.026597541978511406,
+        "fwer": 0.017,
+        "fwer_upper_99": 0.022389746212459188,
+        "mean_confirmation_samples": 1040.1382,
+        "mean_deepest_true_node": 0.0,
+        "mean_discoveries": 0.0172,
+        "median_confirmation_samples": 1024.0,
+        "true_discovery_probability": 0.0
+      },
+      "policy": "e_lond_adaptive",
+      "world": "lucky_null"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.36716047619047615,
+        "fdr_upper_99": 0.3869512693060056,
+        "fwer": 0.631,
+        "fwer_upper_99": 0.6483943573487172,
+        "mean_confirmation_samples": 3891.2966,
+        "mean_deepest_true_node": 0.7956,
+        "mean_discoveries": 2.2898,
+        "median_confirmation_samples": 3890.0,
+        "true_discovery_probability": 0.7956
+      },
+      "policy": "naive_peek",
+      "world": "heteroscedastic"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.0525552380952381,
+        "fdr_upper_99": 0.06053855575609618,
+        "fwer": 0.2432,
+        "fwer_upper_99": 0.2591627814983629,
+        "mean_confirmation_samples": 3196.3464,
+        "mean_deepest_true_node": 1.0,
+        "mean_discoveries": 4.2734,
+        "median_confirmation_samples": 3249.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "per_claim_e",
+      "world": "heteroscedastic"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.0046,
+        "fdr_upper_99": 0.009454444530268318,
+        "fwer": 0.023,
+        "fwer_upper_99": 0.029126089882742127,
+        "mean_confirmation_samples": 3330.416,
+        "mean_deepest_true_node": 1.0,
+        "mean_discoveries": 4.023,
+        "median_confirmation_samples": 3336.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "e_fwer_grid",
+      "world": "heteroscedastic"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.0038,
+        "fdr_upper_99": 0.008526625683744229,
+        "fwer": 0.019,
+        "fwer_upper_99": 0.02464855196413723,
+        "mean_confirmation_samples": 3487.8878,
+        "mean_deepest_true_node": 1.0,
+        "mean_discoveries": 4.019,
+        "median_confirmation_samples": 3493.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "e_fwer_adaptive",
+      "world": "heteroscedastic"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.0,
+        "episodes": 5000,
+        "fdr": 0.004386666666666666,
+        "fdr_upper_99": 0.009215499479726191,
+        "fwer": 0.0218,
+        "fwer_upper_99": 0.02778781826488952,
+        "mean_confirmation_samples": 3442.3302,
+        "mean_deepest_true_node": 1.0,
+        "mean_discoveries": 4.022,
+        "median_confirmation_samples": 3448.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "e_lond_adaptive",
+      "world": "heteroscedastic"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.9266,
+        "episodes": 5000,
+        "fdr": 0.22664417748917748,
+        "fdr_upper_99": 0.23877553196877957,
+        "fwer": 0.6958,
+        "fwer_upper_99": 0.7122917212018988,
+        "mean_confirmation_samples": 7512.8648,
+        "mean_deepest_true_node": 3.9128,
+        "mean_discoveries": 5.3292,
+        "median_confirmation_samples": 8076.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "naive_peek",
+      "world": "hidden_path"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.9964,
+        "episodes": 5000,
+        "fdr": 0.06362126984126984,
+        "fdr_upper_99": 0.07222455651380277,
+        "fwer": 0.2766,
+        "fwer_upper_99": 0.29318380144232603,
+        "mean_confirmation_samples": 6673.229,
+        "mean_deepest_true_node": 3.9962,
+        "mean_discoveries": 4.3366,
+        "median_confirmation_samples": 6371.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "per_claim_e",
+      "world": "hidden_path"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.9994,
+        "episodes": 5000,
+        "fdr": 0.003646666666666667,
+        "fdr_upper_99": 0.008373610759175722,
+        "fwer": 0.0178,
+        "fwer_upper_99": 0.023295088978125503,
+        "mean_confirmation_samples": 6557.678,
+        "mean_deepest_true_node": 3.9994,
+        "mean_discoveries": 4.0176,
+        "median_confirmation_samples": 6522.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "e_fwer_grid",
+      "world": "hidden_path"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.9994,
+        "episodes": 5000,
+        "fdr": 0.003056666666666667,
+        "fdr_upper_99": 0.007666842701195045,
+        "fwer": 0.015,
+        "fwer_upper_99": 0.020114499460678274,
+        "mean_confirmation_samples": 6628.0364,
+        "mean_deepest_true_node": 3.9994,
+        "mean_discoveries": 4.0146,
+        "median_confirmation_samples": 6599.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "e_fwer_adaptive",
+      "world": "hidden_path"
+    },
+    {
+      "metrics": {
+        "complete_hidden_path_rate": 0.9992,
+        "episodes": 5000,
+        "fdr": 0.004496666666666667,
+        "fdr_upper_99": 0.009361163643559385,
+        "fwer": 0.022,
+        "fwer_upper_99": 0.028011140764691682,
+        "mean_confirmation_samples": 6591.6186,
+        "mean_deepest_true_node": 3.9992,
+        "mean_discoveries": 4.0216,
+        "median_confirmation_samples": 6553.0,
+        "true_discovery_probability": 1.0
+      },
+      "policy": "e_lond_adaptive",
+      "world": "hidden_path"
+    }
+  ],
+  "created_utc": "2026-08-10T20:03:51.534517Z",
+  "experiment_contract": {
+    "changed_fields": [
+      "decision_procedure",
+      "eprocess_method"
+    ],
+    "controlled_fields": [
+      "world_preset",
+      "graph",
+      "pilot_schedule",
+      "best_first_policy",
+      "random_tapes",
+      "alpha",
+      "claim_sample_cap",
+      "episode_observation_budget"
+    ],
+    "falsification": "controlled error upper bound exceeds 0.065, adaptive betting fails the 20% sample criterion at comparable power, or e-LOND fails the 10 percentage-point hidden-path gain",
+    "maximum_repetitions_per_cell": 5000,
+    "motivating_run_ids": [
+      "20260805T171525Z-f9b0f6c1",
+      "20260805T171935Z-f9b0f6c1",
+      "20260809T171359Z-bd84a566",
+      "20260809T171421Z-b4bca990",
+      "20260809T171505Z-2b1a0448"
+    ],
+    "proposal_id": "evidence-tree-synthetic-v1"
+  },
+  "hypothesis": "controlled methods retain nominal error control; adaptive betting is more sample-efficient under heteroscedasticity; e-LOND has greater hidden-path power than FWER",
+  "hypothesis_evaluation": {
+    "checks": {
+      "adaptive_median_samples_at_least_20pct_lower": false,
+      "adaptive_power_loss_at_most_0_02": true,
+      "elond_fdr_upper_99_at_most_0_065": true,
+      "elond_hidden_path_gain_at_least_0_10": false,
+      "fwer_adaptive_upper_99_at_most_0_065": true,
+      "fwer_grid_upper_99_at_most_0_065": true
+    },
+    "phase": "confirmatory",
+    "status": "falsified"
+  },
+  "maximum_confirmation_samples_per_episode": 8192,
+  "policies": [
+    "naive_peek",
+    "per_claim_e",
+    "e_fwer_grid",
+    "e_fwer_adaptive",
+    "e_lond_adaptive"
+  ],
+  "repetitions": 5000,
+  "schema_version": 1,
+  "worlds": [
+    "lucky_null",
+    "heteroscedastic",
+    "hidden_path"
+  ]
+}

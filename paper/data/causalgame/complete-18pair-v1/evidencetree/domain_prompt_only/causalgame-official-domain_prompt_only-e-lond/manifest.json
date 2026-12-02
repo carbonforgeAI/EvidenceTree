@@ -1,0 +1,47 @@
+{
+  "compiler_policy": {
+    "adaptive_mean_prior": 0.5,
+    "adaptive_truncation": 0.5,
+    "adaptive_variance_floor": 1e-15,
+    "adaptive_variance_prior": 0.25,
+    "betting_strategy": "grid_mixture_v1",
+    "grid_fractions": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.0
+    ],
+    "grid_weights": [
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666
+    ]
+  },
+  "created_utc": "2026-08-24T13:46:14.174848Z",
+  "metadata": {
+    "adapter_schema_version": "evidencetree.causalgame-stage2-adapter.v3",
+    "arm": "domain_prompt_only",
+    "benchmark": "CausalGame",
+    "campaign": "official-14x3x2",
+    "evidence_tree_truth_or_calibration_claim": false,
+    "native_score_authoritative": true,
+    "preregistration_sha256": "36b51bd46e53ca16790b72b48488c6999e7bb048cc326d3b412d3af8aaf7457d",
+    "rng_policy": "python_random_and_numpy_global_all_14_pinned_stage2_v3"
+  },
+  "package": "evidence-tree",
+  "package_version": "0.5.0",
+  "procedure": {
+    "alpha": 0.1,
+    "gamma": "inverse_square",
+    "name": "e_lond"
+  },
+  "provider_contract": "one_shot_resource_v1",
+  "run_id": "causalgame-official-domain_prompt_only-e-lond",
+  "schema_version": 5,
+  "writer_contract": "single_logical_writer"
+}

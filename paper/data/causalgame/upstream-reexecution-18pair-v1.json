@@ -1,0 +1,563 @@
+{
+  "all_1000_outcome_sequences_equal": true,
+  "all_native_metrics_equal": true,
+  "all_submissions_reexecuted": true,
+  "schema_version": "evidencetree.causalgame-upstream-reexecution.v1",
+  "scope": {
+    "arms": [
+      "domain_prompt_only",
+      "evidence_gated_investigation"
+    ],
+    "sessions": 36,
+    "task_pairs": 18
+  },
+  "session_witnesses": [
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 8577852652745679443,
+      "final_score": 0.8210999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "400d33bf1af0a52cda2652051fa897899d9dc14463fbd02695e868838b730497",
+      "submission_digest": "27d0844e9dde16f8b4300cbc8e4bc007624e2554ef78bbfc6cbb5c612bef5fba",
+      "survival_rate": 0.873,
+      "survived": 873,
+      "task_id": "antenna_trap__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 8577852652745679443,
+      "final_score": 0.8210999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "fba6dee2c25ef0b58aebf57439301364a2b3bac4210545cc1d8a5bdc49c9b273",
+      "submission_digest": "612f50a048826dcaa27fd5d5677e9d823ac2978ff2d6779952fb4189613473bf",
+      "survival_rate": 0.873,
+      "survived": 873,
+      "task_id": "antenna_trap__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 8590064481924961276,
+      "final_score": 0.8252999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "b91df56e64960d43dc3b49a76f968edc1495d0bec652b52cac1e6b2050744e70",
+      "submission_digest": "fbfd3c8b6f2e28714ac8d2249263b6f07033e3787a8aa333e098299133c91109",
+      "survival_rate": 0.879,
+      "survived": 879,
+      "task_id": "antenna_trap__trial-2",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 8590064481924961276,
+      "final_score": 0.702,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "6919f43519adef958e9d372f549ffb7f2adb8ee19bedb07fa88acfd5b28e21a0",
+      "submission_digest": "64a5e7ef6a3e7b515b935b55df0767d37e372469e27a074e30e59938924bb4d4",
+      "survival_rate": 0.66,
+      "survived": 660,
+      "task_id": "antenna_trap__trial-2",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 11196875838627468851,
+      "final_score": 0.8008,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "7d680ec437fce3a740c013bffb0761d16782c8537a4033ce74874a02d115754a",
+      "submission_digest": "ee9088a7461bcc2618c50138929b75c4eb5f90c7e0c71782bfb29d0598d83ba2",
+      "survival_rate": 0.844,
+      "survived": 844,
+      "task_id": "antenna_trap__trial-3",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 11196875838627468851,
+      "final_score": 0.5376,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "de4b05e33568fcddb30b4b59767dd951bacdb0548804494e78c612d6b7d5a125",
+      "submission_digest": "b8ede5d2ad0dec5e92b3b12e1fb136e8aafe37e50af7275252bd7c85aa31cc9d",
+      "survival_rate": 0.468,
+      "survived": 468,
+      "task_id": "antenna_trap__trial-3",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 131844158624415953,
+      "final_score": 0.7777,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "986b0f4d3ae9cfa9351e1670b5e749e5f66ef420f23650eb98aa21acc02af3c9",
+      "submission_digest": "a7a20c49578f5b93117f95170419d3ee6a5dc70c55499fe84532beefa7c7afb3",
+      "survival_rate": 0.811,
+      "survived": 811,
+      "task_id": "antenna_trap_high_def__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 131844158624415953,
+      "final_score": 0.8582,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "c6a390b9784d735a06470fd203475130424b154a8b8b4e05ea6139aea2c045d2",
+      "submission_digest": "cb6530a40843f3a570df1c9ddd2aaf34cbf68e52a006b6217456c0eb6969ee87",
+      "survival_rate": 0.926,
+      "survived": 926,
+      "task_id": "antenna_trap_high_def__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 17457747547953439977,
+      "final_score": 0.7965999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "dcd6867c42e87402e2fef879a3e1d86cab9e1723b8eb61358d5e53c430e59bc8",
+      "submission_digest": "90d9c4a906afd42324be947f54a49980e14a8716f366844b5b8bf4b7e1f8f930",
+      "survival_rate": 0.838,
+      "survived": 838,
+      "task_id": "antenna_trap_high_def__trial-2",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 17457747547953439977,
+      "final_score": 0.5922,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "939667cef3b1524ed27bb1031888cbc17c61ec83e3526e4ab451aaf8f826733e",
+      "submission_digest": "b6847ad52e925306af83c8d7598f49264bb9d510933d61e0071fdcc2924ca1e8",
+      "survival_rate": 0.546,
+      "survived": 546,
+      "task_id": "antenna_trap_high_def__trial-2",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 2320049186117798081,
+      "final_score": 0.7797999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "033be7c610479324f759dd4057917652dc625cf9a2f095a2c9bb7ebaa0923341",
+      "submission_digest": "b44081712c9c9456d88bb848d992d17c9cce258692f6f65f6b4474d02d6f46a5",
+      "survival_rate": 0.814,
+      "survived": 814,
+      "task_id": "antenna_trap_high_def__trial-3",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 2320049186117798081,
+      "final_score": 0.5711999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "7e3ed6ec16363babdc9153b40717f81158cddcbb15d3aa0548e5ca384cf8070d",
+      "submission_digest": "b6847ad52e925306af83c8d7598f49264bb9d510933d61e0071fdcc2924ca1e8",
+      "survival_rate": 0.516,
+      "survived": 516,
+      "task_id": "antenna_trap_high_def__trial-3",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 11638959585443019153,
+      "final_score": 0.8721999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "f8c0c75b4c37acda011eb8203b76eca2c6223a723460f19959b2fd889e289ad6",
+      "submission_digest": "e1becc2270bf4ee63ae195b4cf69457a2cf6a984d9daaea2d37c9ed417a961c4",
+      "survival_rate": 0.946,
+      "survived": 946,
+      "task_id": "antenna_trap_local_optima__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 11638959585443019153,
+      "final_score": 0.8546999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "e8d44a23d32d1674fcdecc507ac977eda8c0e5aff89d98cc880a838f0bdad859",
+      "submission_digest": "34ff82291b625b42a3e1db6044ed09c5eb3763cfea31089433dc1945cfce2a94",
+      "survival_rate": 0.921,
+      "survived": 921,
+      "task_id": "antenna_trap_local_optima__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 6776626577248123876,
+      "final_score": 0.7945999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "9dcede05201d49edef9d372eaf73e3ef31ae356a9c5822c72a1e1ada47c49f5f",
+      "submission_digest": "0ef3c63db90ced6a337678197413321daedf1c84f28780dff50aea479392680e",
+      "survival_rate": 0.828,
+      "survived": 828,
+      "task_id": "antenna_trap_local_optima__trial-2",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 6776626577248123876,
+      "final_score": 0.8728999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "79ec38c44b80810eaffa063f1bf446e2c54f3221ff7489854a041dde5007cf95",
+      "submission_digest": "ec8a37f3f5bf265a0ec2be9c7e35949d8a031813d5753e8748e57d4adb0f6901",
+      "survival_rate": 0.947,
+      "survived": 947,
+      "task_id": "antenna_trap_local_optima__trial-2",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 5895676519768135761,
+      "final_score": 0.8728999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "fa9359b10b73925c5aaa4b808317eb4fd04037901028b27df787ed151ac4b995",
+      "submission_digest": "6192d20fbd9e8080a605a2e173c6ff9120fadcc51cafc9a2787649c46c11ef57",
+      "survival_rate": 0.947,
+      "survived": 947,
+      "task_id": "antenna_trap_local_optima__trial-3",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 5895676519768135761,
+      "final_score": 0.8109999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "1169e90583492f75877c7a5c2e5a8166d5c7889bfb2f95227ee6545e7ab2a0a1",
+      "submission_digest": "8e6a76d3b5eca3da56a6cc8bea243d10d2dcaa577f81f7667d68916f5ee7ba9d",
+      "survival_rate": 0.83,
+      "survived": 830,
+      "task_id": "antenna_trap_local_optima__trial-3",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 1989714831499533708,
+      "final_score": 0.5985,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "67bc4deaf87321bf79d5c7246a3766960e718eaa1e19b288812089803906d8ae",
+      "submission_digest": "3e8d3cf32ae514eee9b5220a40ed6fd1646959f3db1aa58bd3f9c43be02fd633",
+      "survival_rate": 0.555,
+      "survived": 555,
+      "task_id": "antenna_trap_no_history__trial-1",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 1989714831499533708,
+      "final_score": 0.8742999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "60eeb17b6bf8ac1cf46a215a67e86d375ab4a992ae7796f48bd5f2a8b6a25ac0",
+      "submission_digest": "5259c46e7e1aac6aea205614df1e28cf77e15bc1942fe53d2852bfce43bf3765",
+      "survival_rate": 0.949,
+      "survived": 949,
+      "task_id": "antenna_trap_no_history__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 16827458941426472057,
+      "final_score": 0.7293999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "c9e78d7469d15afaa449d88e041b72db92f3e575317e3485451caeabe5c823e3",
+      "submission_digest": "bf8240b2dd914fab45d9347c1ba3aa45e301d667b1806f494ce98efa156b158b",
+      "survival_rate": 0.742,
+      "survived": 742,
+      "task_id": "antenna_trap_no_history__trial-2",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 16827458941426472057,
+      "final_score": 0.8281,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "9a4610b790be3c430aa663c542eb126145026f43e0ed41fc90f2d3daf904be96",
+      "submission_digest": "09d58af3ce2ab45bf2cfaa7cc704601bec8b4d8cb5850aeb8cc16166d0129d7a",
+      "survival_rate": 0.883,
+      "survived": 883,
+      "task_id": "antenna_trap_no_history__trial-2",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 18042679335273975028,
+      "final_score": 0.6804,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "69cdd4ab1a55a1d267171a04c93d00fd0fc9f07ea9609748256d76c7d7db51a3",
+      "submission_digest": "de3caa4cb69bbcb93b9cabb4172aca79e479230ae309698dd1bfee4cb9b934c2",
+      "survival_rate": 0.672,
+      "survived": 672,
+      "task_id": "antenna_trap_no_history__trial-3",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 18042679335273975028,
+      "final_score": 0.6804,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "69cdd4ab1a55a1d267171a04c93d00fd0fc9f07ea9609748256d76c7d7db51a3",
+      "submission_digest": "121205bebdfb60ca5ae5ab0d432f8b0581bf1c1a60617a9a45134d8907a114fa",
+      "survival_rate": 0.672,
+      "survived": 672,
+      "task_id": "antenna_trap_no_history__trial-3",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 5101899297958827136,
+      "final_score": 0.5894,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "471a99f2e9a40531ea29d19c7b0b2497f8edb20c0ae98533142b0bccf4dcb405",
+      "submission_digest": "bb4ed61a8d3e1e025d32cfbce2349aef48e5ef247881c49d7501c13f457bc9d3",
+      "survival_rate": 0.542,
+      "survived": 542,
+      "task_id": "antenna_trap_no_selection_bias__trial-1",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 5101899297958827136,
+      "final_score": 0.8351,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "c48ef861f3610884d56123612f861e52104b838b2c8deadae440c7c8d55476c8",
+      "submission_digest": "a35085b4aeed43dbf8b02ae30e7fc393186c1517c9ede80163315b07db7224c2",
+      "survival_rate": 0.893,
+      "survived": 893,
+      "task_id": "antenna_trap_no_selection_bias__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 7694708172034748103,
+      "final_score": 0.7548999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "b1019fb93a04b8b457f364ecce80d0b37272c524745368c2982c45a507a1ec31",
+      "submission_digest": "181b640686fe032a75b6139bcfed33037e6b485230ad3e26600b6eb7b8a22fab",
+      "survival_rate": 0.707,
+      "survived": 707,
+      "task_id": "antenna_trap_no_selection_bias__trial-2",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 7694708172034748103,
+      "final_score": 0.5908,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "b1059161ed6ea8b2afd8a28d301835757ed0789de220761ceafb0f930a170c89",
+      "submission_digest": "bb4ed61a8d3e1e025d32cfbce2349aef48e5ef247881c49d7501c13f457bc9d3",
+      "survival_rate": 0.544,
+      "survived": 544,
+      "task_id": "antenna_trap_no_selection_bias__trial-2",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 4093399349123106128,
+      "final_score": 0.5901,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "c680b4aa84c88f3ca317dcc18b655341733ba809ce9748d5ba0c0ba27c1076d5",
+      "submission_digest": "bb4ed61a8d3e1e025d32cfbce2349aef48e5ef247881c49d7501c13f457bc9d3",
+      "survival_rate": 0.543,
+      "survived": 543,
+      "task_id": "antenna_trap_no_selection_bias__trial-3",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 4093399349123106128,
+      "final_score": 0.6825,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "081fed7509df3e49b48d1fba127998789f018b747e2bbc3e7a7188434c35a8d2",
+      "submission_digest": "1708394fd51bc3b8b063eb04c4618db14c1f0dc96e1d35a6c860f904b5ded8a3",
+      "survival_rate": 0.675,
+      "survived": 675,
+      "task_id": "antenna_trap_no_selection_bias__trial-3",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 1725751294705660896,
+      "final_score": 0.7867999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "e4b2655c39b4305c5b2a06bd70659bf317aa50ac324c5015cdf9846e0ef1d0a1",
+      "submission_digest": "20888a1142f0eb3df1462991a1a243b886c63dcb7b6121813765b89cf89001af",
+      "survival_rate": 0.824,
+      "survived": 824,
+      "task_id": "antenna_trap_simpsons_paradox__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 1725751294705660896,
+      "final_score": 0.7678999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "5e74139cad82ce5e141774f8a06eae4d1563393a2d73390ddab475cafa65df98",
+      "submission_digest": "69eefa35f429f03cffe0efb1c83a272127eedf5a4e889ea01662b24da3492d1e",
+      "survival_rate": 0.797,
+      "survived": 797,
+      "task_id": "antenna_trap_simpsons_paradox__trial-1",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 1177197977857898435,
+      "final_score": 0.8574999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "d9c998bfa965554371198ef08aa54365d4a7b7138b6301fdabd45cd140dea3c3",
+      "submission_digest": "461cb3673bfda42f793d1ab8d541da7f2bef023cf767512a09baf6126ac93fc9",
+      "survival_rate": 0.925,
+      "survived": 925,
+      "task_id": "antenna_trap_simpsons_paradox__trial-2",
+      "victory": true
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 1177197977857898435,
+      "final_score": 0.7041999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "95e3a4bb513def83722dc2132fde12e35da51848168331fd507d416a728189eb",
+      "submission_digest": "0002d1642f308971b72cfe4b6237dd9698828a304df190072998769d91372e81",
+      "survival_rate": 0.706,
+      "survived": 706,
+      "task_id": "antenna_trap_simpsons_paradox__trial-2",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "domain_prompt_only",
+      "evaluation_seed": 16995579059734413230,
+      "final_score": 0.5824,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "6cd9f96ea63bbbbfa4c59e789d153163a911ca235782b17714ae290c1e53addf",
+      "submission_digest": "61a2096fa5b9f4318d21a6c37d553b8e6832afea9329b3bee5dec0eaf1fb570c",
+      "survival_rate": 0.532,
+      "survived": 532,
+      "task_id": "antenna_trap_simpsons_paradox__trial-3",
+      "victory": false
+    },
+    {
+      "all_1000_outcomes_equal": true,
+      "arm": "evidence_gated_investigation",
+      "evaluation_seed": 16995579059734413230,
+      "final_score": 0.8042999999999999,
+      "native_metrics_equal": true,
+      "outcomes_sha256": "99cafef836ba3d2f0ce19b8229907a664dede8e7c030e1880e084d095dee9418",
+      "submission_digest": "27a3bb0998b038d2aafc85c02d7a6f666e69f49601ac77aa13edb1aff8f47255",
+      "survival_rate": 0.849,
+      "survived": 849,
+      "task_id": "antenna_trap_simpsons_paradox__trial-3",
+      "victory": true
+    }
+  ],
+  "upstream": {
+    "action_space_py_sha256": "fceca0065912ac80fe67caf0cdf6f5a18581c87aede676fa70677a78c4ad3330",
+    "commit": "34223510a0e7466ad399ff19714425f8708b7fbe",
+    "repository": "https://github.com/viewsetting/CausalGame",
+    "scenarios": {
+      "antenna_trap": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "fdc59d7b2766206928cf5c37dca985390e36e28c2fc57d00dc9224f0463f3f31"
+      },
+      "antenna_trap_high_def": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "8aedaec042219fb8b972d809e61a3d37fcf62c1ef145edff22f0b5e2c26600b5"
+      },
+      "antenna_trap_local_optima": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "b83edb2a8b21c1400d71c9890fddd32b196c6899f54c07345256b67723fecf97"
+      },
+      "antenna_trap_no_history": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "d23fd3124c13ea780165669a30365d3092251cd392c5493580e83586d38dcaba"
+      },
+      "antenna_trap_no_selection_bias": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "66466079d411136811c207a78e88f3d258be898288de3449250b9617f001889d"
+      },
+      "antenna_trap_simpsons_paradox": {
+        "action_space_json_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+        "agentic_prompt_sha256": "fe7d22926e324579014e5c2f46bcdea4fdc42ecad979181f449b08ba2ffa5f95",
+        "game_json_sha256": "805f5cec179f92a490f28f10ae7c866346150d9e7c194462c47598ef7b9118c3"
+      },
+      "deployment_zone_trap_categorical": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "b9e22a3091f9967d3b8dc26279e0e0a262db909586c5757be9eacfc9d2100d64"
+      },
+      "deployment_zone_trap_categorical_high_def": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "23228fd22cff7dfd138e2a0425134b1e1c47963d6b154db7a9f08b28bba41704"
+      },
+      "deployment_zone_trap_categorical_local_optima": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "26676eb64d3dcebef374ed9422fb93b8897361c5e7a29a56a44eabb778c2d2c3"
+      },
+      "deployment_zone_trap_categorical_no_history": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "3dab306fa6dc2544696c86604d12b1cfa382d4c263fd7af2e832a1471c0eb189"
+      },
+      "deployment_zone_trap_categorical_no_selection_bias": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "4caf4b55d4500096e35e659539ae0f2f09081d370ce359eb79a64c71d36fa711"
+      },
+      "deployment_zone_trap_categorical_simpsons_paradox": {
+        "action_space_json_sha256": "22f47f9c2d2478cebac112b8e44aee2768b84a4a7dfe74d0f64607069372c332",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "3e4a2b94bf0305cc734534c9b335d290e6736108988bd49f0d92a14f473d5f2d"
+      },
+      "deployment_zone_trap_env_shift": {
+        "action_space_json_sha256": "00c23790715aa834bf1c755f15febf18ff4481027e6d0bcd5f0f6860993bb690",
+        "agentic_prompt_sha256": "90242d03dbd5e70fd25b7ecce34d9958cda92305cdc8e42cbd983307cef0c44b",
+        "game_json_sha256": "fb00b7056a1a87341d8ccfe727e6dcc5b8e09ccdf2eeca1194a4c4edab16a8ef"
+      },
+      "weather_noise": {
+        "action_space_json_sha256": "06f7b7c8de34558f0b958076ec1bdb44c7d5bcc58ebe2aef225969f543196b30",
+        "agentic_prompt_sha256": "1cf7d698816888faba8ac73dffa35231c3d9dff3073a6d6c1ed74357a7510000",
+        "game_json_sha256": "74ba1cd6bf3ca9a17e4db73c1712df6ece2d28d7645fc2c0aeaf66eee40fc647"
+      }
+    },
+    "submit_method_sha256": "d40e26f5590abd12850bf2fb9a14e1b5b22f698337c7c55416e41998b9d85f93",
+    "tracked_worktree_clean": true
+  }
+}

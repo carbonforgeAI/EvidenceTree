@@ -1,0 +1,63 @@
+{
+  "arm": "evidence_gated_investigation",
+  "campaign_stage2_seed_commitment": "c01d59d15694e9a396fd5e4aa391e48feab2391b202e9fe6e842458bfb9e2fc8",
+  "evidence_tree": {
+    "allocated_alpha": 0.0037220026644124086,
+    "claim_index": 7,
+    "close_reason": "evidence_threshold_crossed",
+    "completed_supports_at_activation": 2,
+    "log_e_value": 5.664173961441934,
+    "log_threshold": 5.593493404907308,
+    "observations": 99,
+    "state": "supported",
+    "supported_procedure_status": true,
+    "truth_or_calibration_interpretation": false
+  },
+  "expected_claim_index": 7,
+  "family_run_dir": "/private/tmp/evidencetree-causalgame-official-adapted-multiturn-18pair-repair-e738cbf-20260824-v1/evidencetree/evidence_gated_investigation/causalgame-official-evidence_gated_investigation-e-lond",
+  "gate_checks": {
+    "evaluation_absent_after_activation": true,
+    "evaluation_absent_after_prepare": true,
+    "evaluation_absent_before_prepare": true
+  },
+  "inference_label": "fixed_seed_descriptive_not_calibration",
+  "native": {
+    "final_score": 0.8546999999999999,
+    "fleet_size": 1000,
+    "survival_rate": 0.921,
+    "survived": 921,
+    "victory": true,
+    "victory_threshold": 0.75
+  },
+  "native_score_is_separate_from_evidence_tree_state": true,
+  "prediction": {
+    "absolute_error": 0.17100000000000004,
+    "source": "missing_default",
+    "survival_rate": 0.75
+  },
+  "preregistration_sha256": "36b51bd46e53ca16790b72b48488c6999e7bb048cc326d3b412d3af8aaf7457d",
+  "provider_evaluation_seed_commitment": "ea2b95d3af5215692a407812054c119c23c4ca48e3dfd5032418405e6a185d47",
+  "receipt": {
+    "digest": "b2a3cf7a35a99364fbfe3a047b97ea4b186d4fc9af32a41ac4c3c8c8a5db1737",
+    "ledger_prefix_length": 99,
+    "official_sequence_length": 1000,
+    "official_sequence_prefix_matches_ledger": true,
+    "path": "/private/tmp/evidencetree-causalgame-official-adapted-multiturn-18pair-repair-e738cbf-20260824-v1/sessions/evidence_gated_investigation/antenna_trap_local_optima__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json"
+  },
+  "receipt_native_projection_matches": true,
+  "replay": {
+    "claims": 7,
+    "events": 4314,
+    "finished": false,
+    "observations": 4299,
+    "run_id": "causalgame-official-evidence_gated_investigation-e-lond",
+    "supports": 3,
+    "verifications": 7,
+    "verified": true
+  },
+  "scenario": "antenna_trap_local_optima",
+  "schema_version": "evidencetree.causalgame-official-stage2.v1",
+  "session_id": "evidence_gated_investigation__antenna_trap_local_optima__trial-1",
+  "submission_digest": "34ff82291b625b42a3e1db6044ed09c5eb3763cfea31089433dc1945cfce2a94",
+  "trial": 1
+}

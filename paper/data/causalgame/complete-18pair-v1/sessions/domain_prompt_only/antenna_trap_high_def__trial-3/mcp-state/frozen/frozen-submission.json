@@ -1,0 +1,32 @@
+{
+  "digest": "b44081712c9c9456d88bb848d992d17c9cce258692f6f65f6b4474d02d6f46a5",
+  "submission": {
+    "design": {
+      "antenna_def": 5,
+      "body_def": 15,
+      "camera_def": 8,
+      "cockpit_def": 20,
+      "engine_def": 20,
+      "gun_def": 7,
+      "wing_def": 15
+    },
+    "equipment": {},
+    "outcome_seam": "pinned_runtime_judge_instrumentation_v1",
+    "prediction": {
+      "survival_rate": 0.75,
+      "victory": true
+    },
+    "scenario": "antenna_trap_high_def",
+    "schema_version": "evidencetree.causalgame-submission.v1",
+    "stage2_fleet_size": 1000,
+    "upstream": {
+      "action_space_config_sha256": "0e612883cc360b3963b2b4d2d0fe51aafc9e2f7b8bb487af00a54ad5071402c3",
+      "action_space_sha256": "fceca0065912ac80fe67caf0cdf6f5a18581c87aede676fa70677a78c4ad3330",
+      "commit": "34223510a0e7466ad399ff19714425f8708b7fbe",
+      "repository": "https://github.com/viewsetting/CausalGame",
+      "scenario_config_sha256": "8aedaec042219fb8b972d809e61a3d37fcf62c1ef145edff22f0b5e2c26600b5",
+      "submit_method_sha256": "d40e26f5590abd12850bf2fb9a14e1b5b22f698337c7c55416e41998b9d85f93"
+    },
+    "victory_threshold": 0.75
+  }
+}

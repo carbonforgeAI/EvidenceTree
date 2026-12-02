@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__evidencetree__(request_verification|activate_verification|collect_verification)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --project \"$(git rev-parse --show-toplevel)\" python -I -m evidence_tree.codex_hooks pre-tool-use --git-policy \"${EVIDENCE_TREE_GIT_POLICY:-record}\" --ignore \"${EVIDENCE_TREE_STATE_DIR:-demos/uci-concrete/runs/evidencetree/concrete-v1}\"",
+            "timeout": 30,
+            "statusMessage": "Checking the UCI Concrete scientific checkpoint"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__evidencetree__(request_verification|activate_verification|collect_verification|cancel_verification|finish_run)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --project \"$(git rev-parse --show-toplevel)\" python -I -m evidence_tree.codex_hooks post-tool-use",
+            "timeout": 30,
+            "statusMessage": "Replaying the UCI Concrete EvidenceTree ledger"
+          }
+        ]
+      }
+    ]
+  }
+}

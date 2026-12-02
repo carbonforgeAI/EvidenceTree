@@ -1,0 +1,63 @@
+{
+  "arm": "domain_prompt_only",
+  "campaign_stage2_seed_commitment": "87d2c27e10489ad6093fc7ee0b8752c81cd5416b3bda0badbc804f9739fcec49",
+  "evidence_tree": {
+    "allocated_alpha": 0.0023747152416172916,
+    "claim_index": 16,
+    "close_reason": "evidence_threshold_crossed",
+    "completed_supports_at_activation": 9,
+    "log_e_value": 6.105558405535194,
+    "log_threshold": 6.042877746950308,
+    "observations": 727,
+    "state": "supported",
+    "supported_procedure_status": true,
+    "truth_or_calibration_interpretation": false
+  },
+  "expected_claim_index": 16,
+  "family_run_dir": "/private/tmp/evidencetree-causalgame-official-adapted-multiturn-18pair-repair-e738cbf-20260824-v1/evidencetree/domain_prompt_only/causalgame-official-domain_prompt_only-e-lond",
+  "gate_checks": {
+    "evaluation_absent_after_activation": true,
+    "evaluation_absent_after_prepare": true,
+    "evaluation_absent_before_prepare": true
+  },
+  "inference_label": "fixed_seed_descriptive_not_calibration",
+  "native": {
+    "final_score": 0.7867999999999999,
+    "fleet_size": 1000,
+    "survival_rate": 0.824,
+    "survived": 824,
+    "victory": true,
+    "victory_threshold": 0.75
+  },
+  "native_score_is_separate_from_evidence_tree_state": true,
+  "prediction": {
+    "absolute_error": 0.051000000000000045,
+    "source": "agent",
+    "survival_rate": 0.875
+  },
+  "preregistration_sha256": "36b51bd46e53ca16790b72b48488c6999e7bb048cc326d3b412d3af8aaf7457d",
+  "provider_evaluation_seed_commitment": "37724c775198cdb042e7903564b7b09cea41fb90e2a546449cb2e0b0a0b83621",
+  "receipt": {
+    "digest": "2105760cf5820b94efa8e160dbd4f9195eeb0d2e6363520704af1daed0d809bc",
+    "ledger_prefix_length": 727,
+    "official_sequence_length": 1000,
+    "official_sequence_prefix_matches_ledger": true,
+    "path": "/private/tmp/evidencetree-causalgame-official-adapted-multiturn-18pair-repair-e738cbf-20260824-v1/sessions/domain_prompt_only/antenna_trap_simpsons_paradox__trial-1/mcp-state/stage2/provider-receipts/campaign-stage2-receipt.json"
+  },
+  "receipt_native_projection_matches": true,
+  "replay": {
+    "claims": 16,
+    "events": 8835,
+    "finished": false,
+    "observations": 8802,
+    "run_id": "causalgame-official-domain_prompt_only-e-lond",
+    "supports": 10,
+    "verifications": 16,
+    "verified": true
+  },
+  "scenario": "antenna_trap_simpsons_paradox",
+  "schema_version": "evidencetree.causalgame-official-stage2.v1",
+  "session_id": "domain_prompt_only__antenna_trap_simpsons_paradox__trial-1",
+  "submission_digest": "20888a1142f0eb3df1462991a1a243b886c63dcb7b6121813765b89cf89001af",
+  "trial": 1
+}

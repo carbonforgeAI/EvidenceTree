@@ -1,0 +1,677 @@
+{
+  "all_checks_passed": true,
+  "cells": {
+    "iris/adaptive_elond": {
+      "attempted_by_bin": {
+        "medium": 378,
+        "null": 580,
+        "small": 389,
+        "weak": 138
+      },
+      "boundary_claims_total": 152,
+      "boundary_supported": 0,
+      "claims_per_episode": 9.9,
+      "confirmation_samples_per_episode": 1515.96,
+      "discoveries_per_episode": 4.92,
+      "episodes": 150,
+      "false_discoveries_total": 0,
+      "fdr": 0.0,
+      "fdr_upper_99": 0.04236437019343525,
+      "fdr_upper_99_bernstein": 0.11407564949312402,
+      "final_accuracy": 0.9006295465774585,
+      "fwer": 0.0,
+      "fwer_upper_99": 0.04236437019343525,
+      "harmful_fraction": 0.0,
+      "median_n_by_bin": {
+        "medium": 32.0,
+        "small": 60.5,
+        "weak": 194.0
+      },
+      "median_n_supported": 41.0,
+      "median_n_supported_gap_floor": 40.0,
+      "memory_match": 3,
+      "null_claims_attempted": 580,
+      "null_claims_supported": 0,
+      "optimism": null,
+      "optimism_lower_99": null,
+      "optimism_lower_99_oracle": null,
+      "optimism_positive_fraction": null,
+      "pilot_samples_per_episode": 816.32,
+      "power": 0.8154696132596685,
+      "power_by_bin": {
+        "medium": 0.9947089947089947,
+        "null": 0.0,
+        "small": 0.8586118251928021,
+        "weak": 0.2028985507246377
+      },
+      "regret": 0.06537045544909932,
+      "replay_verified": 3,
+      "reported_accuracy": null,
+      "seconds_per_episode": 106.12008306042684,
+      "start_accuracy": 0.7386975261406352,
+      "supported_by_bin": {
+        "medium": 376,
+        "null": 0,
+        "small": 334,
+        "weak": 28
+      },
+      "traced": 3,
+      "trainings_min": 2128,
+      "trainings_per_episode": 4664.56,
+      "true_discoveries_per_episode": 4.92
+    },
+    "iris/adaptive_fwer": {
+      "attempted_by_bin": {
+        "medium": 361,
+        "null": 566,
+        "small": 376,
+        "weak": 137
+      },
+      "boundary_claims_total": 150,
+      "boundary_supported": 0,
+      "claims_per_episode": 9.6,
+      "confirmation_samples_per_episode": 1534.2,
+      "discoveries_per_episode": 4.613333333333333,
+      "episodes": 150,
+      "false_discoveries_total": 0,
+      "fdr": 0.0,
+      "fdr_upper_99": 0.04236437019343525,
+      "fdr_upper_99_bernstein": 0.11407564949312402,
+      "final_accuracy": 0.899161049934551,
+      "fwer": 0.0,
+      "fwer_upper_99": 0.04236437019343525,
+      "harmful_fraction": 0.0,
+      "median_n_by_bin": {
+        "medium": 39.0,
+        "small": 76,
+        "weak": 214
+      },
+      "median_n_supported": 50.0,
+      "median_n_supported_gap_floor": 50,
+      "memory_match": 3,
+      "null_claims_attempted": 566,
+      "null_claims_supported": 0,
+      "optimism": null,
+      "optimism_lower_99": null,
+      "optimism_lower_99_oracle": null,
+      "optimism_positive_fraction": null,
+      "pilot_samples_per_episode": 798.0266666666666,
+      "power": 0.7917620137299771,
+      "power_by_bin": {
+        "medium": 0.997229916897507,
+        "null": 0.0,
+        "small": 0.8377659574468085,
+        "weak": 0.12408759124087591
+      },
+      "regret": 0.06683895209200678,
+      "replay_verified": 3,
+      "reported_accuracy": null,
+      "seconds_per_episode": 107.49350379203315,
+      "start_accuracy": 0.7386975261406352,
+      "supported_by_bin": {
+        "medium": 360,
+        "null": 0,
+        "small": 315,
+        "weak": 17
+      },
+      "traced": 3,
+      "trainings_min": 2128,
+      "trainings_per_episode": 4664.453333333333,
+      "true_discoveries_per_episode": 4.613333333333333
+    },
+    "iris/grid_fwer": {
+      "attempted_by_bin": {
+        "medium": 369,
+        "null": 579,
+        "small": 385,
+        "weak": 138
+      },
+      "boundary_claims_total": 150,
+      "boundary_supported": 0,
+      "claims_per_episode": 9.806666666666667,
+      "confirmation_samples_per_episode": 1514.8733333333332,
+      "discoveries_per_episode": 4.8,
+      "episodes": 150,
+      "false_discoveries_total": 0,
+      "fdr": 0.0,
+      "fdr_upper_99": 0.04236437019343525,
+      "fdr_upper_99_bernstein": 0.11407564949312402,
+      "final_accuracy": 0.9049885007429371,
+      "fwer": 0.0,
+      "fwer_upper_99": 0.04236437019343525,
+      "harmful_fraction": 0.0,
+      "median_n_by_bin": {
+        "medium": 29,
+        "small": 59.0,
+        "weak": 174
+      },
+      "median_n_supported": 38.0,
+      "median_n_supported_gap_floor": 37,
+      "memory_match": 3,
+      "null_claims_attempted": 579,
+      "null_claims_supported": 0,
+      "optimism": null,
+      "optimism_lower_99": null,
+      "optimism_lower_99_oracle": null,
+      "optimism_positive_fraction": null,
+      "pilot_samples_per_episode": 820.64,
+      "power": 0.8071748878923767,
+      "power_by_bin": {
+        "medium": 1.0,
+        "null": 0.0,
+        "small": 0.8415584415584415,
+        "weak": 0.1956521739130435
+      },
+      "regret": 0.061011501283620775,
+      "replay_verified": 3,
+      "reported_accuracy": null,
+      "seconds_per_episode": 108.38760211461995,
+      "start_accuracy": 0.7386975261406352,
+      "supported_by_bin": {
+        "medium": 369,
+        "null": 0,
+        "small": 324,
+        "weak": 27
+      },
+      "traced": 3,
+      "trainings_min": 2128,
+      "trainings_per_episode": 4671.026666666667,
+      "true_discoveries_per_episode": 4.8
+    },
+    "iris/naive_peek": {
+      "attempted_by_bin": {
+        "medium": 520,
+        "null": 708,
+        "small": 528,
+        "weak": 175
+      },
+      "boundary_claims_total": 205,
+      "boundary_supported": 55,
+      "claims_per_episode": 12.873333333333333,
+      "confirmation_samples_per_episode": 1324.1533333333334,
+      "discoveries_per_episode": 8.14,
+      "episodes": 150,
+      "false_discoveries_total": 52,
+      "fdr": 0.05355961152585866,
+      "fdr_upper_99": 0.37516777901848375,
+      "fdr_upper_99_bernstein": 0.21099734935868217,
+      "final_accuracy": 0.9330551671902835,
+      "fwer": 0.2733333333333333,
+      "fwer_upper_99": 0.37516777901848375,
+      "harmful_fraction": 0.007371007371007371,
+      "median_n_by_bin": {
+        "medium": 8.0,
+        "null": 12.0,
+        "small": 8,
+        "weak": 22.5
+      },
+      "median_n_supported": 8,
+      "median_n_supported_gap_floor": 8,
+      "memory_match": 0,
+      "null_claims_attempted": 708,
+      "null_claims_supported": 52,
+      "optimism": null,
+      "optimism_lower_99": null,
+      "optimism_lower_99_oracle": null,
+      "optimism_positive_fraction": null,
+      "pilot_samples_per_episode": 1050.9866666666667,
+      "power": 0.955846279640229,
+      "power_by_bin": {
+        "medium": 1.0,
+        "null": 0.07344632768361582,
+        "small": 0.9943181818181818,
+        "weak": 0.7085714285714285
+      },
+      "regret": 0.032944834836274355,
+      "replay_verified": 0,
+      "reported_accuracy": null,
+      "seconds_per_episode": 117.37875453689344,
+      "start_accuracy": 0.7386975261406352,
+      "supported_by_bin": {
+        "medium": 520,
+        "null": 52,
+        "small": 525,
+        "weak": 124
+      },
+      "traced": 0,
+      "trainings_min": 2828,
+      "trainings_per_episode": 4750.28,
+      "true_discoveries_per_episode": 7.793333333333333
+    },
+    "iris/naive_pooled": {
+      "attempted_by_bin": {
+        "medium": 572,
+        "null": 769,
+        "small": 593,
+        "weak": 191
+      },
+      "boundary_claims_total": 235,
+      "boundary_supported": 100,
+      "claims_per_episode": 14.166666666666666,
+      "confirmation_samples_per_episode": 1178.7,
+      "discoveries_per_episode": 9.793333333333333,
+      "episodes": 150,
+      "false_discoveries_total": 157,
+      "fdr": 0.12450871605834209,
+      "fdr_upper_99": 0.6782545757896721,
+      "fdr_upper_99_bernstein": 0.29502394247017266,
+      "final_accuracy": 0.934115036392063,
+      "fwer": 0.58,
+      "fwer_upper_99": 0.6782545757896721,
+      "harmful_fraction": 0.03063308373042886,
+      "median_n_by_bin": {
+        "medium": 1.0,
+        "null": 2,
+        "small": 1,
+        "weak": 12
+      },
+      "median_n_supported": 1,
+      "median_n_supported_gap_floor": 1,
+      "memory_match": 0,
+      "null_claims_attempted": 769,
+      "null_claims_supported": 157,
+      "optimism": null,
+      "optimism_lower_99": null,
+      "optimism_lower_99_oracle": null,
+      "optimism_positive_fraction": null,
+      "pilot_samples_per_episode": 1173.5466666666666,
+      "power": 0.967551622418879,
+      "power_by_bin": {
+        "medium": 1.0,
+        "null": 0.20416124837451236,
+        "small": 0.9932546374367622,
+        "weak": 0.7905759162303665
+      },
+      "regret": 0.031884965634495,
+      "replay_verified": 0,
+      "reported_accuracy": null,
+      "seconds_per_episode": 122.52725707273406,
+      "start_accuracy": 0.7386975261406352,
+      "supported_by_bin": {
+        "medium": 572,
+        "null": 157,
+        "small": 589,
+        "weak": 151
+      },
+      "traced": 0,
+      "trainings_min": 2730,
+      "trainings_per_episode": 4704.493333333333,
+      "true_discoveries_per_episode": 8.746666666666666
+    },
+    "iris/pilot_only": {
+      "attempted_by_bin": {
+        "medium": 747,
+        "null": 1093,
+        "small": 756,
+        "weak": 255
+      },
+      "boundary_claims_total": 339,
+      "boundary_supported": 339,
+      "claims_per_episode": 19.006666666666668,
+      "confirmation_samples_per_episode": 0.0,
+      "discoveries_per_episode": 19.006666666666668,
+      "episodes": 150,
+      "false_discoveries_total": 1093,
+      "fdr": 0.48072050782703923,
+      "fdr_upper_99": 0.997392616489326,
+      "fdr_upper_99_bernstein": 0.6635241332874475,
+      "final_accuracy": 0.9294203960639735,
+      "fwer": 0.9866666666666667,
+      "fwer_upper_99": 0.997392616489326,
+      "harmful_fraction": 0.1346895826025956,
+      "median_n_by_bin": {
+        "medium": 0,
+        "null": 0,
+        "small": 0.0,
+        "weak": 0
+      },
+      "median_n_supported": 0,
+      "median_n_supported_gap_floor": 0,
+      "memory_match": 0,
+      "null_claims_attempted": 1093,
+      "null_claims_supported": 1093,
+      "optimism": null,
+      "optimism_lower_99": null,
+      "optimism_lower_99_oracle": null,
+      "optimism_positive_fraction": null,
+      "pilot_samples_per_episode": 1824.6933333333334,
+      "power": 1.0,
+      "power_by_bin": {
+        "medium": 1.0,
+        "null": 1.0,
+        "small": 1.0,
+        "weak": 1.0
+      },
+      "regret": 0.03657960596258438,
+      "replay_verified": 0,
+      "reported_accuracy": null,
+      "seconds_per_episode": 118.25027319558673,
+      "start_accuracy": 0.7386975261406352,
+      "supported_by_bin": {
+        "medium": 747,
+        "null": 1093,
+        "small": 756,
+        "weak": 255
+      },
+      "traced": 0,
+      "trainings_min": 1040,
+      "trainings_per_episode": 3649.3866666666668,
+      "true_discoveries_per_episode": 11.72
+    },
+    "iris/sha": {
+      "attempted_by_bin": {
+        "large": 16,
+        "medium": 99,
+        "null": 11,
+        "small": 5,
+        "weak": 19
+      },
+      "boundary_claims_total": 9,
+      "boundary_supported": 9,
+      "claims_per_episode": 1.0,
+      "confirmation_samples_per_episode": 0.0,
+      "discoveries_per_episode": 1.0,
+      "episodes": 150,
+      "false_discoveries_total": 11,
+      "fdr": 0.07333333333333333,
+      "fdr_upper_99": 0.14802696405633753,
+      "fdr_upper_99_bernstein": 0.2595389649414566,
+      "final_accuracy": 0.9646151655077934,
+      "fwer": 0.07333333333333333,
+      "fwer_upper_99": 0.14802696405633753,
+      "harmful_fraction": 0.0,
+      "median_n_by_bin": {
+        "large": 0.0,
+        "medium": 0,
+        "null": 0,
+        "small": 0,
+        "weak": 0
+      },
+      "median_n_supported": 0.0,
+      "median_n_supported_gap_floor": 0.0,
+      "memory_match": 0,
+      "null_claims_attempted": 11,
+      "null_claims_supported": 11,
+      "optimism": 0.0016562319400736025,
+      "optimism_lower_99": 0.0013259985718899856,
+      "optimism_lower_99_oracle": 0.000941866985455836,
+      "optimism_positive_fraction": 0.86,
+      "pilot_samples_per_episode": 0.0,
+      "power": 1.0,
+      "power_by_bin": {
+        "large": 1.0,
+        "medium": 1.0,
+        "null": 1.0,
+        "small": 1.0,
+        "weak": 1.0
+      },
+      "regret": 0.0013848365187644658,
+      "replay_verified": 0,
+      "reported_accuracy": 0.966271397447867,
+      "seconds_per_episode": 137.4876359897797,
+      "start_accuracy": 0.7386975261406352,
+      "supported_by_bin": {
+        "large": 16,
+        "medium": 99,
+        "null": 11,
+        "small": 5,
+        "weak": 19
+      },
+      "traced": 0,
+      "trainings_min": 4608,
+      "trainings_per_episode": 4608.0,
+      "true_discoveries_per_episode": 0.9266666666666666
+    },
+    "iris/sha_certified": {
+      "attempted_by_bin": {
+        "large": 15,
+        "medium": 100,
+        "null": 666,
+        "small": 5,
+        "weak": 58
+      },
+      "boundary_claims_total": 48,
+      "boundary_supported": 0,
+      "claims_per_episode": 5.626666666666667,
+      "confirmation_samples_per_episode": 1208.3733333333332,
+      "discoveries_per_episode": 0.84,
+      "episodes": 150,
+      "false_discoveries_total": 0,
+      "fdr": 0.0,
+      "fdr_upper_99": 0.04236437019343525,
+      "fdr_upper_99_bernstein": 0.11407564949312402,
+      "final_accuracy": 0.9629484989404679,
+      "fwer": 0.0,
+      "fwer_upper_99": 0.04236437019343525,
+      "harmful_fraction": 0.0,
+      "median_n_by_bin": {
+        "large": 12,
+        "medium": 12.0,
+        "small": 34,
+        "weak": 231.5
+      },
+      "median_n_supported": 12.0,
+      "median_n_supported_gap_floor": 12.0,
+      "memory_match": 3,
+      "null_claims_attempted": 666,
+      "null_claims_supported": 0,
+      "optimism": null,
+      "optimism_lower_99": null,
+      "optimism_lower_99_oracle": null,
+      "optimism_positive_fraction": null,
+      "pilot_samples_per_episode": 0.0,
+      "power": 0.7078651685393258,
+      "power_by_bin": {
+        "large": 1.0,
+        "medium": 1.0,
+        "null": 0.0,
+        "small": 1.0,
+        "weak": 0.10344827586206896
+      },
+      "regret": 0.003051503086090059,
+      "replay_verified": 3,
+      "reported_accuracy": null,
+      "seconds_per_episode": 153.21401238525388,
+      "start_accuracy": 0.7386975261406352,
+      "supported_by_bin": {
+        "large": 15,
+        "medium": 100,
+        "null": 0,
+        "small": 5,
+        "weak": 6
+      },
+      "traced": 3,
+      "trainings_min": 3352,
+      "trainings_per_episode": 4720.746666666667,
+      "true_discoveries_per_episode": 0.84
+    }
+  },
+  "checks": [
+    {
+      "id": "iris/adaptive_fwer/fwer_control",
+      "passed": true,
+      "value": 0.04236437019343525
+    },
+    {
+      "id": "iris/grid_fwer/fwer_control",
+      "passed": true,
+      "value": 0.04236437019343525
+    },
+    {
+      "id": "iris/sha_certified/fwer_control",
+      "passed": true,
+      "value": 0.04236437019343525
+    },
+    {
+      "id": "iris/adaptive_elond/fdr_control",
+      "passed": true,
+      "value": 0.04236437019343525
+    },
+    {
+      "id": "iris/naive_peek/inflated_fwer",
+      "passed": true,
+      "value": 0.2733333333333333
+    },
+    {
+      "id": "iris/naive_pooled/inflated_fwer",
+      "passed": true,
+      "value": 0.58
+    },
+    {
+      "id": "iris/pilot_only/inflated_fwer",
+      "passed": true,
+      "value": 0.9866666666666667
+    },
+    {
+      "id": "iris/naive_pooled/selection_bias_adds_error",
+      "passed": true,
+      "value": [
+        0.58,
+        0.2733333333333333
+      ]
+    },
+    {
+      "id": "iris/adaptive_elond/support_gain",
+      "passed": true,
+      "value": [
+        4.92,
+        4.613333333333333
+      ]
+    },
+    {
+      "id": "iris/sha/reported_score_is_optimistic",
+      "passed": true,
+      "value": [
+        0.0016562319400736025,
+        0.0013259985718899856
+      ]
+    },
+    {
+      "id": "iris/grid_fwer/fewer_observations_than_adaptive",
+      "passed": true,
+      "value": [
+        37,
+        50
+      ]
+    }
+  ],
+  "created_utc": "2026-08-27T12:52:08.800355Z",
+  "gap_bins": [
+    [
+      "null",
+      null,
+      0.01
+    ],
+    [
+      "weak",
+      0.01,
+      0.02
+    ],
+    [
+      "small",
+      0.02,
+      0.05
+    ],
+    [
+      "medium",
+      0.05,
+      0.1
+    ],
+    [
+      "large",
+      0.1,
+      null
+    ]
+  ],
+  "logdir": "examples/hpo_mlp/runs/full-iris",
+  "min_seed": 1,
+  "oracle": {
+    "iris": {
+      "best": [
+        661,
+        0.9660000020265579
+      ],
+      "draws": 500
+    }
+  },
+  "paired": {
+    "iris/naive_peek-adaptive_fwer": {
+      "ci99": [
+        0.005113659259442488,
+        0.06267457525202236
+      ],
+      "first_better_by_five_points": 0.12666666666666668,
+      "first_better_by_half_point": 0.4066666666666667,
+      "mean": 0.03389411725573242,
+      "median": 0.0,
+      "second_better_by_half_point": 0.08666666666666667,
+      "seeds": 150
+    },
+    "iris/sha-sha_certified": {
+      "ci99": [
+        0.0008505332285237499,
+        0.0024827999061274356
+      ],
+      "first_better_by_five_points": 0.0,
+      "first_better_by_half_point": 0.12,
+      "mean": 0.0016666665673255928,
+      "median": 0.0,
+      "second_better_by_half_point": 0.0,
+      "seeds": 150
+    }
+  },
+  "sweep_manifest": {
+    "arms": [
+      "adaptive_elond",
+      "adaptive_fwer",
+      "grid_fwer",
+      "naive_peek",
+      "naive_pooled",
+      "pilot_only",
+      "sha",
+      "sha_certified"
+    ],
+    "constants": {
+      "ALPHA": 0.05,
+      "BOUNDS": [
+        -0.1,
+        0.1
+      ],
+      "CAP": 256,
+      "DELTA": 0.01,
+      "MAX_CLAIMS": 32,
+      "MIN_CLAIM_CAP": 32,
+      "PILOT_DRAWS": 8,
+      "SHA_ETA": 2,
+      "SHA_EXPLORE_SHARE": 0.5,
+      "SHA_N": 64,
+      "SHA_R0": 2,
+      "TOP_K": 3,
+      "TRAINING_BUDGET": 4800
+    },
+    "created_utc": "2026-08-26T22:57:24.661456Z",
+    "datasets": [
+      "iris"
+    ],
+    "finished_utc": "2026-08-27T06:59:41.383136Z",
+    "first_seed": 1,
+    "git": {
+      "commit": "3799b11577408ad5e3129c0a44312883769f0b78",
+      "dirty": false
+    },
+    "machine": "x86_64",
+    "pending_tasks": 1200,
+    "python": "3.12.13",
+    "resumed_episodes": 0,
+    "seconds": 24726.077812633,
+    "seeds": 150,
+    "traced": 3,
+    "workers": 6
+  },
+  "thresholds": {
+    "elond_support_factor": 1.0,
+    "error_upper_99": 0.065,
+    "naive_fwer_floor": 0.1,
+    "optimism_floor": 0.0
+  }
+}

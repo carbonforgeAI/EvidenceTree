@@ -1,0 +1,1 @@
+{"event_id":"6e7553a5-dde3-488c-bd49-4d1572f2093c","payload":{"summary":{"arm":"domain_prompt_only","assigned_tasks":18,"completed_frozen_submissions":18,"fixed_seed_truth_or_calibration_claim":false}},"run_id":"causalgame-official-domain_prompt_only-e-lond","schema_version":5,"sequence":9897,"timestamp_utc":"2026-08-24T16:06:44.911791Z","type":"run_finished"}

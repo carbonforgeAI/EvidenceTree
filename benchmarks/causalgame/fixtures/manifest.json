@@ -1,0 +1,27 @@
+{
+  "schema_version": "evidencetree.causalgame-source-snapshot-manifest.v1",
+  "campaign_artifact_root": "/private/tmp/evidencetree-causalgame-live-pair-v2-20260822",
+  "campaign_code_environment_manifest_sha256": "aa82be5ba8525d41922d3096787c6816d3d4edfd691bbca358af8c19ff332edb",
+  "scope": "three experiment-owned Python sources; core EvidenceTree closure is not duplicated",
+  "files": {
+    "adapter_v1_4aa84e7e.py.txt": {
+      "bytes": 53400,
+      "original_path": "benchmarks/causalgame/adapter.py",
+      "recovery": "evidence_tree-0.5.0 sdist member benchmarks/causalgame/adapter.py",
+      "recovery_container_sha256": "e9b394334cdbb9d41f8e148cfed20a39354d2c815646223006e90b56057c1b2e",
+      "sha256": "4aa84e7e49430aecea4d1865f8398e91743f401ecbbca62d5005855872bb0920"
+    },
+    "live_agent_diagnostic_v1_956d6bdc.py.txt": {
+      "bytes": 66557,
+      "original_path": "benchmarks/causalgame/live_agent_diagnostic.py",
+      "recovery": "exact reversal of the release-hardening patch, verified against the campaign code manifest",
+      "sha256": "956d6bdc6d64f6e121fa48b09b9c9716c3e7dce4958df1fd20361c4788b84a17"
+    },
+    "stage1_mcp_v1_cf25e059.py.txt": {
+      "bytes": 31528,
+      "original_path": "benchmarks/causalgame/stage1_mcp.py",
+      "recovery": "byte-identical current source, verified against the campaign code manifest",
+      "sha256": "cf25e059743c92a2a241eda8e68019981d2bacf592a300b2eb89a68640aa2cdf"
+    }
+  }
+}

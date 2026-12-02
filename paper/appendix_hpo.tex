@@ -1,0 +1,170 @@
+\section{Live hyperparameter search audit}
+\label{app:hpo}
+\label{app:hpo-arms}
+
+The search space is an 840-point grid of configurations for a network with
+one tanh hidden layer, trained by full-batch gradient descent on UCI Iris
+\citep{fisher1936iris}. Two configurations are neighbors when they differ by one
+step along one axis. One observation trains the incumbent and the candidate on
+a fresh stratified $2{:}1$ split with fresh initializations. Each observation is seeded by a SHA-256 hash of the episode, stream, and
+position. The observation is
+the difference in validation accuracy, clipped to $[-0.10,0.10]$; between
+neighbors, the unclipped difference has a standard deviation of up to 34
+points. A claim states that the expected clipped difference of the candidate
+exceeds $\delta=0.01$. The provider declares the bounds, a cap of 256
+observations, and the conditional-null assumption, and the compiler emits the
+same \texttt{EProcessIR} for every claim.
+
+Two explorers share one confirmation path and a budget of 4{,}800 training
+runs per episode. \emph{Best-first local search} screens each neighbor of the
+incumbent with eight paired pilot draws, which are disjoint from every
+confirmation stream. It proposes up to three of the best neighbors whose pilot
+mean exceeds $\delta$, and a supported claim becomes the incumbent. \emph{Successive halving} (SHA)
+\citep{jamieson2016sha,li2018hyperband} draws brackets of 64 random
+configurations and halves them six times on shared fresh seeds. The eight
+arms (Table~\ref{tab:hpo-iris}) differ in the explorer and the promotion rule. Certified
+arms confirm each claim through EvidenceTree on a fresh live-training stream
+with the adaptive or grid e-process under alpha spending or e-LOND at
+$\alpha=0.05$; certified SHA explores with half the budget and then claims
+its winners and finalists in rank order. Two naive arms recompute a one-sided
+$z$-test after every observation; one of them also counts the eight pilot draws
+that selected the claim. Two uncertified ablations promote on exploration
+evidence alone: the local search promotes on its pilot mean, and SHA reports
+its bracket winner with its observed mean. For each certified arm, three seeds
+run through the MCP service. They pass strict replay and match the in-process
+implementation, which runs the remaining seeds.
+
+After the sweep, each claim is scored on exactly the declared estimand
+against an oracle of 500 seeds per configuration (standard error about 0.2
+points). The oracle seeds are disjoint from every pilot and confirmation
+stream, and no policy reads the oracle. A supported claim is a false support
+when its oracle gap does not exceed $\delta$, and it is harmful when the gap is
+at most zero. Six pass/fail checks were written down before the sweep ran. One
+of them requires every certified arm to keep the 99\% Wilson upper bound on the
+rate of any false support (on FDR, for e-LOND) at or below $6.5\%$. A pilot
+run before the sweep used seeds 1 to 10, which the confirmatory range includes.
+Scored on seeds 11 to 150 alone, every check still passes, with
+\HPOIrisUnpreviewedFalse{} false supports in \HPOIrisUnpreviewedSeeds{}
+episodes per certified arm.
+
+\subsection{Results}
+\label{app:hpo-results}
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{\textbf{Every certified arm made no false support; every uncertified
+rule did.} \HPOIrisSeeds{} seeds per arm: false-support runs with 99\% Wilson
+upper bound, false and supported claims pooled over seeds, power among truly
+improving claims, median observations per supported claim, final true
+accuracy (optimum \HPOIrisOracleBest\%), harmful supports, and training runs
+per episode.}
+\label{tab:hpo-iris}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Arm & False runs (\%) & Upper & False/supp. & Power & Obs. & Acc. (\%) & Harmful (\%) & Runs \\
+\midrule
+adaptive, $\alpha$ spending & \HPOIrisAdaptiveFwerFWER & \HPOIrisAdaptiveFwerFWERUpper & \HPOIrisAdaptiveFwerFalse/\HPOIrisAdaptiveFwerSupported & \HPOIrisAdaptiveFwerPower & \HPOIrisAdaptiveFwerMedianN & \HPOIrisAdaptiveFwerFinalAcc & \HPOIrisAdaptiveFwerHarmful & \HPOIrisAdaptiveFwerTrainings \\
+grid, $\alpha$ spending & \HPOIrisGridFwerFWER & \HPOIrisGridFwerFWERUpper & \HPOIrisGridFwerFalse/\HPOIrisGridFwerSupported & \HPOIrisGridFwerPower & \HPOIrisGridFwerMedianN & \HPOIrisGridFwerFinalAcc & \HPOIrisGridFwerHarmful & \HPOIrisGridFwerTrainings \\
+adaptive, e-LOND & \HPOIrisAdaptiveElondFWER & \HPOIrisAdaptiveElondFDRUpper$^{\dagger}$ & \HPOIrisAdaptiveElondFalse/\HPOIrisAdaptiveElondSupported & \HPOIrisAdaptiveElondPower & \HPOIrisAdaptiveElondMedianN & \HPOIrisAdaptiveElondFinalAcc & \HPOIrisAdaptiveElondHarmful & \HPOIrisAdaptiveElondTrainings \\
+$z$-test at every look & \HPOIrisNaivePeekFWER & \HPOIrisNaivePeekFWERUpper & \HPOIrisNaivePeekFalse/\HPOIrisNaivePeekSupported & \HPOIrisNaivePeekPower & \HPOIrisNaivePeekMedianN & \HPOIrisNaivePeekFinalAcc & \HPOIrisNaivePeekHarmful & \HPOIrisNaivePeekTrainings \\
+$z$-test pooled with pilot & \HPOIrisNaivePooledFWER & \HPOIrisNaivePooledFWERUpper & \HPOIrisNaivePooledFalse/\HPOIrisNaivePooledSupported & \HPOIrisNaivePooledPower & \HPOIrisNaivePooledMedianN & \HPOIrisNaivePooledFinalAcc & \HPOIrisNaivePooledHarmful & \HPOIrisNaivePooledTrainings \\
+pilot mean only & \HPOIrisPilotOnlyFWER & \HPOIrisPilotOnlyFWERUpper & \HPOIrisPilotOnlyFalse/\HPOIrisPilotOnlySupported & \HPOIrisPilotOnlyPower & 0 & \HPOIrisPilotOnlyFinalAcc & \HPOIrisPilotOnlyHarmful & \HPOIrisPilotOnlyTrainings \\
+\midrule
+SHA, reports winner & \HPOIrisShaFWER$^{\ddagger}$ & \HPOIrisShaFWERUpper & \HPOIrisShaFalse/\HPOIrisShaSupported & n/a & 0 & \HPOIrisShaFinalAcc & \HPOIrisShaHarmful & \HPOIrisShaTrainings \\
+SHA, adaptive, $\alpha$ spending & \HPOIrisShaCertifiedFWER & \HPOIrisShaCertifiedFWERUpper & \HPOIrisShaCertifiedFalse/\HPOIrisShaCertifiedSupported & \HPOIrisShaCertifiedPower & \HPOIrisShaCertifiedMedianN & \HPOIrisShaCertifiedFinalAcc & \HPOIrisShaCertifiedHarmful & \HPOIrisShaCertifiedTrainings \\
+\bottomrule
+\multicolumn{9}{@{}p{\linewidth}@{}}{\scriptsize $^{\dagger}$Also the FDR bound. $^{\ddagger}$The implicit claim that the winner beats the random start by a point, null when the start is already within a point of the winner.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\begin{subfigure}[t]{0.555\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/generated/hpo_results_a.pdf}
+\caption{Error control}
+\label{fig:hpo-results-a}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.415\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/generated/hpo_results_b.pdf}
+\caption{Search performance}
+\label{fig:hpo-results-b}
+\end{subfigure}
+\caption{\textbf{Certified arms hold the level; uncertified rules climb
+higher.} (a)~Episodes with a false support (marker) and 99\% Wilson upper
+bound (bar); grey band: predeclared $6.5\%$ ceiling; dashed: $\alpha$.
+(b)~Final true accuracy per episode, interquartile range, and median;
+dashed: grid optimum; dotted: mean random start.}
+\label{fig:hpo-results}
+\end{figure}
+
+All \HPOIrisChecksTotal{} per-arm predicates passed, and all
+\HPOIrisTracedTotal{} traced ledgers replayed and matched their in-process
+episodes. The four certified arms made no false support in \HPOIrisSeeds{}
+episodes each while supporting \HPOIrisAdaptiveFwerSupported{} to
+\HPOIrisAdaptiveElondSupported{} claims (certified SHA
+\HPOIrisShaCertifiedSupported{}); under alpha spending
+\HPOIrisAdaptiveFwerNullAttempted{} null claims were attempted and none
+supported, and no supported certified claim lies within two oracle standard
+errors of $\delta$; with per-claim levels $0.05\cdot6/(\pi^2i^2)$ the
+expected number of false supports under these near-nulls is far below one,
+so the zero is not a sharp test of $\alpha$. The pilot-mean rule made a false
+promotion in \HPOIrisPilotOnlyFWER\% of episodes, \HPOIrisPilotOnlyFalse{}
+in all, and \HPOIrisPilotOnlyHarmful\% of its \HPOIrisPilotOnlySupported{}
+promotions lowered true accuracy; the
+$z$-test at every look failed in \HPOIrisNaivePeekFWER\%, mostly through
+multiplicity over about five null claims per episode, and reusing the pilot
+draws that selected the claim doubled this to \HPOIrisNaivePooledFWER\%.
+SHA's reported winner exceeded its true accuracy by \HPOIrisShaOptimism{}
+points (99\% lower bound \HPOIrisShaOptimismLower{}), because the maximum of
+many noisy scores is biased upward \citep{jensen2000multiple}; certified SHA reports no score and ended
+\HPOIrisShaVsCertifiedMean{} points below it.
+
+Certification cost the local explorer \HPOIrisPeekVsCertifiedMean{} points
+against the $z$-test variant (paired 99\% interval
+\HPOIrisPeekVsCertifiedCILow{} to \HPOIrisPeekVsCertifiedCIHigh{};
+Figure~\ref{fig:hpo-dynamics}). The $z$-test arm promotes nearly twice as
+often (\HPOIrisNaivePeekDiscoveries{} against
+\HPOIrisAdaptiveFwerDiscoveries{} claims per episode), at a median of
+\HPOIrisNaivePeekMedianN{} observations, and accepts one-to-two-point gains
+with power \HPOIrisNaivePeekPowerWeak{}, whereas the
+certified arm needs a median of \HPOIrisAdaptiveFwerMedianNWeak{}
+observations for such a gain (power \HPOIrisAdaptiveFwerPowerWeak{}) and
+stalls at one-step optima. The grid e-process supported claims with
+\HPOIrisGridFwerMedianN{} median observations against
+\HPOIrisAdaptiveFwerMedianN{} for the adaptive one, and e-LOND supported
+\HPOIrisAdaptiveElondDiscoveries{} claims per episode against
+\HPOIrisAdaptiveFwerDiscoveries{}.
+
+\begin{figure}[!ht]
+\centering
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/generated/hpo_dynamics_a.pdf}
+\caption{E-value paths of one episode}
+\label{fig:hpo-dynamics-a}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.50\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/generated/hpo_dynamics_b.pdf}
+\caption{Incumbent accuracy over claims}
+\label{fig:hpo-dynamics-b}
+\end{subfigure}\\[1pt]
+\includegraphics[width=\textwidth]{figures/generated/hpo_dynamics_legend.pdf}
+\caption{\textbf{Certified arms move only on proof, so they climb more slowly
+and stall earlier.} (a)~Log e-value over its support threshold for the 15 claims of
+one traced episode; blue paths reach~1 and are supported, orange ran to the
+cap. (b)~True accuracy of the incumbent after $k$ claims, mean over
+\HPOIrisSeeds{} episodes per arm.}
+\label{fig:hpo-dynamics}
+\end{figure}
+
+\paragraph{Scope.}
+\label{app:hpo-scope}
+Starting points are uniform over the grid, so half of the supported claims have
+gaps of five points or more, and only the last few claims of an episode
+discriminate between arms. Every configuration is one small network on one
+small table, and the local explorer is deliberately simple.

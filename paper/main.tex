@@ -1,0 +1,239 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[sglblindworkshop,final]{neurips_2026}
+\workshoptitle{E-Values: From Statistics to ML}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\captionsetup[sub]{font=small,skip=2pt}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{xcolor}
+
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\G}{\mathcal{G}}
+
+\input{tables/causalgame_audit_metrics}
+\input{tables/hpo_metrics}
+\input{tables/llmservingsim_interleaved_pending}
+
+\title{EvidenceTree: An Auditable Confirmation Harness for Adaptive Scientific Agents}
+\author{%
+  Pierre-Luc Bacon$^{1,2,3}$\thanks{Corresponding author: \texttt{pierreluc@carbonforge.ai}}
+  \quad Vincent Taboga$^{1}$
+  \quad Jean-Maxime Larouche$^{1}$ \\
+  $^{1}$CarbonForge \quad $^{2}$Universit\'e de Montr\'eal \quad $^{3}$Mila
+}
+
+% Address of the public repository; the paper prints it in Section 4 and in the appendix.
+\newcommand{\RepoURL}{\url{https://github.com/carbonforgeAI/EvidenceTree}}
+
+\begin{document}
+\maketitle
+\setcounter{footnote}{0}
+
+\begin{abstract}
+Agentic discovery systems choose experiments and revise hypotheses, making it difficult to tell whether a claim was tested on evidence that influenced its formulation. While e-processes allow sequential testing, optional stopping, replication, and online claims, their guarantees require each test and error level to be fixed before its outcome is revealed, an order not enforced in agent workflows. We introduce EvidenceTree, an auditable confirmation harness based on e-values that supplies this control through typed Model Context Protocol (MCP) tools: the LLM may explore freely, but credentials and held-out outcomes stay behind a host-side provider interface until a claim is registered. Its compiler, a deterministic schema-checked routine, lowers typed claim, provider, and host-policy records into versioned intermediate representations and rejects incompatible plans. The ledger service then binds the plan to a resource and error level, retains every result, and replays its history exactly. In an all-null adaptive-search audit, retaining every result keeps false support below the declared level as retries grow, whereas an ablation that resets the e-value after inconclusive evidence does not. In a live hyperparameter search where every observation is a fresh training run, claims confirmed through EvidenceTree produced no false support in 150 matched episodes.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Agentic discovery systems such as AIDE, the AI Scientist, AlphaEvolve, and the Model Discovery Agent now propose hypotheses, write code, choose experiments, inspect results, and revise what to try next \citep{jiang2025aide,yamada2025aiscientistv2,novikov2025alphaevolve,murphy2026mda}. As agents take on this loop, establishing that a final claim was tested on data that remained unseen during search becomes harder. The same held-out result may influence the claim, an inconclusive run may disappear, or many claims may be tried before one succeeds. Without a durable record, the final report does not reveal which occurred.
+
+Because later hypotheses and experiments depend on earlier results, a confirmatory test must remain valid after an adaptive search. E-processes suit this setting because they allow data-dependent stopping, multiply across replications, and support online error control across claims \citep{howard2021confidence,vovk2021evalues,xu2024elond}. These guarantees, however, require the test and error level to be fixed before its outcome is seen. We introduce EvidenceTree, a harness that enforces this ordering at the tool boundary: typed MCP tools let the agent submit a claim for confirmatory testing, and a compiler fixes the executable test from provider-owned declarations before held-out data are opened.
+
+The statistical ingredients are not new individually; the systems contribution
+is to make their preconditions executable. An e-process cannot establish
+outcome provenance, registration order, or evidence retention. EvidenceTree
+assigns these duties across an investigator-facing MCP, a host-side provider
+interface, a deterministic compiler, and an append-only ledger.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/generated/pipeline.pdf}
+  \caption{\textbf{Released evidence carries into replication.} After the LLM
+  freezes a $>3$ MPa UCI Concrete improvement claim
+  \citep{yeh1998concrete}, the compiler fixes both IRs before the provider
+  opens held-out rows. The first batch ends inconclusive at $\log E=1.670$;
+  replication resumes there and reaches $2.814\geq2.800$, whereas discarding
+  the first would leave $1.144$. A stronger claim never activates, so its
+  resources stay sealed.}
+  \vspace{-6pt}
+  \label{fig:pipeline}
+\end{figure}
+
+EvidenceTree contributes (1) a stateful MCP confirmation harness whose typed compiler combines the investigator's claim with provider declarations, rejects incompatible plans, and binds a versioned e-process intermediate representation (IR) to a resource and error level before release (Section~\ref{sec:system}); (2) composition of established e-value guarantees across optional stopping, replications, and online claims, with every result retained (Section~\ref{sec:guarantee}); and (3) audits of false support, release ordering, retention, and replay (Section~\ref{sec:eval}).
+
+\section{System design}
+\label{sec:system}
+
+EvidenceTree is implemented through separate typed interfaces for the LLM and the provider. The full architecture is shown in Figure~\ref{fig:architecture}. Through MCP, the LLM explores with existing tools and submits a \texttt{Claim} naming the population, endpoint, estimand, and a one-sided or equivalence hypothesis. It can request lifecycle, state, and replay operations, but no provider credentials or outcome methods enter its tool list. EvidenceTree reaches the provider through a host-side interface that may be in-process or remote. The provider supplies a \texttt{MeasurementContract} and \texttt{VerificationProtocol} defining the observation, bounds, experimental unit, allocation, information boundary, and cap; the deployer creates each online-testing family.
+
+Before release, the confirmation compiler checks the typed records of the investigator, provider, and host policy and deterministically lowers them into two versioned intermediate representations (IRs). \texttt{VerificationIR} fixes the design, endpoint, estimand, observation model, and cap; \texttt{EProcessIR} fixes the normalized null, backend, version, and replay constants. The compiler rejects mismatched endpoints or contracts, incompatible observations, unsafe bounds, and unsupported types. Separate digests bind the submitted records and the complete provider plan, but cannot verify their truth.
+
+Three lifecycle operations enforce the release sequence. \emph{Prepare}
+compiles an outcome-free provider plan and reserves its resource. \emph{Activate} assigns the claim index and error level; a replication reuses them and the accumulated log e-value. Only \emph{Collect} opens the resource: the provider sends outcomes to EvidenceTree, while the investigator receives $\log E$ and status. Inconclusive evidence remains in the total, the append-only log records what was fixed and retained, and strict replay recompiles the stored  declarations (Appendix~\ref{app:compiler}).
+
+In Figure~\ref{fig:pipeline}, the LLM screens twelve regressors and then
+commits to a $>3$ MPa improvement claim. The first held-out batch closes
+inconclusive but remains in the product; replication supports the claim even
+though the second batch would not alone. The LLM controls exploration and
+claim selection, the provider controls the hidden resource, and EvidenceTree
+controls release and retention; the harness neither makes the claim interesting nor verifies
+provider assumptions.
+
+
+\section{Statistical guarantees}
+\label{sec:guarantee}
+
+Release order and evidence retention are necessary but not sufficient for valid support: provider outcomes must satisfy the registered null, and error must be allocated across adaptively chosen claims.
+
+Within one compiled verification, validity depends on a conditional-mean constraint on each normalized provider outcome. For verification $r$ of claim $i$ on a held-out dataset, simulator run, or laboratory batch, let $\G_{i,r,n-1}$ contain the exploration history and every outcome released before observation $n$. For a greater-than claim, the compiler maps the bounded observation to $X_{i,r,n}\in[0,1]$ with null boundary $m_{i,r}$, and the provider must satisfy
+
+\begin{equation}
+  \E[X_{i,r,n}\mid\G_{i,r,n-1}]\leq m_{i,r}
+  \quad\text{under the directional null.}
+  \label{eq:null}
+\end{equation}
+
+The provider is responsible for Equation~\eqref{eq:null}: it makes the inequality hold by controlling how confirmatory outcomes are generated and released, and EvidenceTree does not verify it. Given Equation~\eqref{eq:null}, any stake $\lambda_{i,r,n}\in[0,1/m_{i,r}]$ chosen from the past makes $\prod_n\{1+\lambda_{i,r,n}(X_{i,r,n}-m_{i,r})\}$ a test supermartingale, so its value at any stopping time is an e-value
+\citep{shafer2021betting,waudbysmith2024betting,ramdas2023savi}. Less-than claims mirror the outcome; equivalence claims take the smaller of two one-sided e-values \citep{schuirmann1987tost,berger1982iut}.
+
+
+Across replications, every completed e-value must remain in the product. Let $\widetilde E_{i,r}$ be replication $r$'s final value. When a new replication begins, earlier e-values are fixed, and Equation~\eqref{eq:null} must hold for its outcomes conditional on them. Repeated conditioning gives $\E[\prod_{s\le r}\widetilde E_{i,s}\mid\G_{i,0}]\leq1$ under the null, even when an earlier result prompted replication \citep{vovk2021evalues}. Discarding an unfavorable replication and retrying from $E=1$ overstates the evidence, so EvidenceTree keeps every completed $\log\widetilde E_{i,r}$ in the claim's running sum.
+
+After combining a claim's replications into one e-value, EvidenceTree must allocate error across adaptively launched claims. For an unbounded sequence, we use the inverse-square allocation $\gamma_i=6/(\pi^2i^2)$, as do \citet{tian2021onlinefwer}; $6/\pi^2$ normalizes the weights to sum to one, though any fixed nonnegative weights totaling at most one work. Alpha spending sets $\alpha_i=\alpha\gamma_i$, while asynchronous e-LOND sets
+\begin{equation}
+  \alpha_i=\alpha\gamma_i(K_i+1),
+  \label{eq:online}
+\end{equation}
+where $K_i$ counts claims already supported when claim $i$ first activates, never claims merely pending \citep{tian2021onlinefwer,zrnic2021async,xu2024elond}. A claim is supported when $\widetilde E_i\geq1/\alpha_i$, which rejects its registered null.
+
+\begin{proposition}[Composition]
+\label{prop:guarantee}
+Suppose Equation~\eqref{eq:null} (mirrored when needed) holds under every true null conditional on everything known before an outcome, including the choice to replicate. Stakes are chosen before outcomes, and each capped verification closes before the next replication. Then the product over completed replications is a valid claim e-value given the preactivation history. Alpha spending with fixed nonnegative weights summing to at most one controls FWER at level $\alpha$. Under the asynchronous model of \citet{zrnic2021async}, Equation~\eqref{eq:online} controls FDR after each fixed number of launched claims, for launched and completed claims under arbitrary dependence \citep[Theorem~5]{xu2024elond}.
+\end{proposition}
+
+Proposition~\ref{prop:guarantee} applies these guarantees to EvidenceTree, including distinct claims run concurrently by subagents within one family: only completed supports enter $K_i$, while each claim e-value remains valid given the full scheduling history (Appendix~\ref{app:proof}).
+
+\section{Evaluation}
+\label{sec:eval}
+
+Three audits each isolate one obligation of the harness; the appendices
+carry the remaining results.\footnote{The code and the frozen records are at \RepoURL.}
+
+\subsection{All-null search: a discarded inconclusive result inflates false support}
+\label{sec:eval-synthetic}
+
+A scripted investigator searches an eight-way tree over 5{,}000 seeds; every
+confirmation draw is a fair $\pm1$, so every claim is null, and a chance
+support opens new candidates, so later claims depend on earlier outcomes
+(Appendix~\ref{app:experiments}). Table~\ref{tab:statistical-audit}
+varies only what happens when a verification reaches its cap without
+support, with claim index, level, fresh stream, and budget matched. Discarding the terminal e-value and restarting from
+$E=1$ raises false support from 1.70\% with no retry to 53.98\% when retried
+to the budget; keeping every terminal factor in the product leaves it at
+2.28\%. Without an across-claim rule, a valid per-claim e-process still
+fails in 15\% of runs, and a fixed-sample test at every look
+\citep{armitage1969repeated} in 43\% (Table~\ref{tab:procedure-audit}).
+
+\input{tables/partial_diagnostics}
+
+\subsection{Live integrations: exact replay and descriptive filtering}
+\label{sec:eval-causalgame}
+
+In a preregistered campaign of 18 scenario--trial pairs under two agent
+conditions \citep{chen2026causalgame}, an LLM explores a drone-fleet
+intervention in each of 36 sessions and submits a design and survival
+claim; only then does the host-side provider run the pinned simulator on
+1{,}000 held-out drones (Appendix~\ref{app:causalgame}). All
+\CGAuditClaims{} claims were fixed before their simulation, every provider
+receipt matched the outcome prefix in the ledger, strict per-claim replay
+passed for \CGAuditClaims{}/\CGAuditClaims{}, and both family ledgers
+replayed exactly over \CGAuditEvents{} events, retaining \CGAuditSupports{}
+supported and \CGAuditInconclusives{} inconclusive claims; it is a systems
+trace, not a benchmark score.
+
+On LLMServingSim \citep{cho2024llmservingsim,cho2025llmservingsim2}, a
+simulator of LLM inference servers, four matched pairs of episodes followed a
+precommitted two-turn protocol. EvidenceTree
+withheld all 4 selected claims; fresh evaluation later found that
+\LSSInterleavedETSelectedMeeting{}/4 met their criteria and 2/4 landed on the
+null side. The ungated control would publish 4/4, of which
+\LSSInterleavedControlPublishableMeeting{}/4 met. Only EvidenceTree used
+protected simulations and lifecycle actions, so compute was unequal and the
+comparison is descriptive
+(Appendix~\ref{app:llmservingsim-interleaved}).
+
+\subsection{Live hyperparameter search: no promotion on a false claim}
+\label{sec:eval-hpo}
+
+On Iris, a best-first search over an 840-point MLP grid tests $>1$-point
+accuracy gains using fresh pairs of training runs. Across \HPOIrisSeeds{}
+matched 4{,}800-run episodes, an unseen 500-seed oracle found false promotion
+in \HPOIrisPilotOnlyFWER\% of pilot-mean runs and
+\HPOIrisNaivePeekFWER\% of repeatedly peeked $z$-test runs, versus none through
+EvidenceTree (Table~\ref{tab:hpo}). The certified search ends
+\HPOIrisPeekVsCertifiedMean{} points below the $z$-test variant because it
+forgoes weak gains (power \HPOIrisAdaptiveFwerPowerWeak{}; full design and
+other arms in Appendix~\ref{app:hpo}).
+
+\input{tables/hpo_results}
+
+
+\section{Related work and limitations}
+\label{sec:limits}
+
+HEP and TRACE record structured histories but do not control held-out release
+\citep{takahara2026hep,chang2026trace}. EvidenceOS adds sandboxed program
+execution and repeated-query disclosure accounting
+\citep{verdicchio2026evidenceos}. EvidenceTree instead binds provider
+declarations before release but omits both.
+
+Reusable holdouts limit disclosures to make one sample reusable
+\citep{dwork2015reusable,dwork2015generalization}; EvidenceTree assumes
+conditional validity and does not protect unrestricted reuse. Before
+confirmation, LLMs may select hypothesis-favoring tests \citep{jhaveri2026failing} or
+learn to game their evaluations \citep{denison2024subterfuge}, while
+POPPER sequentially combines e-values from falsification tests of one hypothesis \citep{huang2025popper}. E-valuator controls
+false alarms along one trajectory \citep{sadhuka2025evaluator}; EvidenceTree
+instead combines replications and allocates error across claims.
+
+EvidenceTree cannot detect motives, choose tests, judge scientific fit, verify
+providers, or block other leakage. The hyperparameter audit uses small
+networks, a myopic explorer, and an estimated oracle (Appendix~\ref{app:hpo}). EvidenceTree handles bounded scalar or Bernoulli outcomes and one-sided or
+equivalence claims; online FDR holds after each fixed number of launched claims.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\raggedbottom
+The appendix answers three questions left by the four-page manuscript: what the
+compiler fixes before release, why the resulting e-values compose, and how each
+reported audit was constructed, including the live hyperparameter search. It
+follows that order and ends with societal impact. The code, the frozen records
+of every audit, and the commands that regenerate each figure and table are at
+\RepoURL.
+\input{appendix_architecture}
+\input{appendix_compiler_stats}
+\input{appendix_audit_repro}
+\input{appendix_hpo}
+\input{appendix_integration_audits}
+\input{appendix_impact}
+
+\end{document}

@@ -1,0 +1,144 @@
+{
+  "schema_version": "evidencetree.llmservingsim-pins.v1",
+  "llmservingsim": {
+    "repository": "https://github.com/casys-kaist/LLMServingSim.git",
+    "tag": "v1.1.0",
+    "commit": "3012eb1843305512415ac66dfef7743c9f1dea64",
+    "submodules": {
+      "astra-sim": "f82fb3d861614a2a61febfaf87a1360db05efd81",
+      "astra-sim/extern/graph_frontend/chakra": "bf11884f4a8b042219837f63be44e1425d4a35ef",
+      "astra-sim/extern/helper/fmt": "7e73566ce7bd3617cd4b14a2e3a19a2a30b524c7",
+      "astra-sim/extern/helper/spdlog": "63f0875000bf90867aa7c76a831bd834cb7d4b5e",
+      "astra-sim/extern/memory_backend/analytical": "62313ef09abaf6a9764d13e2684ca61247def14b",
+      "astra-sim/extern/network_backend/analytical": "5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e",
+      "astra-sim/extern/network_backend/analytical/extern/googletest": "1204d634444b0ba6da53201a8b6caf2a502d883c",
+      "astra-sim/extern/network_backend/analytical/extern/yaml-cpp": "3d2888cc8a45da2f420454ad728cdfad01a3d54f",
+      "astra-sim/extern/network_backend/csg-htsim": "67cbbbb1cccdbddc400803414127d044ecd55290",
+      "astra-sim/extern/network_backend/ns-3": "3964b1d41cb5f7b51004c316b0eae1a3713c2498"
+    }
+  },
+  "container": {
+    "name": "astrasim/tutorial-micro2024",
+    "manifest_digest": "sha256:567a0f020f18de9b7391d620041d2fd10120d6e0f1485b5110e0db79c2849305",
+    "singularity_uri": "docker://astrasim/tutorial-micro2024@sha256:567a0f020f18de9b7391d620041d2fd10120d6e0f1485b5110e0db79c2849305",
+    "platform": "linux/amd64"
+  },
+  "codex": {
+    "version": "0.148.0",
+    "release_tag": "rust-v0.148.0",
+    "asset": {
+      "target": "x86_64-unknown-linux-musl",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.148.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "8c790500af2ba6e74ce4948fe26c651ac1f77f6dbb005b47c8d26ff711146262",
+      "size_bytes": 117653235,
+      "files": {
+        "bin/codex": {
+          "sha256": "ac2cfed85fb647d61e0150b8548102b330e4799d9d81ad5d354de701edf6b074",
+          "size_bytes": 251271488,
+          "executable": true
+        },
+        "bin/codex-code-mode-host": {
+          "sha256": "0c1776efc4f7acfd308e40d31749a4f2f876f94495dd28d511d0a8646f59970e",
+          "size_bytes": 51308472,
+          "executable": true
+        },
+        "codex-package.json": {
+          "sha256": "899bb78003e6720a12b74c0b30ef257399fa28be8f9d062bafccc85baaae41eb",
+          "size_bytes": 205,
+          "executable": false
+        },
+        "codex-path/rg": {
+          "sha256": "e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849",
+          "size_bytes": 5408904,
+          "executable": true
+        },
+        "codex-resources/bwrap": {
+          "sha256": "77360cb751ccedc5971391444ac86a8a33c15b04d6b4a6fe45f5d25496e62c4c",
+          "size_bytes": 529776,
+          "executable": true
+        },
+        "codex-resources/zsh/bin/zsh": {
+          "sha256": "67faaaa89242c4a332e16e508a1977cffc24bf7fca31d4411cdfd101f3831ef3",
+          "size_bytes": 898480,
+          "executable": true
+        }
+      }
+    },
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "high"
+  },
+  "uv": {
+    "version": "0.8.4",
+    "release_tag": "0.8.4",
+    "version_output": "uv 0.8.4",
+    "asset": {
+      "target": "x86_64-unknown-linux-gnu",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.8.4/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "eb61d39fdc6ea21a6d00a24b50376102168240849c5022d3eba331f972ba3934",
+      "size_bytes": 18839146,
+      "archive_root": "uv-x86_64-unknown-linux-gnu",
+      "files": {
+        "uv": {
+          "sha256": "f7115d43381bd5f1648f7ef78bd3bb00c0e7fd0b7033441d1193ed7464652784",
+          "size_bytes": 46110352
+        },
+        "uvx": {
+          "sha256": "a119bc8313764e6cba793788e1c11b84e8c32e59c20dcd4d57aff71b07512694",
+          "size_bytes": 361008
+        }
+      }
+    }
+  },
+  "python": {
+    "implementation": "cpython",
+    "version": "3.10.18",
+    "version_output": "Python 3.10.18",
+    "distribution": "astral-sh/python-build-standalone",
+    "distribution_release": "20250723",
+    "openssl_version": "OpenSSL 3.0.16 11 Feb 2025",
+    "sqlite_version": "3.49.1",
+    "asset": {
+      "target": "x86_64-unknown-linux-gnu",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20250723/cpython-3.10.18%2B20250723-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "sha256": "0cab2a8a9f4f9c53a6dfed3a1448848267a8db9eac6369aa507dc6f914c7689c",
+      "size_bytes": 30222905,
+      "archive_root": "python",
+      "archive_member_count": 5373,
+      "archive_regular_file_count": 4325,
+      "archive_symlink_count": 1048,
+      "tree_sha256": "112d618fc1dff48ab2bae54c5e812c82936a64fea03ccf35551c80467f38af3d",
+      "core_tree_sha256": "e394455f568ce3a5482e72a67380317bed8861f9d87f33706a8ee5bb366bbb12",
+      "site_packages_tree_sha256": "f9d279b39329994a111c083395f6ed9f247e50a94649df213c0100d9287317fa",
+      "site_packages_relative_path": "lib/python3.10/site-packages",
+      "python_relative_path": "bin/python3.10",
+      "python_sha256": "2882757c9462a8dbbffa1f8a73ac76919f6af73457969499a697d913e9578a2e",
+      "python_size_bytes": 23671104
+    }
+  },
+  "simulator_inputs": {
+    "cluster_config": {
+      "path": "benchmarks/llmservingsim_discovery/infra/configs/single_node_power_instance.json",
+      "sha256": "346d2ad71b85616465e6eb4930d503d817a00070e436414f1c61c7f10044dcbd",
+      "upstream_path": "configs/cluster/single_node_power_instance.json",
+      "upstream_sha256": "f544d2b12b49486ceb29eee27fd127ae37636af2f0113d8bea5295dcb5402296"
+    },
+    "model_config": {
+      "path": "configs/model/meta-llama/Llama-3.1-8B.json",
+      "sha256": "54acfad3cffe057640904ca8a1e83525e6551c70c7a04c641f5a9eda0bbf64bd"
+    },
+    "profile_root": "profiler/perf/RTXPRO6000/meta-llama/Llama-3.1-8B/bf16/tp1",
+    "profile_files": {
+      "../meta.yaml": "01c964ad3e8ce9604773e7c0b3ae815c22545385d789842a920d8f33b1ce8b98",
+      "attention.csv": "dd802390245b2c215a491b78c390482fbc6e49afc760182d7ce15fddff369175",
+      "dense.csv": "6f23be95325a16544319b78c477d71bec8996fdc826ae55140c36f36e17973c4",
+      "per_sequence.csv": "af9abb35ef5eb7c98e1856fa5fe5090008d8b98f1b6278b6d081577451d9c618",
+      "skew.csv": "7cf6ec2e063655b6ab4079c928849d0ec9a9559bab0b643c98584196cca471a2",
+      "skew_fit.csv": "89e8f8ffba2f8968485cd11d0ac9fd50b5b2bf2593bd73e326b81a2e5958c8c3"
+    },
+    "provenance_profile_sha256": {
+      "model": "54acfad3cffe057640904ca8a1e83525e6551c70c7a04c641f5a9eda0bbf64bd",
+      "hardware": "27251ae9eb7846a7b08aebabbb08127897fe1097072ab207a7dbfd6d51e54eb6",
+      "workload_schema": "cd5a2988f4327cfa9e32ef4a36c6c655b3bdf63ccbebc76f2881e8bee6c540c4"
+    }
+  }
+}

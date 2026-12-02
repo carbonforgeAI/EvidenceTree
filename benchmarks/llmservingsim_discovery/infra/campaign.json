@@ -1,0 +1,73 @@
+{
+  "schema_version": "evidencetree.llmservingsim-bank-plan.v1",
+  "bank": {
+    "array_tasks": 32,
+    "policies_per_task": 4,
+    "requests_per_workload": 64,
+    "factors": {
+      "prefix_reuse": ["none", "high"],
+      "arrivals": ["sparse", "bursty"],
+      "request_mix": ["prefill_heavy", "decode_heavy"],
+      "realization": [0, 1, 2, 3]
+    },
+    "policies": [
+      {
+        "id": "cache_off_batch_conservative",
+        "prefix_caching": false,
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "chunked_prefill": true
+      },
+      {
+        "id": "cache_on_batch_conservative",
+        "prefix_caching": true,
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "chunked_prefill": true
+      },
+      {
+        "id": "cache_off_batch_aggressive",
+        "prefix_caching": false,
+        "max_num_seqs": 64,
+        "max_num_batched_tokens": 4096,
+        "chunked_prefill": true
+      },
+      {
+        "id": "cache_on_batch_aggressive",
+        "prefix_caching": true,
+        "max_num_seqs": 64,
+        "max_num_batched_tokens": 4096,
+        "chunked_prefill": true
+      }
+    ]
+  },
+  "confirmation_endpoint": {
+    "minimum_energy_reduction": 0.05,
+    "maximum_p95_latency_increase": 0.05,
+    "null_probability_maximum": 0.5,
+    "alternative_probability_minimum": 0.7,
+    "first_resource_cap": 128,
+    "replication_resource_cap": 128
+  },
+  "agent_campaign": {
+    "pilot_quota": 24,
+    "smoke_worlds": 8,
+    "full_worlds": 32,
+    "smoke_concurrency": 4,
+    "full_concurrency": 4
+  },
+  "authorization_budget_usd": {
+    "smoke": {
+      "total": "15.00",
+      "authenticated_probe_reservation": "0.25",
+      "episode_reservation": "1.84375",
+      "episode_count": 8
+    },
+    "full": {
+      "total": "35.00",
+      "episode_reservation": "1.09375",
+      "episode_count": 32,
+      "initially_locked": true
+    }
+  }
+}

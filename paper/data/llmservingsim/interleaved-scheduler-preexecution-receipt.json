@@ -1,0 +1,55 @@
+{
+  "schema_version": "evidencetree.llmservingsim-scheduler-receipt.v1",
+  "captured_at_utc": "2026-08-26T21:01:25Z",
+  "scheduler": {
+    "cluster": "mila",
+    "timezone": "America/Toronto"
+  },
+  "purpose": "Record the scheduler-enforced ordering before any fresh evaluator or strict bundle-audit task began.",
+  "scientist_array": {
+    "job_id": "10512134",
+    "submitted_at": "2026-08-26T15:37:17-04:00",
+    "started_at": "2026-08-26T15:37:17-04:00",
+    "task_range": "0-7%8",
+    "snapshot": {
+      "running_tasks": [0, 1, 2, 3],
+      "completed_tasks": [4, 5, 6, 7]
+    }
+  },
+  "downstream_jobs": [
+    {
+      "job_id": "10512803",
+      "name": "et-lss-evaluator",
+      "task_range": "0-127%64",
+      "submitted_at": "2026-08-26T16:07:21-04:00",
+      "state": "PENDING",
+      "reason": "Dependency",
+      "dependency": "afterok:10512134_* (unfulfilled)"
+    },
+    {
+      "job_id": "10512968",
+      "name": "et-lss-campaign-audit",
+      "submitted_at": "2026-08-26T16:45:04-04:00",
+      "state": "PENDING",
+      "reason": "Dependency",
+      "dependency": "afterok:10512134_* (unfulfilled)"
+    },
+    {
+      "job_id": "10512804",
+      "name": "et-lss-eval-reduce",
+      "submitted_at": "2026-08-26T16:07:21-04:00",
+      "state": "PENDING",
+      "reason": "Dependency",
+      "dependency": "afterok:10512803_* (unfulfilled)"
+    },
+    {
+      "job_id": "10512805",
+      "name": "et-lss-eval-score",
+      "submitted_at": "2026-08-26T16:07:21-04:00",
+      "state": "PENDING",
+      "reason": "Dependency",
+      "dependency": "afterok:10512804 (unfulfilled), afterok:10512968 (unfulfilled)"
+    }
+  ],
+  "observation": "At capture time, all four control episodes had completed, all four EvidenceTree episodes were still running, and neither the fresh evaluator nor the strict publication-bundle audit had started."
+}

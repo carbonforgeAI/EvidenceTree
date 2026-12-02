@@ -1,0 +1,48 @@
+{
+  "arms": [
+    "adaptive_elond",
+    "adaptive_fwer",
+    "grid_fwer",
+    "naive_peek",
+    "naive_pooled",
+    "pilot_only",
+    "sha",
+    "sha_certified"
+  ],
+  "constants": {
+    "ALPHA": 0.05,
+    "BOUNDS": [
+      -0.1,
+      0.1
+    ],
+    "CAP": 256,
+    "DELTA": 0.01,
+    "MAX_CLAIMS": 32,
+    "MIN_CLAIM_CAP": 32,
+    "PILOT_DRAWS": 8,
+    "SHA_ETA": 2,
+    "SHA_EXPLORE_SHARE": 0.5,
+    "SHA_N": 64,
+    "SHA_R0": 2,
+    "TOP_K": 3,
+    "TRAINING_BUDGET": 4800
+  },
+  "created_utc": "2026-08-26T22:57:24.661456Z",
+  "datasets": [
+    "iris"
+  ],
+  "finished_utc": "2026-08-27T06:59:41.383136Z",
+  "first_seed": 1,
+  "git": {
+    "commit": "3799b11577408ad5e3129c0a44312883769f0b78",
+    "dirty": false
+  },
+  "machine": "x86_64",
+  "pending_tasks": 1200,
+  "python": "3.12.13",
+  "resumed_episodes": 0,
+  "seconds": 24726.077812633,
+  "seeds": 150,
+  "traced": 3,
+  "workers": 6
+}

@@ -1,0 +1,40 @@
+# Copy the table below into a scientific workspace's .codex/config.toml after
+# implementing a trusted host factory. Install that factory in the Python
+# environment containing EvidenceTree and its MCP extra; do not put provider
+# code or credentials in the investigator-writable science project. Set
+# EVIDENCE_TREE_PYTHON to the same absolute executable before launching Codex so
+# project hooks use it too.
+
+[mcp_servers.evidencetree]
+command = "/absolute/path/to/evidencetree/.venv/bin/python"
+args = [
+  "-I",
+  "-m",
+  "evidence_tree.cli",
+  "mcp",
+  "--factory",
+  "your_package.evidencetree_host:build_host",
+  "--workspace",
+  "/absolute/path/to/science-project",
+  "--git-policy",
+  "require-clean",
+]
+cwd = "/absolute/path/to/trusted-host-runtime"
+required = true
+default_tools_approval_mode = "writes"
+startup_timeout_sec = 20
+tool_timeout_sec = 600
+disabled_tools = ["finish_run"]
+env = { EVIDENCE_TREE_RUN_DIR = "/absolute/path/to/trusted-evidencetree-state/family-1" }
+
+[mcp_servers.evidencetree.tools.list_resources]
+approval_mode = "approve"
+
+[mcp_servers.evidencetree.tools.get_state]
+approval_mode = "approve"
+
+[mcp_servers.evidencetree.tools.get_verification]
+approval_mode = "approve"
+
+[mcp_servers.evidencetree.tools.verify_ledger]
+approval_mode = "approve"

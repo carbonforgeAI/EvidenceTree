@@ -1,0 +1,42 @@
+{
+  "compiler_policy": {
+    "adaptive_mean_prior": 0.5,
+    "adaptive_truncation": 0.5,
+    "adaptive_variance_floor": 1e-15,
+    "adaptive_variance_prior": 0.25,
+    "betting_strategy": "adaptive_betting_v1",
+    "grid_fractions": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.0
+    ],
+    "grid_weights": [
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666
+    ]
+  },
+  "created_utc": "2026-08-20T15:33:08.759040Z",
+  "metadata": {
+    "confirmation_resources": 4,
+    "dataset": "UCI Concrete Compressive Strength",
+    "demo_project": "/home/user/evidence-tree/demos/uci-concrete"
+  },
+  "package": "evidence-tree",
+  "package_version": "0.5.0",
+  "procedure": {
+    "alpha": 0.1,
+    "gamma": "inverse_square",
+    "name": "e_lond"
+  },
+  "provider_contract": "one_shot_resource_v1",
+  "run_id": "concrete-v1",
+  "schema_version": 5,
+  "writer_contract": "single_logical_writer"
+}

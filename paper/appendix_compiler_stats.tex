@@ -1,0 +1,175 @@
+\section{System contract and compiler}
+\label{app:compiler}
+
+Before any outcome is released, EvidenceTree fixes three records: the
+scientific claim of the investigator, and the measurement contract and
+verification protocol of the provider. A compiler policy owned by the host also
+fixes the permitted statistical backend and its constants. The investigator
+may be a human, script, or agent, while the provider may be a dataset custodian,
+simulator, benchmark server, or laboratory. These responsibilities are recorded
+separately:
+
+\begin{center}
+\small
+\begin{tabular}{p{0.24\linewidth}p{0.68\linewidth}}
+\toprule
+Record & Information fixed before outcome release \\
+\midrule
+\texttt{Claim} & Population, endpoint, estimand, and one-sided or equivalence
+hypothesis supplied by the investigator. \\
+\texttt{MeasurementContract} & Experimental unit, observation model,
+measurement definition, finite support, and conditional-null assumption
+supplied by the provider. \\
+\texttt{VerificationProtocol} & Design, comparison, allocation, information
+boundary, and positive sample cap supplied by the provider. \\
+\texttt{CompilerPolicy} & Permitted betting backend and numerical constants
+supplied by the host. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The compiler interprets only the fields that it needs to select and
+parameterize an executable test. It checks, for example, that endpoints agree, that probability
+estimands use Bernoulli observations, that bounds and null boundaries are
+compatible, and that the protocol names the submitted contract. The compiler
+rejects missing, unknown, or unsupported fields. Scientific descriptions,
+justifications of the declared support, and attestations of data access remain
+attached for audit because they may explain the plan, but the compiler cannot
+establish that they are true.
+
+\subsection{Deterministic lowering}
+
+Once the three records pass the compatibility checks, compilation combines them
+with the host policy and deterministically lowers the result:
+\[
+  \begin{aligned}
+    &\texttt{Claim}+\texttt{MeasurementContract}
+      +\texttt{VerificationProtocol}+\texttt{CompilerPolicy}\\
+    &\qquad\longrightarrow
+      \texttt{VerificationIR}+\texttt{EProcessIR}\\
+    &\qquad\longrightarrow \texttt{CompiledVerification}.
+  \end{aligned}
+\]
+\texttt{VerificationIR} fixes the checked identifiers, endpoint, estimand,
+observation model, and cap. \texttt{EProcessIR} fixes the normalization, raw
+support, null direction and boundary, backend version, and numerical constants
+needed for replay. Source digests bind the three submitted records, and the
+run manifest records the compiler policy. Because the backend is selected by
+the policy of the host rather than by free-form claim text, free-form text
+cannot change it.
+
+The current compiler supports bounded scalar and Bernoulli observations; a
+Bernoulli probability claim becomes a bounded mean on $[0,1]$. For a raw
+endpoint $Y$ with declared support $[a,b]$ and null boundary $c$, where
+$a<c<b$, the compiled normalization is $X=(Y-a)/(b-a)$ with boundary
+$m=(c-a)/(b-a)$, and the runtime rejects any value outside $[a,b]$. Unsupported
+observation types fail compilation. In particular, the compiler does not clip
+an unbounded endpoint, turn a scalar into an indicator, or change the estimand
+to fit an available backend.
+
+The host policy selects one of two betting backends, and
+\citet{waudbysmith2024betting} describe both stake rules. The grid backend
+averages the wealth of several fixed stakes. The adaptive backend bets a
+truncated plug-in estimate of the Kelly stake, which it computes from past
+outcomes only. Both backends persist their full numerical configuration.
+
+\subsection{Preparation, activation, and collection}
+
+Compilation reads no outcome and changes no e-value. \emph{Prepare} obtains an
+outcome-free provider plan, compiles it, reserves a specific resource, and
+appends the raw plan and compiled artifact to the ledger. If compilation fails,
+no verification is created.
+
+\emph{Activate} then registers a new claim in its online-testing family,
+assigns its index and local level, and still reads no outcome. Activating the
+same claim on a fresh resource after a verification closes without support
+creates a replication: it keeps the index, level, threshold, and accumulated
+log e-value. A run may hold several active claims, but each claim has at most
+one active verification. The trusted host must keep related claims in one
+family, because a fresh run resets the error accounting. Only \emph{Collect}
+may open the provider stream. Outcomes
+therefore come from the bound provider rather than from the investigator, and an
+inconclusive terminal result still enters the product of e-values for the claim.
+
+Strict replay later recompiles the stored preparation event and checks the
+plan, claim, source, and compilation digests. The ledger also rejects gaps and
+conflicting retries, and it accepts an exact duplicate without recording it
+twice. Together, these checks make interruption and replay auditable.
+
+These operations record obligations but do not make them true. The provider and
+the deployer remain responsible for keeping the data secret, executing the
+protocol faithfully, respecting the declared support and experimental units,
+and isolating credentials. The MCP
+adapter is the investigator-facing transport; the host-side provider interface
+is the separate channel that supplies outcomes. Consequently, the client may
+request lifecycle, state, cancellation, and replay operations, but it cannot
+create providers, submit observations, or supply e-values.
+
+\section{Proof of Proposition~\ref{prop:guarantee}}
+\label{app:proof}
+
+The proof moves through the same three levels as the implementation: one
+verification, repeated resources for one claim, and the online sequence of
+claims. Each step applies a published result, which we cite where it is used.
+
+Fix a claim, replication, and directional component, and condition on the
+history before that replication. On the component null, predictability of the
+stake and Equation~\eqref{eq:null} give
+\[
+  \E[1+\lambda_{i,r,n}(X_{i,r,n}-m_{i,r})
+      \mid\G_{i,r,n-1}]\leq1.
+\]
+The stake lies in $[0,1/m_{i,r}]$, so each factor is nonnegative, and the
+product of the factors is a nonnegative test supermartingale that starts at one
+\citep{waudbysmith2024betting,ramdas2023savi}. By optional stopping, its value
+$\widetilde E_{i,r}$ at the compiled cap, or at an earlier stopping time
+adapted to the verification history, has conditional expectation at most one.
+A less-than claim mirrors the normalized outcome and the boundary, so the same
+argument applies, and a convex mixture of such processes satisfies the same
+inequality. An equivalence claim runs one greater-than and one less-than test
+at its lower and upper bounds and uses the minimum of the two values
+\citep{schuirmann1987tost}. Under either part of the union null, the minimum is
+no larger than the value of the test whose null holds \citep{berger1982iut}.
+
+A claim whose verification closes without support may continue on a fresh
+provider resource. When replication $r$ activates, all earlier terminal values
+are fixed, and the provider must satisfy Equation~\eqref{eq:null} conditional
+on the enlarged history. Conditioning in turn before every fresh replication
+and applying the tower property gives, for the $q_i$ completed replications of
+claim $i$,
+\begin{equation}
+  \widetilde E_i=\prod_{r=1}^{q_i}\widetilde E_{i,r},
+  \qquad
+  \E[\widetilde E_i\mid\G_{i,0}]\leq 1
+  \quad\text{under any true registered null},
+  \label{eq:conditional-e}
+\end{equation}
+where $\G_{i,0}$ contains the history before the first activation of the
+claim. This is the product rule for sequential e-values
+\citep{vovk2021evalues}. A decision to replicate may depend on outcomes,
+because the inequality is conditional on that history. The inequality fails if
+the product is reset after an unfavorable verification.
+
+Let $\mathcal H_0$ index the true registered nulls and
+$I_i=\mathbf 1\{\widetilde E_i\geq1/\alpha_i\}$. Conditional Markov's
+inequality and Equation~\eqref{eq:conditional-e} give, for every
+$i\in\mathcal H_0$,
+\[
+  \E[I_i\mid\G_{i,0}]
+  \leq \alpha\gamma_i
+       \E[\widetilde E_i\mid\G_{i,0}]
+  \leq \alpha\gamma_i
+\]
+under alpha spending. Taking expectations and applying the countable union
+bound over $\mathcal H_0$ gives FWER at most
+$\alpha\sum_{i\in\mathcal H_0}\gamma_i\leq\alpha$, as in online alpha spending
+\citep{tian2021onlinefwer}.
+
+Equation~\eqref{eq:conditional-e} supplies valid claim-level e-values to the
+asynchronous e-LOND procedure. Its FDR guarantee after each fixed number of
+launched claims follows from the asynchronous arbitrary-dependence result of
+\citet[Theorem~5]{xu2024elond}, because $K_i$ contains completed supports only.
+The runtime computes $K_i$ from completed supports, but it does not verify that
+a deployment satisfies the asynchronous model of \citet{zrnic2021async}. The
+cited result does not provide a supremum-over-time guarantee: EvidenceTree does
+not claim $\E[\sup_t V_t/(R_t\vee1)]\leq\alpha$.

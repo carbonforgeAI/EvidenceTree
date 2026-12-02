@@ -1,0 +1,21 @@
+\begin{table}[b]
+\centering
+\scriptsize
+\caption{\textbf{Confirming promotions through EvidenceTree made no false
+support in live training; promoting on the pilot mean did in 99\% of runs and
+a $z$-test at every look in 27\%.} Local search on Iris, \HPOIrisSeeds{}
+matched seeds (all arms: Table~\ref{tab:hpo-iris}).}
+\label{tab:hpo}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Decision rule & False-support runs (\%) $\downarrow$ & Obs. per support & Final true acc.\ (\%) \\
+\midrule
+Pilot mean only (no confirmation) & $\HPOIrisPilotOnlyFWER$ & $0$ & $\HPOIrisPilotOnlyFinalAcc$ \\
+$z$-test at every look & $\HPOIrisNaivePeekFWER$ & $\HPOIrisNaivePeekMedianN$ & $\HPOIrisNaivePeekFinalAcc$ \\
+\textbf{EvidenceTree, adaptive, $\alpha$ spending} & $\mathbf{\HPOIrisAdaptiveFwerFWER}$ & $\mathbf{\HPOIrisAdaptiveFwerMedianN}$ & $\mathbf{\HPOIrisAdaptiveFwerFinalAcc}$ \\
+\bottomrule
+\end{tabular*}
+\vspace{-8pt}
+\end{table}

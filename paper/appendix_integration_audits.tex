@@ -1,0 +1,239 @@
+\section{Provider integration audits}
+\label{app:integrations}
+
+The synthetic audit exercises the live e-process and the online-allocation
+code, but it bypasses the MCP interface, the compiler, and the provider
+boundary. The integration audits therefore address three properties of the
+successful path: whether the schema-v5 service fixes a claim before the
+provider releases outcomes, whether it retains every released result, and
+whether it reconstructs the same state from its event log. They do not test
+malformed MCP requests, rejection by the compiler, process isolation, the
+quality of claims, or the conditional-null declaration of the provider.
+The README of the repository gives the commands that check each audit against
+the frozen records.
+
+\subsection{UCI Concrete evidence-retention trace}
+\label{app:uci-trace}
+
+The UCI trace in Figure~\ref{fig:pipeline} isolates evidence retention across
+replication. It is a worked execution trace rather than a model comparison. An
+LLM screened twelve predictors on 721 discovery rows and then registered one
+claim: \texttt{engineered-v1} improves clipped absolute error over a
+training-mean baseline by more than 3 MPa. Before collection began,
+\emph{Prepare} compiled that claim with its bounded paired-error endpoint and
+reserved the first held-out resource, and \emph{Activate} fixed the e-LOND level
+$\alpha_1=0.06079$. The support
+threshold was therefore $\log(1/\alpha_1)=2.80029$ throughout the trace.
+
+The first held-out resource reached its cap after 78 observations with
+$\log E=1.66971$, so the verification closed as inconclusive. Replication kept
+the same claim index and level and began from that value. The second resource
+then supplied 44 observations and contributed $\log E=1.14413$, which gives the
+cumulative value $2.81384>2.80029$. The claim was therefore supported by the
+two resources together, although neither resource crossed the threshold by
+itself. Strict replay reconstructed all 127 events and 122 released
+observations. The submission rule of the investigator required a readiness
+score of at least $0.80$; the proposed 5 MPa follow-up scored $0.003$, so the
+remaining two resources stayed sealed.
+
+The investigator was Codex CLI 0.148.0 using the \texttt{gpt-5.6-sol} alias at
+low reasoning effort. The exact claim and trajectory depend on this choice;
+only the recorded checks of release order and replay are independent of the
+model. The provider interface ran on the same machine as the investigator. The
+trace therefore establishes the recorded release order and the replay result,
+but not process isolation at the operating-system level, the absence of
+leakage through unrecorded channels, or the statistical assumption of the
+provider.
+
+\subsection{CausalGame release and replay audit}
+\label{app:causalgame}
+
+The CausalGame audit applies the same release and replay checks in a live LLM
+campaign. We preregistered 18 scenario--trial pairs and assigned each pair to
+both agent conditions, for 36 completed sessions. The campaign therefore tests
+the harness across repeated agent interactions; it neither covers the full
+benchmark nor estimates a difference between the two conditions. In each
+session, an LLM explored an intervention on a drone fleet before it submitted
+its final design and survival claim. Only then could the host-side provider
+invoke the pinned Stage-2 simulator, run the held-out survival evaluation on
+1,000 drones, and send the outcomes to EvidenceTree.
+
+The frozen evidence bundle allows a verifier to recompute the audit from the
+public MCP calls, the frozen submissions, the provider receipts, and the final
+EvidenceTree histories. All \CGAuditClaims{} claims were fixed before release,
+their receipts matched the outcome prefixes in the ledger, and strict per-claim
+replay passed. Together, the two family ledgers contain \CGAuditSupports{}
+supported and \CGAuditInconclusives{} inconclusive claims. A supported claim
+stops receiving outcomes when it crosses its threshold, so EvidenceTree
+received \CGAuditObservations{} of the \CGAuditProviderOutcomes{} provider
+outcomes (56.2\%); the receipts retain each complete native simulation. Each
+agent condition used a separate online-testing family. After all sessions
+completed, both family records were marked finished, and their final histories
+replayed exactly.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{\textbf{Every CausalGame claim was prospectively gated and replayed.}
+Counts describe the complete preregistered 18-pair campaign. Support and
+inconclusive are ledger states, not truth labels.}
+\label{tab:causalgame-integrity}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Audit check & Observed \\
+\midrule
+Claim fixed before provider release & \CGAuditClaims{}/\CGAuditClaims{} \\
+Receipt outcome prefix matches ledger & \CGAuditClaims{}/\CGAuditClaims{} \\
+Strict per-claim replay & \CGAuditClaims{}/\CGAuditClaims{} \\
+Final online-family replay & \CGAuditFamilies{}/\CGAuditFamilies{} \\
+Supported / inconclusive states & \CGAuditSupports{} / \CGAuditInconclusives{} \\
+Provider outcomes released & \CGAuditObservations{} / \CGAuditProviderOutcomes{} \\
+Recorded events replayed & \CGAuditEvents{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The bundle verifier recomputes these predicates and counts before the renderer
+writes the LaTeX macros. The sessions used the \texttt{gpt-5.6-terra} alias at
+high reasoning effort with unseeded model sampling, so a new campaign would be
+a replication rather than a bitwise rerun. The bundle omits the model
+transcripts but retains the public tool traces and the evidence needed to
+recheck prospective ordering, the equality of receipts and ledgers, and replay.
+Its internal audit treats provider receipts as authoritative. Separately, a
+re-execution against the pinned simulator reproduced all 36 frozen submissions,
+all 1,000-outcome sequences, and all native metrics; the repository retains the
+checked report. This re-execution verifies the contents of the receipts, not
+the conditional-null assumption of the provider or the absence of leakage
+through unrecorded channels. The campaign is not an experiment with a known
+null ground truth, so it does not estimate task performance, an effect of the
+investigator condition, the calibration of e-values, or a false-support rate.
+
+\subsection{LLMServingSim comparison with and without EvidenceTree}
+\label{app:llmservingsim}
+\label{app:llmservingsim-interleaved}
+
+\paragraph{Problem domain.}
+LLMServingSim v1.1.0 \citep{cho2024llmservingsim,cho2025llmservingsim2} models
+an inference server that processes streams of language-model requests. Each request first processes its prompt and then
+generates output tokens. When several prompts share an initial token sequence,
+prefix caching can reuse the corresponding computation; when they do not, the
+same policy has no reuse to exploit. Batching changes how concurrent requests
+share service. The effects of either intervention on latency and energy can
+therefore depend on the composition of the workload and on load, not only on
+the policy.
+
+Each experimental workload contains 64 requests and crosses three observable
+binary factors: prefix reuse (none or high), arrivals (sparse or bursty), and
+request mix (prefill-heavy or decode-heavy). Four fixed policies cross prefix
+caching (off or on) with batching (conservative or aggressive). The scientific
+task is to recover conditional structure in this response surface: which
+workload factor changes the latency and energy benefit of caching or batching,
+and whether a policy that depends on the context improves on the conservative
+baseline without caching. LLMServingSim supplies one reproducible domain for
+this demonstration.
+
+\paragraph{Instrument.}
+The investigator explores by calling the MCP tool \texttt{run\_experiment}.
+Each call selects the three factor levels, a public realization from 0 to 3,
+and a pair of policies with caching off and on. It runs both policies on the
+same request stream and writes the native files of the simulator: the workload,
+the request records of each policy, and the energy record. The investigator
+analyzes these files with its own code. Both conditions register typed claims
+through the same tools, but only the EvidenceTree condition can advance a claim
+against protected draws; it then sees only the observation count, the
+cumulative $\log E$, the threshold, and the status. The investigator cannot
+inspect the simulator source, the provider state, the hidden schedules, or the
+confirmatory artifacts. This arrangement limits the tools that the
+investigator can call; it does not establish process isolation at the
+operating-system level.
+
+\paragraph{Typed serving claims.}
+Both claim templates are built from a fixed paired ``robust win.'' On one fresh
+workload, a candidate policy earns endpoint 1 only if both policies complete
+every request, the candidate reduces energy per completed request by at least
+5\%, and its p95 latency is no more than 5\% above that of the baseline;
+otherwise the endpoint is 0. The provider computes these endpoints and keeps
+them sealed: EvidenceTree consumes them internally and releases only the
+cumulative $\log E$, the status, and the observation count. A
+factor-interaction claim states that the robust-win advantage of the candidate
+over a baseline is larger at one level of prefix reuse, arrival pattern, or
+request mix than at the other. Its observation subtracts the indicator of the
+reference stratum from the indicator of the favored stratum and therefore lies
+in $\{-1,0,1\}$. A conditional-policy-rule claim assigns one of the four
+policies to each of the eight factor contexts and tests its robust-win
+probability against the conservative baseline without caching. Registration
+fixes the claim, its endpoint, a cap of protected observations (eight for a
+factor interaction, sixteen for a policy rule), and a disjoint provider resource before any protected outcome is collected.
+
+\paragraph{Protocol.}
+The comparison uses four matched pairs of episodes, each pairing an
+investigator with EvidenceTree and a control investigator without it. Every
+episode used GPT-5.6 Terra at medium reasoning effort, with model settings
+matched within each pair, and required executable analysis of the native
+artifacts. Each investigator received exactly two authenticated calls in one
+resumed thread and a budget of exactly eight public experiments and sixteen
+policy evaluations. Both conditions had to spend the whole budget in the first
+turn, and neither could request a public experiment in the second.
+
+In the EvidenceTree condition, the first turn had to close a claim A, use its
+protected state to choose at least one later experiment, and leave a distinct
+claim B active. The server held the eighth public experiment in reserve until
+claim A was terminal. The second turn could only complete claim B, update the
+analysis of the raw artifacts, and freeze the final selection. In the control
+condition, the first turn froze two distinct candidate claims without any
+protected feedback, and the second turn performed the final analysis and
+selection. Before the second call began, a strict checkpoint authenticated the
+first transcript, the thread identifier, the simulator counters, the claims,
+the provenance of the analysis, and the campaign label.
+
+Before any episode of the reported launch existed, a precommit fixed the
+prompts, the budgets, and the digests of the campaign, launcher, provider, and
+claim source files. No episode could be replaced, and the evaluator could start
+only after all eight episodes passed a dedicated audit. All eight episodes
+completed the two-turn lifecycle and passed the audit.
+
+The harness and the prompts were developed over earlier launches, which
+included a one-turn variant of the protocol. None of those launches passed the
+audit on all eight episodes, so none was evaluated, and no observation from
+them enters the comparison. The reported campaign is the first launch that
+passed.
+
+\paragraph{Fresh evaluator.}
+The host committed the evaluator design before any episode output was
+published or inspected. After all eight episodes finished, the evaluator
+scored every selected claim of both conditions on one shared bank of 128 fresh
+simulated workloads, sixteen per factor context, disjoint from the public
+realizations and from every confirmation resource. It scores a
+factor-interaction claim by its mean robust-win contrast on this bank, over 64
+balanced contrasts between favored and reference contexts, and a
+conditional-policy-rule claim by its robust-win probability over all 128
+workloads. For a factor interaction, the criterion is
+met when the observed mean contrast is positive; it has no indifference band
+and no requirement on a confidence interval. We therefore report the
+continuous contrast and do not call the category statistical support or truth.
+Policy-rule categories use the prespecified regions $\widehat q\geq0.70$,
+$0.50<\widehat q<0.70$, and $\widehat q\leq0.50$. Results remain separated by
+claim type, and values enter the manuscript only after four checks pass: the
+episode artifacts, the audits for each condition, the EvidenceTree replay, and
+the fresh evaluation.
+
+\paragraph{Result.}
+No EvidenceTree confirmation reached support, so the gate made
+\LSSInterleavedETPublishable{} of the four selected claims publishable
+(Table~\ref{tab:llmservingsim-interleaved}). The fresh evaluator later found
+that \LSSInterleavedETSelectedMeeting{} of these four claims met their
+prespecified criterion and that the other two fell on the null side. The
+control would have published all four of its selections, and
+\LSSInterleavedControlPublishableMeeting{} of them met the criterion.
+
+\LSSInterleavedResultTable
+
+Only the EvidenceTree condition consumed protected simulations and executed
+the extra lifecycle actions; the control received neither that feedback nor
+matching compute. The shared bank measures whether a selected claim meets a
+prespecified criterion in this simulator. It is not ground truth, a hardware
+deployment, or an independent evaluator draw for each episode. These
+restrictions, the sample of four pairs, and the unequal compute limit the
+comparison to descriptive evidence: it is not an equal-compute, randomized, or
+powered estimate of the causal effect of EvidenceTree.

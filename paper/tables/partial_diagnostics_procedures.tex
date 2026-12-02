@@ -1,0 +1,21 @@
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{\textbf{Each part of the protocol is needed.} Runs with false
+support among 5,000 all-null seeds by procedure; ``no correction'' is
+$\alpha_i=.05$ per claim, bold the complete protocol.}
+\label{tab:procedure-audit}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcr@{}}
+\toprule
+Procedure & Across-claim rule & False-support runs (\%) $\downarrow$ \\
+\midrule
+Fixed-sample Hoeffding test at every look & No correction & $43.22$ \\
+Per-claim adaptive e-process & No correction & $15.42$ \\
+\textbf{EvidenceTree: grid e-process} & \textbf{$\alpha$ spending} & \textbf{$1.98$} \\
+\textbf{EvidenceTree: adaptive e-process} & \textbf{$\alpha$ spending} & \textbf{$1.70$} \\
+\textbf{EvidenceTree: adaptive e-process} & \textbf{e-LOND} & \textbf{$1.70$} \\
+\bottomrule
+\end{tabular*}
+\end{table}

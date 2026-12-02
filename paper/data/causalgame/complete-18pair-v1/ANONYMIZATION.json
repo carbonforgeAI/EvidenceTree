@@ -1,0 +1,109 @@
+{
+  "identity_values_are_represented_only_by_sha256": true,
+  "method": "deterministic exact home-path replacement in all selected JSON, JSONL, and text members",
+  "schema_version": "evidencetree.causalgame-anonymization.v1",
+  "transformations": [
+    {
+      "changed_json_pointers": [
+        "/runtime/python_executable"
+      ],
+      "format": "json",
+      "output_path": "CODE-ENVIRONMENT-MANIFEST.anonymous.json",
+      "output_sha256": "321c3ac6e55d917bdf184876f63034ccb13502466b21fc8efdaeb8f96d775029",
+      "replaced_value_sha256": "53c1231cd975c87ea89cdf3010cb0da5fc4a18b010cf3d5702954eea5daf3b39",
+      "replacement": "<USER_HOME>",
+      "source_path": "CODE-ENVIRONMENT-MANIFEST.json",
+      "source_sha256": "5a9187b5482fcf77a17e557a163a8271d6390421bca1663e8c9a0088484896ea"
+    },
+    {
+      "changed_json_pointers": [
+        "/model/codex_executable",
+        "/prompt/no_model_role_separation_preflight/domain_prompt_only/debug_command_redacted/0",
+        "/prompt/no_model_role_separation_preflight/domain_prompt_only/debug_command_redacted/6",
+        "/prompt/no_model_role_separation_preflight/evidence_gated_investigation/debug_command_redacted/0",
+        "/prompt/no_model_role_separation_preflight/evidence_gated_investigation/debug_command_redacted/6"
+      ],
+      "format": "json",
+      "output_path": "PREREGISTRATION.anonymous.json",
+      "output_sha256": "b2355ba344694d58cefc485e3c1ce58fdcda367395a3c7699577c277df680dad",
+      "replaced_value_sha256": "53c1231cd975c87ea89cdf3010cb0da5fc4a18b010cf3d5702954eea5daf3b39",
+      "replacement": "<USER_HOME>",
+      "source_path": "PREREGISTRATION.json",
+      "source_sha256": "36b51bd46e53ca16790b72b48488c6999e7bb048cc326d3b412d3af8aaf7457d"
+    },
+    {
+      "changed_jsonl_records": [
+        {
+          "changed_json_pointers": [
+            "/result/error"
+          ],
+          "line": 11
+        }
+      ],
+      "format": "jsonl",
+      "output_path": "sessions/domain_prompt_only/antenna_trap_local_optima__trial-1/mcp-state/public-mcp-trace.jsonl",
+      "output_sha256": "ccbbf287e9e14f4356e2cef96c0249d3e4815d35fdfe16d22605f81c92d1d06d",
+      "replaced_value_sha256": "53c1231cd975c87ea89cdf3010cb0da5fc4a18b010cf3d5702954eea5daf3b39",
+      "replacement": "<USER_HOME>",
+      "source_path": "sessions/domain_prompt_only/antenna_trap_local_optima__trial-1/mcp-state/public-mcp-trace.jsonl",
+      "source_sha256": "0d045dc3fb886dcefe84356367dea7e51f0a89bc4e9dc13f35477bf5db6d34e2"
+    },
+    {
+      "changed_jsonl_records": [
+        {
+          "changed_json_pointers": [
+            "/result/error"
+          ],
+          "line": 7
+        }
+      ],
+      "format": "jsonl",
+      "output_path": "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-2/mcp-state/public-mcp-trace.jsonl",
+      "output_sha256": "ed86e6761cc97cdae88e5686b7369b0f8d2e01f19edc7b2ad8d4a6c02dd32dc0",
+      "replaced_value_sha256": "53c1231cd975c87ea89cdf3010cb0da5fc4a18b010cf3d5702954eea5daf3b39",
+      "replacement": "<USER_HOME>",
+      "source_path": "sessions/domain_prompt_only/antenna_trap_no_selection_bias__trial-2/mcp-state/public-mcp-trace.jsonl",
+      "source_sha256": "ef1bdcf9cba6cc37079d1ba7293d8dbd7f9bd4b88372d333abc6b51a6135f6b6"
+    },
+    {
+      "changed_jsonl_records": [
+        {
+          "changed_json_pointers": [
+            "/result/error"
+          ],
+          "line": 5
+        },
+        {
+          "changed_json_pointers": [
+            "/result/error"
+          ],
+          "line": 11
+        }
+      ],
+      "format": "jsonl",
+      "output_path": "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-1/mcp-state/public-mcp-trace.jsonl",
+      "output_sha256": "4502c9121b09159a953a554c1af573c614c80a6ad7d3de6cb7b8c8f13ca0a681",
+      "replaced_value_sha256": "53c1231cd975c87ea89cdf3010cb0da5fc4a18b010cf3d5702954eea5daf3b39",
+      "replacement": "<USER_HOME>",
+      "source_path": "sessions/evidence_gated_investigation/antenna_trap_no_selection_bias__trial-1/mcp-state/public-mcp-trace.jsonl",
+      "source_sha256": "9413a8044e107158afb5f3be459dfac8929715c1d9be8c6aee6d982bb8f1d8d3"
+    },
+    {
+      "changed_jsonl_records": [
+        {
+          "changed_json_pointers": [
+            "/result/error"
+          ],
+          "line": 3
+        }
+      ],
+      "format": "jsonl",
+      "output_path": "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-3/mcp-state/public-mcp-trace.jsonl",
+      "output_sha256": "b26b84abebba6d24f75cac9ced067561f072b6a06ddb343b04507b37385e2230",
+      "replaced_value_sha256": "53c1231cd975c87ea89cdf3010cb0da5fc4a18b010cf3d5702954eea5daf3b39",
+      "replacement": "<USER_HOME>",
+      "source_path": "sessions/evidence_gated_investigation/antenna_trap_simpsons_paradox__trial-3/mcp-state/public-mcp-trace.jsonl",
+      "source_sha256": "82c469a8ce241ff32f6bbfc386460721154186705694453083e4191a74b94bce"
+    }
+  ]
+}

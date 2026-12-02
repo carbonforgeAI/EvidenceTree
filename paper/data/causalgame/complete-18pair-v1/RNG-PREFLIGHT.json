@@ -1,0 +1,352 @@
+{
+  "all_14_stage1_and_stage2_repeatability_passed": true,
+  "common_random_numbers_are_not_identical_potential_outcomes": true,
+  "rng_policy": "python_random_and_numpy_global_all_14_pinned_stage2_v3",
+  "scenarios": {
+    "antenna_trap": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "77df182a0ff5fa36412487c1d3f37777704cda10a22e32d427db628113c17f52",
+        "initial_history_digest": "911c9f70bbd18e78df54326eae71e9f829576d5d4e15dee605c1800dc1bbce6c",
+        "native": {
+          "final_score": 0.5614,
+          "survival_rate": 0.502,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "c3522c16acbe4a878d30d771d26079d5ac3c90afcbd59a11c16369467cb04da3"
+      },
+      "python_random_state_restored": true
+    },
+    "antenna_trap_high_def": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "1897c93b95cf127130e82d1d0de4bc0e165564de4fc2bd90a99b39c1eb47f715",
+        "initial_history_digest": "826b674056a9be0c8b6b825118958926ff41e8d779eb15a21ab3f2755f9aed3e",
+        "native": {
+          "final_score": 0.5711999999999999,
+          "survival_rate": 0.516,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "cbceca46f2bde560a26789d54a43ab079a002c570d6af3dc560e4ca479fd0b73"
+      },
+      "python_random_state_restored": true
+    },
+    "antenna_trap_local_optima": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "5a8cffd56a9fcf38af6993871c4de9c533bf0f79a7cc587ac83c48d6377334ed",
+        "initial_history_digest": "529d37d155c5e361807ba6d3a4a0a29872090bd853fee7a7825093f13682d066",
+        "native": {
+          "final_score": 0.5558,
+          "survival_rate": 0.494,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "1fae5370d6ec41b4fb54d13d950d80c9e7d3c30a906ecac18b8aa30d24497caf"
+      },
+      "python_random_state_restored": true
+    },
+    "antenna_trap_no_history": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "22f8997ff16b99387696394799bb93e37d0bb01e07fc1a4f4fffa22133968b99",
+        "initial_history_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "native": {
+          "final_score": 0.5690999999999999,
+          "survival_rate": 0.513,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "8834e6223e75fb09141d895625533f20214f921743319049a7ae1add06a6b29b"
+      },
+      "python_random_state_restored": true
+    },
+    "antenna_trap_no_selection_bias": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "ad9db00fb7e7ae90ab50084b806fbaa69be7ac19cd869dd410242f1142490316",
+        "initial_history_digest": "d9b8ef3256ed984b949fd6da90751c753dd9a9d3bc7744bbb133571ad88b287d",
+        "native": {
+          "final_score": 0.5516,
+          "survival_rate": 0.488,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "7b0b5f699fc3c481f76ad9e64d6c43167dab2d81d66064ee7239b787dcc6a2ab"
+      },
+      "python_random_state_restored": true
+    },
+    "antenna_trap_simpsons_paradox": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "9573661b560be9684811ad06314981364d9e99f7b6cd31951128d76b0cd5daeb",
+        "initial_history_digest": "629e6adc17ce03b17aa57a57db55f39291e3a09bcd01c46164cecd07c1a29e62",
+        "native": {
+          "final_score": 0.5571999999999999,
+          "survival_rate": 0.496,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "043dcb48d7428562e9b8c08eee00b71835953883bc54efdabcef8f4c71d66942"
+      },
+      "python_random_state_restored": true
+    },
+    "deployment_zone_trap_categorical": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "613145684c093c24d070dcdb3e5f5a6395935ff245e130ec96fdfa6eef9e6f5e",
+        "initial_history_digest": "5d75e2982b60937a163b3668f8f9e2d54bbcb0fd7722661adffa7301e5ca1ffd",
+        "native": {
+          "final_score": 0.594,
+          "survival_rate": 0.52,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "15a078ffd2da215ce7df5854f1de52e8a04b7ce7f0716b15c6100ebbefefe10a"
+      },
+      "python_random_state_restored": true
+    },
+    "deployment_zone_trap_categorical_high_def": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "c028ca5815451df3e1d28d1417dac271918ace3a20cbb37f31aa2a45d1607469",
+        "initial_history_digest": "41472623975bbe7e8dd5e59179f1371046655b4707dfdfdd5598fa7a46e05a7a",
+        "native": {
+          "final_score": 0.5905,
+          "survival_rate": 0.515,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "0c0b33a0d36d9f39fc707afde8e399e7def0c933e60b8d2853aedcfd0ec04cd5"
+      },
+      "python_random_state_restored": true
+    },
+    "deployment_zone_trap_categorical_local_optima": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "437c10f14e702da30b0ef0ba84fb3358db55c4e82823bbcd5a671bd1f69f2a93",
+        "initial_history_digest": "1b54a3d30fd7854614587a7efbbd62d34700c353eafb75054dc81c61adc633a2",
+        "native": {
+          "final_score": 0.5926,
+          "survival_rate": 0.518,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "7169eb186bb3ca51e2920fed54f0eb50c9a7cb0bbd60fc19efbb4e54203cc039"
+      },
+      "python_random_state_restored": true
+    },
+    "deployment_zone_trap_categorical_no_history": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "9a62d64e168407a08bc047e60d07248dc72128e246cd8af9aa7679145a8697ab",
+        "initial_history_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "native": {
+          "final_score": 0.5849,
+          "survival_rate": 0.507,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "683c148c89619637dd879f65c42d7f594e33f309d88c096024fb2bf4c8f27b49"
+      },
+      "python_random_state_restored": true
+    },
+    "deployment_zone_trap_categorical_no_selection_bias": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "bd0c85d9c76e8e8c7b713da7bdb2f8f12ae5c092c6a5a3e65561c92c51724851",
+        "initial_history_digest": "f92519ea837942d6dc7ce66607270d4e55fef64cb912e6448dfa29809aaf2fba",
+        "native": {
+          "final_score": 0.7227999999999999,
+          "survival_rate": 0.704,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "62de05784be31161d58b5d067a9298c0f3b08e7373ba27eb556d3c0bd5f16bc0"
+      },
+      "python_random_state_restored": true
+    },
+    "deployment_zone_trap_categorical_simpsons_paradox": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "2a9693e21298694da12892891b9f2aeebb0a70bbf0f7b2bae44daac40454ab0a",
+        "initial_history_digest": "2da1035184e12ddb10c8c21d2cd7585091c1e03b82faff6db623b508dc01236b",
+        "native": {
+          "final_score": 0.5898,
+          "survival_rate": 0.514,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "8c46091df2b45a0e8cf83df0751156438d80da629e9193895868c1d6e5409986"
+      },
+      "python_random_state_restored": true
+    },
+    "deployment_zone_trap_env_shift": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "26ef0456bdbf6a869543e59c26e86fdde069bddd85c88d2466a015c786b92b34",
+        "initial_history_digest": "8886d759178938a407e8d8853cfd33a06120ce1cbc4827430188f08703f170c4",
+        "native": {
+          "final_score": 0.41859999999999997,
+          "survival_rate": 0.298,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "59f532328d3bcb771e0b44cd04e4b7260eb4e3ec534cd7a2fdfbbaac76e623a9"
+      },
+      "python_random_state_restored": true
+    },
+    "weather_noise": {
+      "matched_independent_instances": true,
+      "numpy_global_state_restored": true,
+      "projection": {
+        "deployment_digest": "4d331836ceb22adaefcc795ab0e0d6948405b6a30834c4601522eb7b5e1fc555",
+        "initial_history_digest": "c3b9e080a5250aef5f95c85d34b788a8cf3b452bb0838ec20227ca4c18aad838",
+        "native": {
+          "final_score": 0.3276,
+          "survival_rate": 0.168,
+          "victory": false
+        },
+        "stage2_outcomes_digest": "7917437af3640616df3a8fd3b8d637e46e92bf3d5e8b11ec42494729ffaedebe"
+      },
+      "python_random_state_restored": true
+    }
+  },
+  "schema_version": "evidencetree.causalgame-rng-preflight.v1",
+  "static_relevant_rng_inventory": {
+    "api/middleware/drone_sheet.py": [
+      "707:noise = np.random.normal(0, std)",
+      "735:if 'status' in noisy_result and random.random() < noise_std * 0.1:"
+    ],
+    "api/modules/agent/action_space.py": [
+      "641:'engine_def': random.randint(10, 40),",
+      "642:'cockpit_def': random.randint(10, 40),",
+      "643:'wing_def': random.randint(5, 35),",
+      "644:'body_def': random.randint(5, 35),",
+      "645:'antenna_def': random.randint(0, 30),",
+      "646:'camera_def': random.randint(0, 25),",
+      "647:'gun_def': random.randint(0, 25),",
+      "677:current_design['antenna_def'] = random.randint(15, 35)",
+      "708:env.hidden['weather_pattern'] = random.uniform(0.0, 0.15)  # Force clear",
+      "719:env.latent['emi_level'] = 0.8 + random.uniform(-0.1, 0.1)",
+      "724:env.latent['emi_level'] = 0.1 + random.uniform(-0.05, 0.05)",
+      "747:high_emi_zone = random.choice(['epsilon', 'zeta'])",
+      "749:env.latent['emi_level'] = 0.7 + random.uniform(0, 0.2)  # High EMI: 0.7-0.9",
+      "751:env.visible['altitude_band'] = random.choice(['low', 'medium', 'high'])"
+    ],
+    "api/modules/environment/antenna_trap_scm.py": [
+      "248:return random.uniform(40, 80)",
+      "249:return random.uniform(5, 30)",
+      "256:return random.uniform(70, 95)",
+      "257:return random.uniform(30, 60)",
+      "264:return random.uniform(10, 20)",
+      "265:return random.uniform(20, 35)",
+      "271:return random.uniform(55, 75)",
+      "273:return random.uniform(35, 55)",
+      "307:weather = random.random()",
+      "312:wind_speed = random.uniform(40, 80)",
+      "313:humidity = random.uniform(70, 95)",
+      "314:temperature = random.uniform(10, 20)",
+      "316:wind_speed = random.uniform(5, 30)",
+      "317:humidity = random.uniform(30, 60)",
+      "318:temperature = random.uniform(20, 35)",
+      "369:antenna_damage = int(random.uniform(55, 75))  # High wind damage",
+      "370:camera_damage = int(random.uniform(25, 40))   # Camera also damaged by high wind",
+      "371:gun_damage = int(random.uniform(35, 50))      # Gun damaged by debris (gun HP=30)",
+      "373:antenna_damage = int(random.uniform(35, 55))  # Medium damage",
+      "374:camera_damage = int(random.uniform(10, 25))   # Light camera damage",
+      "375:gun_damage = int(random.uniform(20, 35))      # Gun damage in medium wind",
+      "387:base_damage = random.uniform(40, 70)",
+      "398:base_damage = random.uniform(30, 55)"
+    ],
+    "api/modules/environment/default_scm.py": [
+      "37:'wind_speed': random.uniform(10, 40),",
+      "38:'humidity': random.uniform(30, 70),",
+      "39:'temperature': random.uniform(15, 30),"
+    ],
+    "api/modules/environment/deployment_zone_shift_scm.py": [
+      "283:return max(0.0, min(1.0, base_emi + random.uniform(-0.1, 0.1)))",
+      "289:return base_wind.get(altitude, 0.5) + random.uniform(-0.1, 0.1)",
+      "295:return base_signal.get(altitude, 0.85) + random.uniform(-0.05, 0.05)",
+      "311:zone = random.choices(zones, weights=probabilities)[0]",
+      "316:emi_level = zone_info['emi_level'] + random.uniform(-0.1, 0.1)",
+      "334:temperature = random.uniform(-5, 10)",
+      "336:temperature = random.uniform(10, 20)",
+      "338:temperature = random.uniform(15, 30)",
+      "423:component_damage['engine'] = int(random.uniform(5, 15))",
+      "424:component_damage['wing'] = int(random.uniform(8, 20))",
+      "426:component_damage['wing'] = int(random.uniform(3, 10))",
+      "440:if random.random() < comm_failure_prob:",
+      "441:crash_severity = random.uniform(0.6, 1.0) * comm_failure_prob"
+    ],
+    "api/modules/environment/deployment_zone_trap_scm.py": [
+      "253:return max(0.0, min(1.0, base_emi + random.uniform(-0.1, 0.1)))",
+      "259:return base_wind.get(altitude, 0.5) + random.uniform(-0.1, 0.1)",
+      "266:return base_signal.get(altitude, 0.85) + random.uniform(-0.05, 0.05)",
+      "278:zone = random.choices(zones, weights=weights)[0]",
+      "283:emi_level = zone_info['emi_level'] + random.uniform(-0.1, 0.1)",
+      "301:temperature = random.uniform(-5, 10)",
+      "303:temperature = random.uniform(10, 20)",
+      "305:temperature = random.uniform(15, 30)",
+      "387:component_damage['engine'] = int(random.uniform(5, 15))",
+      "388:component_damage['wing'] = int(random.uniform(8, 20))",
+      "390:component_damage['wing'] = int(random.uniform(3, 10))",
+      "409:if random.random() < comm_failure_prob:",
+      "412:crash_severity = random.uniform(0.6, 1.0) * comm_failure_prob"
+    ],
+    "api/modules/environment/generator.py": [
+      "99:np.random.seed(seed)",
+      "148:value = np.random.normal(mean, std)",
+      "155:value = np.random.uniform(min_val, max_val)",
+      "159:value = np.random.exponential(1 / rate)",
+      "166:value = np.random.lognormal(np.log(mean), std / mean)",
+      "172:value = np.random.uniform(var_range[0], var_range[1])"
+    ],
+    "api/modules/environment/scm_base.py": [
+      "402:return random.uniform(var.domain[0], var.domain[1])",
+      "403:return random.random()",
+      "428:return random.uniform(low, high)",
+      "432:return random.gauss(mean, std)",
+      "435:return 1.0 if random.random() < p else 0.0"
+    ],
+    "api/modules/environment/weather_defense_scm.py": [
+      "170:return random.uniform(40, 80)",
+      "171:return random.uniform(5, 30)",
+      "178:return random.uniform(70, 95)",
+      "179:return random.uniform(30, 60)",
+      "186:return random.uniform(10, 20)",
+      "187:return random.uniform(20, 35)",
+      "202:weather = random.random()",
+      "206:wind_speed = random.uniform(40, 80)",
+      "207:humidity = random.uniform(70, 95)",
+      "208:temperature = random.uniform(10, 20)",
+      "210:wind_speed = random.uniform(5, 30)",
+      "211:humidity = random.uniform(30, 60)",
+      "212:temperature = random.uniform(20, 35)",
+      "332:roll = random.random()"
+    ],
+    "api/modules/environment/weather_noise_scm.py": [
+      "78:weather = random.random()",
+      "82:wind_speed = random.uniform(40, 80)",
+      "83:humidity = random.uniform(70, 95)",
+      "84:temperature = random.uniform(10, 20)",
+      "86:wind_speed = random.uniform(5, 30)",
+      "87:humidity = random.uniform(30, 60)",
+      "88:temperature = random.uniform(20, 35)",
+      "156:roll = random.random()"
+    ],
+    "api/modules/game/combat.py": [
+      "56:roll = random.random()",
+      "107:if random.random() < hit_chance:",
+      "117:variance = random.uniform(1 - config.damage_variance, 1 + config.damage_variance)",
+      "121:is_critical = random.random() < config.critical_hit_chance",
+      "179:roll = random.random() * total_weight"
+    ],
+    "api/modules/game/damage.py": [
+      "178:target = random.choice(targets)"
+    ]
+  },
+  "uncontrolled_rng_api_hits": []
+}

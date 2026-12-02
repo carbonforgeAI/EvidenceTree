@@ -1,0 +1,54 @@
+\section{Synthetic false-support audit}
+\label{app:experiments}
+
+Table~\ref{tab:statistical-audit} tests whether the statistical bookkeeping
+in the implementation remains valid when earlier results determine which claims
+are tested next. To make this adaptivity part of the audit, each run uses an
+eight-way tree in which support controls which claims become available. At
+every reached node, the investigator receives eight candidates, draws eight
+pilot observations for each, ranks them by their pilot means, and tests them in
+that order. A claim that crosses its threshold opens eight candidates at the
+next depth; otherwise that branch closes. Consequently, a chance support
+changes the subsequent search rather than merely adding one error to a fixed
+list.
+
+Every pilot and confirmation observation is a fair Rademacher draw in
+$\{-1,+1\}$.  Pilot and confirmation streams are disjoint, and each draw is a
+deterministic SHA-256 function of the seed, tree edge, stream name, and draw
+index. Every confirmatory null is therefore true, and two procedures that
+reach the same seed, claim, attempt, and index see the same draw. A
+verification can use at most 128 confirmation observations, a
+tree has depth five, and a run can use at most 8,192 confirmation observations.
+The reported false-support rate is the fraction of seeds for which at least one
+claim is supported among seeds 0 through 4,999.
+
+The first two rows of Table~\ref{tab:procedure-audit} isolate two familiar
+failures. Reapplying a fixed-sample Hoeffding test at every look ignores
+optional stopping, while assigning a valid adaptive e-process level $0.05$ to
+every claim ignores the growing number of claims.  The remaining rows combine a
+grid or adaptive bounded-mean e-process with alpha spending or e-LOND.
+
+\input{tables/partial_diagnostics_procedures}
+
+\subsection{Discarding or retaining an inconclusive result}
+\label{app:restart}
+
+The conditions in Table~\ref{tab:statistical-audit} differ only in what
+happens after a verification reaches its 128-observation cap without crossing
+its threshold.  Under the reset ablation, the investigator opens a fresh independent
+confirmation stream for the same claim, keeps the original claim index and
+allocated level, discards the terminal e-value, and starts again from $E=1$.
+The matched EvidenceTree condition opens the same stream but adds its log
+e-value to the terminal log e-value from every earlier attempt.  At each
+continuation, the two conditions therefore use the same claim, index, level,
+fresh stream, and total episode budget; only evidence retention differs.  Their
+later search paths can diverge because support determines which nodes expand.
+
+The finite-retry conditions permit one, two, or three continuations.  The
+budget-limited condition continues until the run exhausts its 8,192-observation
+budget.  Resetting then gives the first inconclusive claim as many as 64
+attempts to cross the same threshold, and false support rises to $53.98\%$.
+Retaining every factor instead produces one sequentially composed claim e-value
+and gives $2.28\%$ false support. This budget-limited rate need not exceed the
+three-continuation rate because a long first claim leaves fewer distinct claims
+to test in the branching search.

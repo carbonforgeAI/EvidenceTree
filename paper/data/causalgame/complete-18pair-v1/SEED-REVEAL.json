@@ -1,0 +1,8 @@
+{
+  "commitments_match": true,
+  "schedule_seed": 9912347009535518738,
+  "schema_version": "evidencetree.causalgame-official-campaign.v5",
+  "stage1_master_seed": 2511301738915954929,
+  "stage2_master_seed": 4771593901985229135,
+  "written_after_all_investigator_sessions": true
+}

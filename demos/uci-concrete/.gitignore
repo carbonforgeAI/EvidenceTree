@@ -1,0 +1,10 @@
+.venv/
+.codex/config.toml
+__pycache__/
+data/*.csv
+data/split-manifest.json
+models/
+analysis/
+artifacts/
+private/
+runs/

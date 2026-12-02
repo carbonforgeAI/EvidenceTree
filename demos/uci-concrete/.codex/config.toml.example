@@ -1,0 +1,26 @@
+# Copy to config.toml and replace __PROJECT_ROOT__ with the absolute path to
+# this uci-concrete directory. The local config is intentionally gitignored.
+
+[mcp_servers.evidencetree]
+command = "uv"
+args = [
+  "run",
+  "--project",
+  "__PROJECT_ROOT__",
+  "evidence-tree",
+  "mcp",
+  "--factory",
+  "host:build_host",
+  "--workspace",
+  "__PROJECT_ROOT__",
+  "--git-policy",
+  "record",
+]
+cwd = "__PROJECT_ROOT__"
+required = true
+default_tools_approval_mode = "approve"
+startup_timeout_sec = 20
+tool_timeout_sec = 600
+
+[mcp_servers.evidencetree.env]
+EVIDENCE_TREE_RUN_DIR = "__PROJECT_ROOT__/runs/evidencetree/concrete-v1"

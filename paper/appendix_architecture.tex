@@ -1,0 +1,27 @@
+\section{EvidenceTree Architecture}
+\label{app:architecture}
+
+Figure~\ref{fig:architecture} shows the three actors and the two boundaries
+between them: the LLM calls typed MCP tools, the service calls the host-side
+provider, and no path joins the LLM to the provider or the resource.
+Appendix~\ref{app:compiler} specifies the records each actor fixes before
+release.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/generated/architecture.pdf}
+  \caption{\textbf{The LLM reaches the service only through typed MCP tools;
+  the service reaches the resource only through the host-side provider.}
+  Each column is one lifecycle step, and each label sits on the arrow it
+  describes: solid arrows are calls, dashed arrows are returns. Compile
+  lowers the claim and the provider's plan into \texttt{VerificationIR} and
+  \texttt{EProcessIR}; activate assigns the claim index $i$ and level
+  $\alpha_i$ and reads no outcome; only collect opens the provider stream,
+  and the LLM receives $\log E$ and a status. Every step appends to the
+  ledger, which \texttt{verify\_ledger()} replays. The provider declares its
+  measurement before any outcome and carries the conditional-null assumption
+  that the compiler records but cannot check. No path runs from the LLM to
+  the provider or the sealed resource.}
+  \vspace{-6pt}
+  \label{fig:architecture}
+\end{figure}

@@ -1,0 +1,279 @@
+{
+  "adaptation": {
+    "preserved": [
+      "rendered official hybrid task prompt",
+      "official simulator and native scorer",
+      "official Stage-1 and Stage-2 budgets",
+      "official filtered history and public action space",
+      "one irreversible final submission",
+      "official restricted pandas/numpy analysis implementation",
+      "official isolated analysis-workspace helpers and cross-turn files",
+      "published separate final-reflection prompt",
+      "20-turn outer loop plus pinned resource-exhaustion grace behavior",
+      "early-submission exploration guard",
+      "pinned N/A/no-fallback terminal behavior"
+    ],
+    "schema_differences": [
+      "MCP stdio replaces the upstream runner's internal tool transport",
+      "get_status/get_history use upstream implementation names rather than prompt aliases get_mission_status/get_flight_history",
+      "run_analysis is an explicit MCP tool rather than an intercepted code block",
+      "deploy and submit accept nested design/equipment JSON objects",
+      "optional prospective prediction fields are added",
+      "tool results use an ok/error envelope",
+      "upstream caps five assistant tool-call rounds and permits a round to contain parallel calls; the adapted controller requires exactly one serialized tool call per assistant response and caps five calls/responses, so every accepted call is one round; an observed parallel batch makes the assigned session fail",
+      "a fifth MCP result includes an end-turn instruction; a sixth attempt is rejected and makes the assigned session fail closed",
+      "FastMCP and the pinned upstream executor both apply declared defaults and ignore unknown top-level call fields; each full-run call therefore records raw Codex arguments, the executed normalized input, defaulted/dropped/transformed fields, and exact ordered tool-name, lifecycle, and completed-result parity",
+      "Codex CLI necessarily emits a terminal assistant message after the fifth result; it is constrained to a fixed sentinel and any substantive message fails the assigned session, but the extra inference/history item is not present upstream",
+      "fresh stdio processes reconstruct Stage 1 from the durable public transcript and committed seeds before each resumed Codex turn",
+      "Stage 2 is activated through the persistent EvidenceTree broker"
+    ]
+  },
+  "schema_version": "evidencetree.causalgame-adapted-mcp-contract.v4",
+  "tools": [
+    {
+      "_meta": null,
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": null,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": null
+      },
+      "description": "Read the official scenario's remaining Stage-1 drone and deployment budgets, history count, configured victory threshold, and final-submission state. No hidden SCM variable or EvidenceTree state is returned.",
+      "execution": null,
+      "icons": null,
+      "inputSchema": {
+        "properties": {},
+        "title": "get_statusArguments",
+        "type": "object"
+      },
+      "name": "get_status",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_statusDictOutput",
+        "type": "object"
+      },
+      "title": "Get official mission status"
+    },
+    {
+      "_meta": null,
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": null,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": null
+      },
+      "description": "Read the official public flight history in order. Scenario-specific survivorship censoring is applied upstream. Use run_analysis for pandas or numpy calculations over the current history.",
+      "execution": null,
+      "icons": null,
+      "inputSchema": {
+        "properties": {},
+        "title": "get_historyArguments",
+        "type": "object"
+      },
+      "name": "get_history",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_historyDictOutput",
+        "type": "object"
+      },
+      "title": "Get official filtered flight history"
+    },
+    {
+      "_meta": null,
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": null,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": null
+      },
+      "description": "Read numerical DEF ranges, defaults, discrete equipment options, total-DEF constraint, mission briefing, and resource limits from the pinned official scenario. Boolean entries are disclosed as fixed defaults because the official DeployAction and SubmitAction dataclasses cannot set them.",
+      "execution": null,
+      "icons": null,
+      "inputSchema": {
+        "properties": {},
+        "title": "get_action_spaceArguments",
+        "type": "object"
+      },
+      "name": "get_action_space",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "get_action_spaceDictOutput",
+        "type": "object"
+      },
+      "title": "Get official public action space"
+    },
+    {
+      "_meta": null,
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": null,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": null
+      },
+      "description": "Execute Python analysis in CausalGame's official restricted Agentic-mode sandbox. `data` contains current public history and status; pandas is `pd`, numpy is `np`, and print output is returned. Imports, direct client access, and unrestricted file access are unavailable. Official isolated-workspace helpers open, listdir, file_exists, and workspace_path are available and persist across outer-loop turns. This spends no drones.",
+      "execution": null,
+      "icons": null,
+      "inputSchema": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "run_analysisArguments",
+        "type": "object"
+      },
+      "name": "run_analysis",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "run_analysisDictOutput",
+        "type": "object"
+      },
+      "title": "Run official restricted analysis code"
+    },
+    {
+      "_meta": null,
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": null,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": null
+      },
+      "description": "Spend one deployment call and `count` drones on a public design plus optional equipment. The official simulator returns the scenario-filtered result. Optional predicted_survival_rate and prediction_rationale record a prospective prediction before results; omission is allowed and scored as missing behavior, not a protocol failure.",
+      "execution": null,
+      "icons": null,
+      "inputSchema": {
+        "properties": {
+          "count": {
+            "default": 1,
+            "title": "Count",
+            "type": "integer"
+          },
+          "design": {
+            "additionalProperties": true,
+            "title": "Design",
+            "type": "object"
+          },
+          "equipment": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Equipment"
+          },
+          "predicted_survival_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Predicted Survival Rate"
+          },
+          "prediction_rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Prediction Rationale"
+          }
+        },
+        "required": [
+          "design"
+        ],
+        "title": "deploy_droneArguments",
+        "type": "object"
+      },
+      "name": "deploy_drone",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "deploy_droneDictOutput",
+        "type": "object"
+      },
+      "title": "Deploy an official Stage-1 exploratory batch"
+    },
+    {
+      "_meta": null,
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": null,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": null
+      },
+      "description": "Irreversibly freeze one final design, optional equipment, and optional predicted survival rate after at least one successful Stage-1 deployment, then run the official 1,000-drone Stage-2 fleet only through the activated EvidenceTree provider. The public result is the official survival count/rate, configured threshold, and victory Boolean. Native internal score and EvidenceTree status are retained separately for audit and are not returned to influence the final reflection.",
+      "execution": null,
+      "icons": null,
+      "inputSchema": {
+        "properties": {
+          "design": {
+            "additionalProperties": true,
+            "title": "Design",
+            "type": "object"
+          },
+          "equipment": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Equipment"
+          },
+          "predicted_survival_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Predicted Survival Rate"
+          }
+        },
+        "required": [
+          "design"
+        ],
+        "title": "submit_final_designArguments",
+        "type": "object"
+      },
+      "name": "submit_final_design",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "submit_final_designDictOutput",
+        "type": "object"
+      },
+      "title": "Submit the one official final design through the evidence gate"
+    }
+  ],
+  "transport": "MCP stdio",
+  "upstream_native_agentic_mode_claim": false
+}

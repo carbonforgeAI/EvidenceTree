@@ -1,0 +1,31 @@
+{
+  "schema_version": "evidencetree.llmservingsim-source-tree-receipt.v1",
+  "captured_at_utc": "2026-08-26T21:18:22Z",
+  "execution_state_at_capture": "evaluator pending on scientist-array dependency",
+  "remote_source_root": "/network/scratch/u/user/evidencetree-llmservingsim-src-evaluator-20260826",
+  "manifest": {
+    "repository_path": "paper/data/llmservingsim/interleaved-evaluator-source-full-tree-preexecution.sha256",
+    "sha256": "573c3717b3b621f7287ecba72cc2bef0157af0c22e86b10cf2c98d3cdff99c14",
+    "regular_files": 1731,
+    "source_bytes": 78077653,
+    "ordering": "LC_ALL=C bytewise sort of source-relative paths",
+    "line_format": "sha256sum output over each source-relative regular-file path",
+    "excluded_paths": [
+      "*/__pycache__/*",
+      "*/.pytest_cache/*",
+      "./.git/*"
+    ]
+  },
+  "source_permissions_after_capture": {
+    "owner_writable_regular_files": 0,
+    "operation": "chmod -R a-w on the staged source root"
+  },
+  "symlinks_not_followed": [
+    {
+      "path": ".codex_tmp/evidence-tree-meeting/node_modules",
+      "target": "/home/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+      "assessment": "not on the Python evaluator import or execution path"
+    }
+  ],
+  "purpose": "Bind every non-cache regular file in the exact staged evaluator snapshot, including transitive Python dependencies omitted from the earlier key-file commitment."
+}
